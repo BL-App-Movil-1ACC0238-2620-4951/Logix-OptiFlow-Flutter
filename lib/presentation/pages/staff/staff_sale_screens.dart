@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -36,6 +37,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     if (!hasPatient) return const CommercePatientPicker(sales: false);
     final quoteVm = getIt<QuoteViewModel>();
     return ListenableBuilder(
@@ -48,12 +50,12 @@ class _QuoteScreenState extends State<QuoteScreen> {
           child: StaffScaffold(
             tab: null,
             showBottomBar: false,
-            topBar: StaffTopBar(title: quotation == null ? 'Nueva cotización' : 'Cotización', onBack: () { if (flow?.saving != true) commerceBack(context); }),
+            topBar: StaffTopBar(title: quotation == null ? AppText.current.newQuotation : AppText.current.quotation, onBack: () { if (flow?.saving != true) commerceBack(context); }),
             body: flow == null
                 ? const _Loading()
                 : ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 28), children: [
                     CommercePatientCard(flow.patient, caption: flow.record == null ? null : [
-                      flow.record!.examinationDate == null ? 'Receta vigente' : 'Receta del ${DateFormat('d MMM yyyy', 'es').format(StoreTime.clock(flow.record!.examinationDate!))}',
+                      flow.record!.examinationDate == null ? AppText.current.currentPrescription : AppText.current.prescriptionFrom((DateFormat('d MMM yyyy', AppText.localeName).format(StoreTime.clock(flow.record!.examinationDate!))).toString()),
                       if (flow.record!.prescription?.treatment?.isNotEmpty == true) flow.record!.prescription!.treatment!,
                     ].join(' · ')),
                     const SizedBox(height: 20),
@@ -62,9 +64,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
                     else if (flow.loadError != null) ...[
                       CommerceNotice(flow.loadError!),
                       const SizedBox(height: 16),
-                      StaffButton(label: 'Ver ficha del paciente', onPressed: () => context.push('/s/patient/${Uri.encodeComponent(widget.patientId!)}')),
+                      StaffButton(label: AppText.current.viewPatientRecord, onPressed: () => context.push('/s/patient/${Uri.encodeComponent(widget.patientId!)}')),
                       const SizedBox(height: 10),
-                      StaffButton(label: 'Reintentar', icon: LucideIcons.refreshCw, background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: flow.load),
+                      StaffButton(label: AppText.current.retry, icon: LucideIcons.refreshCw, background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: flow.load),
                     ] else ...[
                       if (quotation == null) ..._builder(flow) else ..._detail(flow, quotation),
                       if (flow.error != null) ...[const SizedBox(height: 12), CommerceNotice(flow.error!)],
@@ -80,16 +82,16 @@ class _QuoteScreenState extends State<QuoteScreen> {
     final enabled = !flow.saving;
     return [
       if (flow.lastRejectedReason != null) ...[
-        CommerceNotice('La cotización anterior fue rechazada: ${flow.lastRejectedReason}'),
+        CommerceNotice(AppText.current.thePreviousQuotationWasRejected((flow.lastRejectedReason).toString())),
         const SizedBox(height: 16),
       ],
-      const CommerceHeading('Montura'),
+       CommerceHeading(AppText.current.frame),
       const SizedBox(height: 10),
       if (flow.catalogWarning != null) ...[CommerceNotice(flow.catalogWarning!), const SizedBox(height: 10)],
       if (flow.stockWarning != null)
-        Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('Stock sin confirmar: ${flow.stockWarning}', style: AppFonts.inter(fontSize: 11, color: AppColors.slate400))),
+        Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(AppText.current.unconfirmedStock((flow.stockWarning).toString()), style: AppFonts.inter(fontSize: 11, color: AppColors.slate400))),
       if (flow.frames.isEmpty && flow.catalogWarning == null)
-        Text('No se pudo cargar el catálogo de monturas.', style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
+        Text(AppText.current.theFrameCatalogCouldNotBeLoaded, style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
       for (final frame in flow.frames)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -106,7 +108,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
                     Text(frame.name, style: AppFonts.inter(fontSize: 13, color: AppColors.staffInk)),
                     Text([if (frame.description.isNotEmpty) frame.description, frame.sku].join(' · '), style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
                     if (units != null)
-                      Text(units == 0 ? 'Sin stock en esta óptica' : '$units en esta óptica', style: AppFonts.inter(fontSize: 10, color: units == 0 ? AppColors.errorRed : AppColors.emerald700)),
+                      Text(units == 0 ? AppText.current.outOfStockAtThisOpticalStore : AppText.current.atThisOpticalStore((units).toString()), style: AppFonts.inter(fontSize: 10, color: units == 0 ? AppColors.errorRed : AppColors.emerald700)),
                   ]),
                 ),
                 Text(soles(frame.price), style: AppFonts.inter(fontSize: 12, color: selected ? AppColors.staffAccent : AppColors.staffInk)),
@@ -116,7 +118,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
           }),
         ),
       const SizedBox(height: 16),
-      const CommerceHeading('Lentes'),
+       CommerceHeading(AppText.current.lenses),
       const SizedBox(height: 10),
       _ChipRows(
         labels: [for (final o in lensOptions) o.name],
@@ -125,7 +127,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
       ),
       if (flow.lensIndex != null) ...[
         const SizedBox(height: 10),
-        const StaffLabel('Precio de los lentes (S/)'),
+         StaffLabel(AppText.current.lensPriceS),
         const SizedBox(height: 6),
         CommerceField(
           key: ValueKey('lens-${flow.lensIndex}'),
@@ -137,7 +139,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
         ),
       ],
       const SizedBox(height: 16),
-      const CommerceHeading('Tratamientos'),
+       CommerceHeading(AppText.current.treatments),
       const SizedBox(height: 10),
       _ChipRows(
         labels: [for (final o in treatmentOptions) '${o.name} · ${soles(o.price)}'],
@@ -147,20 +149,20 @@ class _QuoteScreenState extends State<QuoteScreen> {
       const SizedBox(height: 18),
       CommerceSummary(items: flow.draftItems),
       const SizedBox(height: 20),
-      StaffButton(label: flow.saving ? 'Generando...' : 'Generar cotización', onPressed: enabled ? flow.generate : null),
+      StaffButton(label: flow.saving ? AppText.current.generating : AppText.current.generateQuotation, onPressed: enabled ? flow.generate : null),
     ];
   }
 
   List<Widget> _detail(QuoteFlow flow, Quotation quote) {
     final enabled = !flow.saving;
     final (badge, badgeColor, badgeBackground) = switch (quote.status) {
-      QuotationStatus.draft => ('Borrador', AppColors.staffAccent, commerceSoft),
-      QuotationStatus.approved => ('Aprobada', AppColors.emerald700, AppColors.emerald50),
-      QuotationStatus.rejected => ('Rechazada', AppColors.errorRed, AppColors.errorBg),
+      QuotationStatus.draft => (AppText.current.draft, AppColors.staffAccent, commerceSoft),
+      QuotationStatus.approved => (AppText.current.approved, AppColors.emerald700, AppColors.emerald50),
+      QuotationStatus.rejected => (AppText.current.rejected, AppColors.errorRed, AppColors.errorBg),
     };
     return [
       Row(children: [
-        const Expanded(child: CommerceHeading('Productos')),
+         Expanded(child: CommerceHeading(AppText.current.products)),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(color: badgeBackground, borderRadius: BorderRadius.circular(8)),
@@ -171,10 +173,10 @@ class _QuoteScreenState extends State<QuoteScreen> {
       CommerceSummary(items: quote.items, quotation: quote),
       const SizedBox(height: 20),
       if (quote.status == QuotationStatus.approved) ...[
-        CommerceNotice(flow.sale == null ? 'El paciente aceptó la cotización. Ya se puede registrar la venta.' : 'La venta de esta cotización ya está registrada.', success: true),
+        CommerceNotice(flow.sale == null ? AppText.current.thePatientAcceptedTheQuotationTheSaleCan : AppText.current.theSaleForThisQuotationIsAlreadyRecorded, success: true),
         const SizedBox(height: 16),
         StaffButton(
-          label: flow.saving ? 'Registrando...' : flow.sale == null ? 'Registrar venta' : 'Ver venta',
+          label: flow.saving ? AppText.current.registering : flow.sale == null ? AppText.current.recordSale : AppText.current.viewSale,
           icon: LucideIcons.creditCard,
           onPressed: enabled
               ? () async {
@@ -185,12 +187,12 @@ class _QuoteScreenState extends State<QuoteScreen> {
               : null,
         ),
       ] else if (quote.status == QuotationStatus.draft) ...[
-        const CommerceHeading('Descuento o promoción'),
+         CommerceHeading(AppText.current.discountOrPromotion),
         const SizedBox(height: 10),
         Row(children: [
-          StaffChip('Porcentaje', selected: flow.discountIsPercentage, onTap: () { if (enabled) setState(() { flow.discountIsPercentage = true; flow.changed(); }); }),
+          StaffChip(AppText.current.percentage, selected: flow.discountIsPercentage, onTap: () { if (enabled) setState(() { flow.discountIsPercentage = true; flow.changed(); }); }),
           const SizedBox(width: 8),
-          StaffChip('Monto fijo (S/)', selected: !flow.discountIsPercentage, onTap: () { if (enabled) setState(() { flow.discountIsPercentage = false; flow.changed(); }); }),
+          StaffChip(AppText.current.fixedAmountS, selected: !flow.discountIsPercentage, onTap: () { if (enabled) setState(() { flow.discountIsPercentage = false; flow.changed(); }); }),
         ]),
         const SizedBox(height: 10),
         CommerceField(
@@ -205,36 +207,36 @@ class _QuoteScreenState extends State<QuoteScreen> {
         CommerceField(
           key: ValueKey('reason-${quote.id}'),
           initialValue: flow.discountReason,
-          placeholder: 'Motivo (opcional), ej. Campaña escolar',
+          placeholder: AppText.current.reasonOptionalEGSchoolCampaign,
           maxLength: 255,
           enabled: enabled,
           onChanged: (v) { flow.discountReason = v; flow.changed(); },
         ),
         const SizedBox(height: 10),
-        StaffButton(label: 'Aplicar descuento', background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: enabled ? flow.applyDiscount : null),
+        StaffButton(label: AppText.current.applyDiscount, background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: enabled ? flow.applyDiscount : null),
         const SizedBox(height: 24),
         if (flow.showReject) ...[
-          const StaffLabel('Motivo del rechazo'),
+           StaffLabel(AppText.current.reasonForRejection),
           const SizedBox(height: 6),
           CommerceField(
             key: ValueKey('reject-${quote.id}'),
             initialValue: flow.rejectReason,
-            placeholder: 'Ej. El paciente lo pensará',
+            placeholder: AppText.current.eGThePatientWillThinkAboutIt,
             maxLength: 255,
             enabled: enabled,
             onChanged: (v) { flow.rejectReason = v; flow.changed(); },
           ),
           const SizedBox(height: 10),
           Row(children: [
-            Expanded(child: StaffButton(label: 'Cancelar', background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: enabled ? () => setState(() => flow.showReject = false) : null)),
+            Expanded(child: StaffButton(label: AppText.current.cancel, background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: enabled ? () => setState(() => flow.showReject = false) : null)),
             const SizedBox(width: 10),
-            Expanded(child: StaffButton(label: flow.saving ? 'Guardando...' : 'Rechazar', background: AppColors.errorRed, onPressed: enabled ? flow.reject : null)),
+            Expanded(child: StaffButton(label: flow.saving ? AppText.current.saving : AppText.current.reject, background: AppColors.errorRed, onPressed: enabled ? flow.reject : null)),
           ]),
         ] else
           Row(children: [
             Expanded(
               child: StaffButton(
-                label: 'Rechazar',
+                label: AppText.current.reject,
                 background: AppColors.white,
                 foreground: AppColors.errorRed,
                 border: AppColors.staffBorder,
@@ -242,12 +244,12 @@ class _QuoteScreenState extends State<QuoteScreen> {
               ),
             ),
             const SizedBox(width: 10),
-            Expanded(child: StaffButton(label: flow.saving ? 'Guardando...' : 'Aprobar', onPressed: enabled ? flow.approve : null)),
+            Expanded(child: StaffButton(label: flow.saving ? AppText.current.saving : AppText.current.approve, onPressed: enabled ? flow.approve : null)),
           ]),
       ] else ...[
-        CommerceNotice(quote.rejectionReason ?? 'La cotización fue rechazada.'),
+        CommerceNotice(quote.rejectionReason ?? AppText.current.theQuotationWasRejected),
         const SizedBox(height: 16),
-        StaffButton(label: 'Preparar otra cotización', onPressed: enabled ? flow.load : null),
+        StaffButton(label: AppText.current.prepareAnotherQuotation, onPressed: enabled ? flow.load : null),
       ],
     ];
   }
@@ -273,6 +275,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     if (!hasPatient) return const CommercePatientPicker(sales: true);
     final saleVm = getIt<SaleViewModel>();
     return ListenableBuilder(
@@ -287,7 +290,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
             tab: null,
             showBottomBar: false,
             topBar: StaffTopBar(
-              title: sale?.status == SaleStatus.closed ? 'Venta confirmada' : widget.saleId == null ? 'Ventas y pagos' : 'Venta',
+              title: sale?.status == SaleStatus.closed ? AppText.current.saleConfirmed : widget.saleId == null ? AppText.current.salesAndPayments : AppText.current.sale,
               onBack: () { if (flow?.saving != true) commerceBack(context); },
             ),
             body: flow == null
@@ -302,7 +305,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
                       else if (flow.loadError != null) ...[
                         CommerceNotice(flow.loadError!),
                         const SizedBox(height: 16),
-                        StaffButton(label: 'Reintentar', onPressed: flow.refresh),
+                        StaffButton(label: AppText.current.retry, onPressed: flow.refresh),
                       ] else if (widget.saleId == null)
                         ..._sales(flow)
                       else if (sale != null)
@@ -317,7 +320,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
   }
 
   List<Widget> _sales(SaleFlow flow) => [
-        if (flow.sales.isEmpty) Text('Este paciente no tiene ventas registradas.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+        if (flow.sales.isEmpty) Text(AppText.current.thisPatientHasNoRecordedSales, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
         for (final sale in flow.sales)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -332,7 +335,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
                     StaffPill(saleStatusLabel(sale.status), icon: LucideIcons.clock),
                     const SizedBox(height: 4),
                     Text(
-                      [sale.receiptNumber == null ? 'Venta #${sale.id.substring(0, sale.id.length < 8 ? sale.id.length : 8).toUpperCase()}' : 'Boleta ${sale.receiptNumber}', if (sale.amount != null) soles(sale.amount!)].join(' · '),
+                      [sale.receiptNumber == null ? AppText.current.sale2((sale.id.substring(0, sale.id.length < 8 ? sale.id.length : 8).toUpperCase()).toString()) : AppText.current.receipt2((sale.receiptNumber).toString()), if (sale.amount != null) soles(sale.amount!)].join(' · '),
                       style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk),
                     ),
                   ]),
@@ -343,7 +346,7 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
           ),
         const SizedBox(height: 16),
         StaffButton(
-          label: 'Nueva cotización',
+          label: AppText.current.newQuotation,
           icon: LucideIcons.fileText,
           onPressed: () => context.push(commerceRoute('/s/quote', flow.patientId)).then((_) { if (mounted) getIt<SaleViewModel>().open(widget.patientId!); }),
         ),
@@ -362,59 +365,59 @@ class _ConfirmSaleScreenState extends State<ConfirmSaleScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        Center(child: Text('Venta confirmada', style: AppFonts.inter(fontSize: 22, color: AppColors.staffInk))),
+        Center(child: Text(AppText.current.saleConfirmed, style: AppFonts.inter(fontSize: 22, color: AppColors.staffInk))),
         const SizedBox(height: 6),
-        Center(child: Text('Se emitió la boleta y se generó la orden de trabajo.', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))),
+        Center(child: Text(AppText.current.theReceiptWasIssuedAndTheWorkOrder, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))),
         const SizedBox(height: 20),
         CommerceCard(
           radius: 20,
           border: AppColors.lavender,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Column(children: [
-            KeyValueRow('Boleta', sale.receiptNumber ?? '—'),
+            KeyValueRow(AppText.current.receipt, sale.receiptNumber ?? '—'),
             const Divider(color: AppColors.lavender, height: 1),
-            KeyValueRow('Total', soles(sale.amount ?? total ?? 0)),
+            KeyValueRow(AppText.current.total, soles(sale.amount ?? total ?? 0)),
             const Divider(color: AppColors.lavender, height: 1),
-            KeyValueRow('Pago', paymentMethodLabel(sale.paymentMethod)),
+            KeyValueRow(AppText.current.payment, paymentMethodLabel(sale.paymentMethod)),
           ]),
         ),
         const SizedBox(height: 24),
-        StaffButton(label: 'Volver al inicio', onPressed: flow.saving ? null : () => context.go('/s/home')),
+        StaffButton(label: AppText.current.backToHome, onPressed: flow.saving ? null : () => context.go('/s/home')),
       ];
     }
     final quote = flow.quotation;
     return [
-      const CommerceHeading('Resumen'),
+       CommerceHeading(AppText.current.summary),
       const SizedBox(height: 10),
       CommerceCard(
         child: Column(children: [
           for (final item in quote?.items ?? const <QuotationItem>[]) KeyValueRow(item.description, soles(item.subtotal)),
-          if (quote?.discount case final discount?) KeyValueRow('Descuento', '-${soles(discount.amount)}'),
+          if (quote?.discount case final discount?) KeyValueRow(AppText.current.discount, '-${soles(discount.amount)}'),
           const Divider(color: AppColors.lavender, thickness: 2, height: 2),
-          CommerceTotal('Total', total == null ? '—' : soles(total)),
+          CommerceTotal(AppText.current.total, total == null ? '—' : soles(total)),
         ]),
       ),
       const SizedBox(height: 18),
       if (sale.status == SaleStatus.paid) ...[
-        CommerceNotice('Pagada con ${paymentMethodLabel(sale.paymentMethod).toLowerCase()}. Cierra la venta para emitir la boleta.', success: true),
+        CommerceNotice(AppText.current.paidWithCloseTheSaleToIssueThe((paymentMethodLabel(sale.paymentMethod).toLowerCase()).toString()), success: true),
         const SizedBox(height: 16),
-        StaffButton(label: flow.saving ? 'Cerrando...' : 'Cerrar venta y emitir boleta', onPressed: flow.saving ? null : flow.closePaidSale),
+        StaffButton(label: flow.saving ? AppText.current.closing : AppText.current.closeSaleAndIssueReceipt, onPressed: flow.saving ? null : flow.closePaidSale),
       ] else ...[
         if (sale.paymentStatus == 'REJECTED') ...[
-          const CommerceNotice('El último pago con tarjeta o Yape fue rechazado.'),
+           CommerceNotice(AppText.current.theLastCardOrYapePaymentWasDeclined),
           const SizedBox(height: 12),
         ],
-        Text('Pendiente de pago', style: AppFonts.inter(fontSize: 13, color: AppColors.staffAccent)),
+        Text(AppText.current.awaitingPayment, style: AppFonts.inter(fontSize: 13, color: AppColors.staffAccent)),
         const SizedBox(height: 12),
         StaffButton(
-          label: flow.saving ? 'Registrando...' : 'Cobrar ${total == null ? '' : soles(total)} en efectivo',
+          label: flow.saving ? AppText.current.registering : AppText.current.collectInCash((total == null ? '' : soles(total)).toString()),
           icon: LucideIcons.creditCard,
           onPressed: flow.saving ? null : flow.payCashAndClose,
         ),
         const SizedBox(height: 12),
-        Text('Para pagar con tarjeta o Yape, el paciente entra a Mis compras en su app y toca Pagar.', style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
+        Text(AppText.current.toPayByCardOrYapeThePatient, style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
         const SizedBox(height: 12),
-        StaffButton(label: 'Actualizar estado del pago', background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: flow.saving ? null : flow.refresh),
+        StaffButton(label: AppText.current.refreshPaymentStatus, background: AppColors.white, foreground: AppColors.staffInk, border: AppColors.staffBorder, onPressed: flow.saving ? null : flow.refresh),
       ],
     ];
   }
@@ -429,6 +432,7 @@ class _ChipRows extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       for (var row = 0; row < labels.length; row += 2)
         Padding(
@@ -448,8 +452,5 @@ class _Loading extends StatelessWidget {
   const _Loading();
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 24),
-        child: Text('Cargando...', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return Padding(padding: const EdgeInsets.only(top: 24), child: Text(AppText.current.loading, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))); }
 }

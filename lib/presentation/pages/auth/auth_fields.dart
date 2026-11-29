@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 
 import 'package:logix_optiflow/core/theme/app_fonts.dart';
@@ -16,6 +17,7 @@ class AuthField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -52,6 +54,7 @@ class AuthTermsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return InkWell(
       onTap: onToggle,
       child: Row(
@@ -73,12 +76,12 @@ class AuthTermsRow extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500, height: 1.45),
-                children: const [
-                  TextSpan(text: 'Acepto los '),
-                  TextSpan(text: 'Términos de Servicio', style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
-                  TextSpan(text: ' y la '),
-                  TextSpan(text: 'Política de Privacidad', style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
-                  TextSpan(text: ' de OptiFlow.'),
+                children:  [
+                  TextSpan(text: AppText.current.iAcceptThe),
+                  TextSpan(text: AppText.current.termsOfService, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
+                  TextSpan(text: AppText.current.andThe),
+                  TextSpan(text: AppText.current.privacyPolicy, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
+                  TextSpan(text: AppText.current.fromOptiflow),
                 ],
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -82,41 +83,42 @@ class _StaffMembersScreenState extends State<StaffMembersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final staffId = getIt<SessionViewModel>().session?.patientId;
     final storeName = getIt<StoreSearchViewModel>().staffStoreName;
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
-        return _adminScaffold(context, 'Personal', [
-          Text('Equipo de $storeName', style: AppFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+        return _adminScaffold(context, AppText.current.staff, [
+          Text(AppText.current.team((storeName).toString()), style: AppFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
           const SizedBox(height: 12),
           if (state.showForm) ...[
             _card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Nuevo miembro del personal', style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+                  Text(AppText.current.newStaffMember, style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
                   const SizedBox(height: 12),
-                  StaffInput(controller: _name, placeholder: 'Nombre completo', inputFormatters: [LengthLimitingTextInputFormatter(120)]),
+                  StaffInput(controller: _name, placeholder: AppText.current.fullName, inputFormatters: [LengthLimitingTextInputFormatter(120)]),
                   const SizedBox(height: 10),
                   StaffInput(
                     controller: _email,
-                    placeholder: 'Correo',
+                    placeholder: AppText.current.email,
                     keyboardType: TextInputType.emailAddress,
                     inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s')), LengthLimitingTextInputFormatter(120)],
                   ),
                   const SizedBox(height: 10),
-                  StaffInput(controller: _password, placeholder: 'Contraseña temporal (mín. 8)', inputFormatters: [LengthLimitingTextInputFormatter(64)]),
+                  StaffInput(controller: _password, placeholder: AppText.current.temporaryPasswordMin8, inputFormatters: [LengthLimitingTextInputFormatter(64)]),
                   const SizedBox(height: 10),
-                  StaffSelect(text: 'Rol: ${staffRoleLabel(state.role.apiValue)}', onTap: _vm.nextRole),
+                  StaffSelect(text: AppText.current.role((staffRoleLabel(state.role.apiValue)).toString()), onTap: _vm.nextRole),
                   const SizedBox(height: 12),
                   ..._feedback(null, state.error),
                   Row(
                     children: [
                       Expanded(
                         child: StaffButton(
-                          label: 'Cancelar',
+                          label: AppText.current.cancel,
                           onPressed: () => _showForm(false),
                           background: AppColors.white,
                           foreground: AppColors.staffInk,
@@ -126,7 +128,7 @@ class _StaffMembersScreenState extends State<StaffMembersScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: StaffButton(
-                          label: state.saving ? 'Guardando...' : 'Registrar',
+                          label: state.saving ? AppText.current.saving : AppText.current.register,
                           onPressed: () => _vm.register(name: _name.text, email: _email.text, password: _password.text),
                         ),
                       ),
@@ -137,11 +139,11 @@ class _StaffMembersScreenState extends State<StaffMembersScreen> {
             ),
             const SizedBox(height: 16),
           ] else ...[
-            StaffButton(label: 'Agregar personal', icon: LucideIcons.plus, onPressed: () => _showForm(true)),
+            StaffButton(label: AppText.current.addStaffMember, icon: LucideIcons.plus, onPressed: () => _showForm(true)),
             const SizedBox(height: 16),
             ..._feedback(state.message, state.error),
           ],
-          if (state.loading) _muted('Cargando...'),
+          if (state.loading) _muted(AppText.current.loading),
           for (final member in state.members) ...[
             _card(
               padding: const EdgeInsets.all(14),
@@ -161,7 +163,7 @@ class _StaffMembersScreenState extends State<StaffMembersScreen> {
                           ],
                         ),
                       ),
-                      StaffPill(member.active ? staffRoleLabel(member.role) : 'Inactivo', size: 8),
+                      StaffPill(member.active ? staffRoleLabel(member.role) : AppText.current.inactive, size: 8),
                     ],
                   ),
                   if (member.id != staffId) ...[
@@ -187,13 +189,13 @@ class _StaffMembersScreenState extends State<StaffMembersScreen> {
                         children: [
                           GestureDetector(
                             onTap: () => _vm.editRole(member.id),
-                            child: Text('Cambiar rol', style: AppFonts.inter(fontSize: 10, color: AppColors.staffAccent)),
+                            child: Text(AppText.current.changeRole, style: AppFonts.inter(fontSize: 10, color: AppColors.staffAccent)),
                           ),
                           const SizedBox(width: 16),
                           GestureDetector(
                             onTap: () => _vm.toggleActive(member),
                             child: Text(
-                              member.active ? 'Desactivar' : 'Activar',
+                              member.active ? AppText.current.deactivate : AppText.current.activate,
                               style: AppFonts.inter(fontSize: 10, color: member.active ? AppColors.errorRed : AppColors.staffGreen),
                             ),
                           ),
@@ -252,35 +254,36 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
-        return _adminScaffold(context, 'Proveedores', [
+        return _adminScaffold(context, AppText.current.suppliers, [
           _card(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Nuevo proveedor', style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+                Text(AppText.current.newSupplier, style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
                 const SizedBox(height: 12),
-                StaffInput(controller: _name, placeholder: 'Nombre o razón social', inputFormatters: [LengthLimitingTextInputFormatter(255)]),
+                StaffInput(controller: _name, placeholder: AppText.current.nameOrBusinessName, inputFormatters: [LengthLimitingTextInputFormatter(255)]),
                 const SizedBox(height: 10),
                 StaffInput(
                   controller: _contact,
-                  placeholder: 'Contacto (correo o teléfono, opcional)',
+                  placeholder: AppText.current.contactEmailOrPhoneOptional,
                   inputFormatters: [LengthLimitingTextInputFormatter(255)],
                 ),
                 const SizedBox(height: 12),
                 ..._feedback(state.message, state.error),
-                StaffButton(label: state.saving ? 'Guardando...' : 'Registrar proveedor', onPressed: _register),
+                StaffButton(label: state.saving ? AppText.current.saving : AppText.current.registerSupplier, onPressed: _register),
               ],
             ),
           ),
           const SizedBox(height: 20),
-          StaffSectionTitle('Registrados · ${state.suppliers.length}'),
+          StaffSectionTitle(AppText.current.registered((state.suppliers.length).toString())),
           const SizedBox(height: 12),
-          if (state.loading) _muted('Cargando...'),
-          if (!state.loading && state.suppliers.isEmpty) _muted('Todavía no hay proveedores.'),
+          if (state.loading) _muted(AppText.current.loading),
+          if (!state.loading && state.suppliers.isEmpty) _muted(AppText.current.thereAreNoSuppliersYet),
           if (state.suppliers.isNotEmpty)
             _card(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -297,7 +300,7 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(supplier.name, style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
-                                Text(supplier.contact.isEmpty ? 'Sin contacto' : supplier.contact,
+                                Text(supplier.contact.isEmpty ? AppText.current.noContactDetails : supplier.contact,
                                     style: AppFonts.inter(fontSize: 9, color: AppColors.slate400)),
                               ],
                             ),
@@ -329,7 +332,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   final _vm = getIt<ScheduleViewModel>();
   late final _from = TextEditingController(text: _vm.state.from);
   late final _to = TextEditingController(text: _vm.state.to);
-  static final _dayChip = DateFormat('EEE d', 'es');
+  static DateFormat get _dayChip => DateFormat('EEE d', AppText.localeName);
   static final _hour = DateFormat('HH:mm');
   static final _hourFormatters = [FilteringTextInputFormatter.allow(RegExp('[0-9:]')), LengthLimitingTextInputFormatter(5)];
 
@@ -351,6 +354,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final today = StoreTime.today();
     return ListenableBuilder(
       listenable: _vm,
@@ -359,8 +363,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         final count = _vm.preview;
         final slots = state.daySlots;
         final label = AppFonts.inter(fontSize: 13, color: AppColors.staffInk);
-        return _adminScaffold(context, 'Horarios de atención', [
-          Text('Día', style: label),
+        return _adminScaffold(context, AppText.current.openingHours, [
+          Text(AppText.current.day, style: label),
           const SizedBox(height: 10),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -383,7 +387,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const StaffLabel('Desde'),
+                     StaffLabel(AppText.current.from),
                     const SizedBox(height: 8),
                     StaffInput(controller: _from, placeholder: '09:00', keyboardType: TextInputType.datetime, inputFormatters: _hourFormatters, onChanged: _vm.setFrom),
                   ],
@@ -394,7 +398,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const StaffLabel('Hasta'),
+                     StaffLabel(AppText.current.to),
                     const SizedBox(height: 8),
                     StaffInput(controller: _to, placeholder: '13:00', keyboardType: TextInputType.datetime, inputFormatters: _hourFormatters, onChanged: _vm.setTo),
                   ],
@@ -403,7 +407,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          Text('Duración de cada turno', style: label),
+          Text(AppText.current.timeSlotDuration, style: label),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -414,15 +418,15 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          Text(count == null ? 'Revisa las horas.' : 'Se abrirán $count turnos.', style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
+          Text(count == null ? AppText.current.checkTheTimes : AppText.current.timeSlotsWillBeOpened((count).toString()), style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
           const SizedBox(height: 12),
           ..._feedback(state.message, state.error),
-          StaffButton(label: state.saving ? 'Abriendo...' : 'Abrir turnos', icon: LucideIcons.calendar, onPressed: _vm.submit),
+          StaffButton(label: state.saving ? AppText.current.opening : AppText.current.openTimeSlots, icon: LucideIcons.calendar, onPressed: _vm.submit),
           const SizedBox(height: 24),
-          StaffSectionTitle('Turnos de ese día · ${slots.length}'),
+          StaffSectionTitle(AppText.current.timeSlotsForThatDay((slots.length).toString())),
           const SizedBox(height: 12),
-          if (state.loading) _muted('Cargando...'),
-          if (!state.loading && slots.isEmpty) _muted('No hay turnos abiertos ese día.'),
+          if (state.loading) _muted(AppText.current.loading),
+          if (!state.loading && slots.isEmpty) _muted(AppText.current.thereAreNoOpenTimeSlotsThatDay),
           for (var i = 0; i < slots.length; i += 3) ...[
             Row(
               children: [
@@ -441,7 +445,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                               child: Column(
                                 children: [
                                   Text(_range(slot.start, slot.end), style: AppFonts.inter(fontSize: 11, color: AppColors.staffInk)),
-                                  Text(free ? 'Libre' : 'Reservado',
+                                  Text(free ? AppText.current.available3 : AppText.current.booked,
                                       style: AppFonts.inter(fontSize: 8, color: free ? AppColors.staffGreen : AppColors.staffAccent)),
                                 ],
                               ),

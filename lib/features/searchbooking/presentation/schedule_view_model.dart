@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -94,7 +95,7 @@ class ScheduleViewModel extends ChangeNotifier {
       final list = await getStoreTimeSlotsUseCase.execute(storeId);
       _emit(_state.copyWith(loading: false, slots: list));
     } catch (e) {
-      _emit(_state.copyWith(loading: false, error: () => _message(e, 'No se pudieron cargar los turnos.')));
+      _emit(_state.copyWith(loading: false, error: () => _message(e, AppText.current.timeSlotsCouldNotBeLoaded)));
     }
   }
 
@@ -121,32 +122,32 @@ class ScheduleViewModel extends ChangeNotifier {
     final from = _parse(s.from);
     final to = _parse(s.to);
     if (from == null || to == null) {
-      _emit(s.copyWith(error: () => 'Escribe las horas como HH:mm, por ejemplo 09:00.'));
+      _emit(s.copyWith(error: () => AppText.current.enterTheTimesAsHhMmForExample));
       return;
     }
     if (to <= from) {
-      _emit(s.copyWith(error: () => 'La hora de fin debe ser posterior a la de inicio.'));
+      _emit(s.copyWith(error: () => AppText.current.theEndTimeMustBeLaterThanThe));
       return;
     }
     final now = StoreTime.clock(DateTime.now());
     if (s.day == StoreTime.today() && from <= now.hour * 60 + now.minute) {
-      _emit(s.copyWith(error: () => 'Hoy solo se pueden abrir turnos que empiecen más tarde.'));
+      _emit(s.copyWith(error: () => AppText.current.onlyTimeSlotsStartingLaterTodayCanBe));
       return;
     }
     final overlaps = PublishTimeSlotsUseCase.slotsFor(s.day, from, to, s.minutes)
         .any((slot) => s.daySlots.any((open) => open.start.isBefore(slot.$2) && slot.$1.isBefore(open.end)));
     if (overlaps) {
-      _emit(s.copyWith(error: () => 'Ya hay turnos abiertos en ese rango. Elige otro horario.'));
+      _emit(s.copyWith(error: () => AppText.current.thereAreAlreadyOpenTimeSlotsInThat));
       return;
     }
     if (s.saving) return;
     _emit(s.copyWith(saving: true, error: () => null, message: () => null));
     try {
       final created = await publishTimeSlotsUseCase.execute(store, s.day, from, to, s.minutes);
-      _emit(_state.copyWith(saving: false, message: () => 'Se abrieron ${created.length} turnos.'));
+      _emit(_state.copyWith(saving: false, message: () => AppText.current.timeSlotsWereOpened((created.length).toString())));
       await load(store);
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => _message(e, 'No se pudieron abrir los turnos.')));
+      _emit(_state.copyWith(saving: false, error: () => _message(e, AppText.current.timeSlotsCouldNotBeOpened)));
     }
   }
 

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -98,11 +99,11 @@ class NewFrameViewModel extends ChangeNotifier {
     if (_state.saving) return;
     final value = num.tryParse(price.trim());
     final error = sku.trim().isEmpty
-        ? 'Escribe el SKU de la montura.'
+        ? AppText.current.enterTheFrameSSku
         : name.trim().isEmpty
-            ? 'Escribe el nombre de la montura.'
+            ? AppText.current.enterTheFrameSName
             : value == null || value <= 0
-                ? 'Escribe un precio mayor que cero.'
+                ? AppText.current.enterAPriceGreaterThanZero
                 : null;
     if (error != null) {
       _emit(_state.copyWith(error: () => error));
@@ -112,12 +113,12 @@ class NewFrameViewModel extends ChangeNotifier {
     final storeId = session.session?.opticalStoreId;
     final supplierId = _state.supplierId;
     if (_state.withStock && units > maxReplenishment) {
-      _emit(_state.copyWith(error: () => 'Se pueden ingresar hasta $maxReplenishment unidades.'));
+      _emit(_state.copyWith(error: () => AppText.current.upToUnitsCanBeAdded((maxReplenishment).toString())));
       return;
     }
     final needsStock = _state.withStock && units > 0;
     if (needsStock && (supplierId == null || storeId == null || storeId.isEmpty)) {
-      _emit(_state.copyWith(error: () => 'Elige el proveedor de las unidades.'));
+      _emit(_state.copyWith(error: () => AppText.current.chooseTheSupplierForTheseUnits));
       return;
     }
     final initial = needsStock
@@ -139,9 +140,9 @@ class NewFrameViewModel extends ChangeNotifier {
     } on InitialStockFailed catch (e) {
       // La montura ya existe; se abre su detalle y el stock se ingresa desde ahí.
       final reason = e.cause is ApiException ? (e.cause as ApiException).message : '';
-      _emit(_state.copyWith(saving: false, createdSku: () => e.frame.sku, error: () => 'La montura se creó, pero no se ingresó su stock. $reason'.trim()));
+      _emit(_state.copyWith(saving: false, createdSku: () => e.frame.sku, error: () => AppText.current.theFrameWasCreatedButItsStockWas((reason).toString()).trim()));
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => e is ApiException ? e.message : 'No se pudo registrar la montura.'));
+      _emit(_state.copyWith(saving: false, error: () => e is ApiException ? e.message : AppText.current.theFrameCouldNotBeRegistered));
       return;
     }
     catalog.refreshInventory();

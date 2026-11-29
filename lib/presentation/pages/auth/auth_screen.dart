@@ -1,4 +1,6 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:logix_optiflow/presentation/widgets/language_selector.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:logix_optiflow/core/theme/app_fonts.dart';
@@ -66,6 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: getIt<SessionViewModel>(),
       builder: (context, _) => _content(context, getIt<SessionViewModel>().state.busy),
@@ -87,9 +90,11 @@ class _AuthScreenState extends State<AuthScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(26, 27, 26, 32),
             children: [
+              const LanguageSelector(),
+              const SizedBox(height: 20),
               Center(child: Image.asset('assets/images/img_logo.png', width: 137, height: 108, fit: BoxFit.contain)),
               Text('OptiFlow', textAlign: TextAlign.center, style: AppFonts.poppins(fontSize: 32, fontWeight: FontWeight.w700, color: AppColors.brand)),
-              Text('Tu óptica, siempre cerca', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 16, color: AppColors.tagline)),
+              Text(AppText.current.yourOpticalStoreAlwaysNearby, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 16, color: AppColors.tagline)),
               const SizedBox(height: 24),
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
@@ -100,9 +105,9 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
                 child: Column(
                   children: [
-                    Text('Accede a OptiFlow', style: AppFonts.poppins(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.deepNavy, letterSpacing: -0.6)),
+                    Text(AppText.current.accessOptiflow, style: AppFonts.poppins(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.deepNavy, letterSpacing: -0.6)),
                     const SizedBox(height: 4),
-                    Text('Elige cómo usarás la plataforma para preparar tu espacio.', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.subtitle)),
+                    Text(AppText.current.chooseHowYouWillUseThePlatformTo, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 12, color: AppColors.subtitle)),
                     const SizedBox(height: 14),
                     AuthModeSwitch(
                       register: register,
@@ -111,27 +116,27 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        Expanded(child: AuthRoleCard(letter: 'P', title: 'Paciente', description: 'Mis citas, receta y monturas', selected: !clinical, onTap: () => setState(() => clinical = false))),
+                        Expanded(child: AuthRoleCard(letter: 'P', title: AppText.current.patient, description: AppText.current.myAppointmentsPrescriptionAndFrames, selected: !clinical, onTap: () => setState(() => clinical = false))),
                         const SizedBox(width: 12),
-                        Expanded(child: AuthRoleCard(letter: 'C', title: 'Personal clínico', description: 'Catálogo, agenda y pacientes', selected: clinical, onTap: () => setState(() => clinical = true))),
+                        Expanded(child: AuthRoleCard(letter: 'C', title: AppText.current.clinicalStaff, description: AppText.current.catalogAgendaAndPatients, selected: clinical, onTap: () => setState(() => clinical = true))),
                       ],
                     ),
                     const SizedBox(height: 18),
                     if (register) ...[
-                      AuthField(label: 'Nombre completo', controller: name, hint: 'Nombre'),
+                      AuthField(label: AppText.current.fullName, controller: name, hint: AppText.current.name),
                       const SizedBox(height: 14),
                     ],
-                    AuthField(label: 'Correo electrónico', controller: email, hint: 'correo@gmail.com', keyboard: TextInputType.emailAddress, fillColor: register ? const Color(0xFFEEF2FD) : AppColors.mintWhite),
+                    AuthField(label: AppText.current.emailAddress, controller: email, hint: 'correo@gmail.com', keyboard: TextInputType.emailAddress, fillColor: register ? const Color(0xFFEEF2FD) : AppColors.mintWhite),
                     if (register && !clinical) ...[
                       const SizedBox(height: 14),
-                      AuthField(label: 'Teléfono', controller: phone, hint: '999 888 777', keyboard: TextInputType.phone),
+                      AuthField(label: AppText.current.phone2, controller: phone, hint: '999 888 777', keyboard: TextInputType.phone),
                     ],
                     const SizedBox(height: 14),
                     Row(
                       children: [
-                        Expanded(child: Text('Contraseña', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy))),
+                        Expanded(child: Text(AppText.current.password, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy))),
                         Text(
-                          register ? 'Mín. ${SessionViewModel.minPassword} caracteres' : '¿Olvidaste tu contraseña?',
+                          register ? AppText.current.minCharacters((SessionViewModel.minPassword).toString()) : AppText.current.forgotYourPassword,
                           style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: register ? FontWeight.w500 : FontWeight.w600, color: register ? AppColors.slate400 : AppColors.electric),
                         ),
                       ],
@@ -139,7 +144,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 6),
                     AuthField(
                       controller: password,
-                      hint: 'Mínimo ${SessionViewModel.minPassword} caracteres',
+                      hint: AppText.current.atLeastCharacters((SessionViewModel.minPassword).toString()),
                       obscure: obscure,
                       trailing: IconButton(
                         onPressed: () => setState(() => obscure = !obscure),
@@ -152,7 +157,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     ],
                     const SizedBox(height: 16),
                     SolidButton(
-                      label: register ? 'Crear cuenta' : 'Entrar a mi cuenta',
+                      label: register ? AppText.current.createAccount : AppText.current.signInToMyAccount,
                       loading: busy,
                       icon: Icons.arrow_forward_rounded,
                       onPressed: _submit,
@@ -161,7 +166,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
                         child: Text(
-                          'Ingresa con tu cuenta de personal. Las cuentas y los permisos los asigna el administrador de la óptica.',
+                          AppText.current.signInWithYourStaffAccountTheOptical,
                           textAlign: TextAlign.center,
                           style: AppFonts.inter(fontSize: 11, color: AppColors.slate500),
                         ),

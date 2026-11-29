@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -64,6 +65,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -79,8 +81,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 ),
                 Expanded(
                   child: Column(children: [
-                    Text('Escanear producto', style: AppFonts.inter(fontSize: 14, color: AppColors.white)),
-                    Text('Apunta al código de la montura', style: AppFonts.inter(fontSize: 9, color: AppColors.white.withValues(alpha: 0.8))),
+                    Text(AppText.current.scanProduct, style: AppFonts.inter(fontSize: 14, color: AppColors.white)),
+                    Text(AppText.current.pointAtTheFrameSCode, style: AppFonts.inter(fontSize: 9, color: AppColors.white.withValues(alpha: 0.8))),
                   ]),
                 ),
                 const Icon(LucideIcons.circleQuestionMark, size: 22, color: AppColors.white),
@@ -124,7 +126,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 ),
                 const SizedBox(height: 12),
                 StaffButton(
-                  label: 'Ver producto',
+                  label: AppText.current.viewProduct,
                   height: 52,
                   onPressed: _code.text.trim().isEmpty ? null : () => _openProduct(_code.text.trim()),
                 ),
@@ -144,6 +146,7 @@ class _CameraError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
     return Align(
       alignment: Alignment.topCenter,
@@ -153,8 +156,8 @@ class _CameraError extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: Text(
             denied
-                ? 'Toca aquí para permitir la cámara (o actívala en Ajustes).\nTambién puedes escribir el SKU abajo.'
-                : 'No se pudo abrir la cámara. Toca para reintentar o escribe el SKU abajo.',
+                ? AppText.current.tapHereToAllowCameraAccessOrEnable2
+                : AppText.current.theCameraCouldNotBeOpenedTapTo,
             textAlign: TextAlign.center,
             style: AppFonts.inter(fontSize: 12, color: AppColors.white),
           ),

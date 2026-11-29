@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -80,7 +81,7 @@ class BookingViewModel extends ChangeNotifier {
         if (!active()) return;
         final original = patient.appointmentById(rescheduleId);
         if (original == null || original.isPast || original.status == AppointmentStatus.cancelled || original.status == AppointmentStatus.completed) {
-          throw ApiException(patient.state.appointmentsError ?? 'Esta cita no se puede reprogramar.');
+          throw ApiException(patient.state.appointmentsError ?? AppText.current.thisAppointmentCannotBeRescheduled);
         }
         storeId ??= original.opticalStoreId;
       }
@@ -92,12 +93,12 @@ class BookingViewModel extends ChangeNotifier {
       _state = _state.copyWith(
         stores: options,
         selectedStoreIndex: index < 0 ? 0 : index,
-        error: options.isEmpty ? () => 'No hay ópticas disponibles para reservar.' : null,
+        error: options.isEmpty ? () => AppText.current.thereAreNoOpticalStoresAvailableForBooking : null,
       );
       // Distancia y primer turno llegan después, sin bloquear la lista.
       if (open.isNotEmpty) unawaited(_completeOptions(open, active));
     } catch (e) {
-      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : 'No se pudieron cargar las ópticas.');
+      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : AppText.current.opticalStoresCouldNotBeLoaded);
     } finally {
       if (active()) _emit(_state.copyWith(loading: false));
     }
@@ -113,9 +114,9 @@ class BookingViewModel extends ChangeNotifier {
       address: store.address,
       distance: user != null && store.hasLocation ? distanceLabel(user.distanceKmTo(GeoPoint(store.latitude!, store.longitude!))) : '',
       availability: pending
-          ? 'Consultando horarios…'
+          ? AppText.current.checkingAvailability
           : label == null
-              ? 'Sin turnos libres' : 'Disponible ${label[0].toLowerCase()}${label.substring(1)}',
+              ? AppText.current.noAvailableTimeSlots : AppText.current.available2((label[0].toLowerCase()).toString(), (label.substring(1)).toString()),
       availableToday: firstLocal != null && firstLocal.year == today.year && firstLocal.month == today.month && firstLocal.day == today.day,
     );
   }
@@ -157,7 +158,7 @@ class BookingViewModel extends ChangeNotifier {
       final first = slots.firstOrNull?.date;
       _state = _state.copyWith(slots: slots, selectedDate: () => first, weekStart: _monday(first ?? StoreTime.today()));
     } catch (e) {
-      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : 'No se pudieron cargar los horarios.');
+      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : AppText.current.availableTimesCouldNotBeLoaded);
     } finally {
       if (active()) _emit(_state.copyWith(loading: false));
     }
@@ -185,7 +186,7 @@ class BookingViewModel extends ChangeNotifier {
     if (_state.loading) return false;
     final slot = _state.selectedSlot;
     if (slot?.id == null || !slot!.startsAt.isAfter(DateTime.now())) {
-      _emit(_state.copyWith(error: () => 'Selecciona un horario disponible para continuar.'));
+      _emit(_state.copyWith(error: () => AppText.current.selectAnAvailableTimeSlotToContinue));
       return false;
     }
     _emit(_state.copyWith(step: 3, error: () => null));
@@ -203,11 +204,11 @@ class BookingViewModel extends ChangeNotifier {
     final store = _state.selectedStore;
     final current = _current;
     if (slot?.id == null || store?.id == null || current?.isAuthenticated != true || current?.isPatient != true) {
-      _emit(_state.copyWith(error: () => 'Inicia sesión como paciente y selecciona un horario real.'));
+      _emit(_state.copyWith(error: () => AppText.current.signInAsAPatientAndSelectAn));
       return false;
     }
     if (_state.appointment == null && !slot!.startsAt.isAfter(DateTime.now())) {
-      _emit(_state.copyWith(error: () => 'Ese horario ya pasó. Elige otro.'));
+      _emit(_state.copyWith(error: () => AppText.current.thisTimeSlotHasPassedChooseAnotherOne));
       return false;
     }
     final request = ++_bookingRequest;
@@ -233,16 +234,16 @@ class BookingViewModel extends ChangeNotifier {
     } catch (e) {
       if (!active()) return false;
       if (_state.appointment != null && _state.reschedulingId != null) {
-        _state = _state.copyWith(error: () => 'La nueva cita está reservada, pero no se pudo cancelar la anterior. Reintenta para completar la reprogramación; no se creará otra reserva.');
+        _state = _state.copyWith(error: () => AppText.current.theNewAppointmentIsBookedButThePrevious);
       } else if (e is ApiException && e.statusCode == 409) {
         _state = _state.copyWith(
-          error: () => 'El horario ya no está disponible. Vuelve a elegir uno.',
+          error: () => AppText.current.thisTimeSlotIsNoLongerAvailableChoose,
           slots: _state.slots.where((s) => s.id != slot!.id).toList(),
           selectedSlot: () => null,
           step: 2,
         );
       } else {
-        _state = _state.copyWith(error: () => e is ApiException ? e.message : 'No se pudo confirmar la reserva. Revisa tus citas antes de intentar de nuevo.');
+        _state = _state.copyWith(error: () => e is ApiException ? e.message : AppText.current.theBookingCouldNotBeConfirmedCheckYour);
       }
       return false;
     } finally {

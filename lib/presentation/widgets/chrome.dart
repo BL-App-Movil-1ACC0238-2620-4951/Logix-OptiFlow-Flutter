@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -19,11 +20,11 @@ enum StaffTab { home, agenda, patients, inventory, more }
 
 extension PatientTabX on PatientTab {
   String get label => switch (this) {
-        PatientTab.home => 'Inicio',
-        PatientTab.search => 'Buscar',
-        PatientTab.appointments => 'Citas',
-        PatientTab.orders => 'Pedidos',
-        PatientTab.profile => 'Perfil',
+        PatientTab.home => AppText.current.home,
+        PatientTab.search => AppText.current.search,
+        PatientTab.appointments => AppText.current.appointments,
+        PatientTab.orders => AppText.current.orders,
+        PatientTab.profile => AppText.current.profile,
       };
 
   String get path => switch (this) {
@@ -45,11 +46,11 @@ extension PatientTabX on PatientTab {
 
 extension StaffTabX on StaffTab {
   String get label => switch (this) {
-        StaffTab.home => 'Inicio',
-        StaffTab.agenda => 'Citas',
-        StaffTab.patients => 'Pacientes',
-        StaffTab.inventory => 'Inventario',
-        StaffTab.more => 'Más',
+        StaffTab.home => AppText.current.home,
+        StaffTab.agenda => AppText.current.appointments,
+        StaffTab.patients => AppText.current.patients,
+        StaffTab.inventory => AppText.current.inventory,
+        StaffTab.more => AppText.current.more,
       };
 
   String get path => switch (this) {
@@ -75,6 +76,7 @@ class OfflineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     if (!getIt.isRegistered<OfflineCache>()) return const SizedBox.shrink();
     final cache = getIt<OfflineCache>();
     return ListenableBuilder(
@@ -82,13 +84,13 @@ class OfflineBanner extends StatelessWidget {
       builder: (context, _) {
         final date = cache.savedDataFrom;
         if (date == null) return const SizedBox.shrink();
-        final label = DateFormat('d MMM, HH:mm', 'es').format(StoreTime.clock(date)).replaceAll('.', '');
+        final label = DateFormat('d MMM, HH:mm', AppText.localeName).format(StoreTime.clock(date)).replaceAll('.', '');
         return Container(
           width: double.infinity,
           color: const Color(0xFF475569),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           child: Text(
-            'Sin conexión · datos actualizados el $label',
+            AppText.current.offlineDataUpdatedOn((label).toString()),
             textAlign: TextAlign.center,
             style: AppFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.white),
           ),
@@ -114,6 +116,7 @@ class PatientScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Scaffold(
       backgroundColor: background,
       body: Column(
@@ -144,6 +147,7 @@ class StaffScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Scaffold(
       backgroundColor: AppColors.screenBg,
       body: Column(
@@ -164,6 +168,7 @@ class PatientBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ColoredBox(
       color: AppColors.white,
       child: SafeArea(
@@ -205,6 +210,7 @@ class StaffBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final session = getIt<SessionViewModel>();
     return ColoredBox(
       color: AppColors.white,
@@ -279,6 +285,7 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final color = active ? activeColor : inactiveColor;
     return GestureDetector(
       onTap: onTap,
@@ -311,6 +318,7 @@ class DarkTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ColoredBox(
       color: AppColors.patientHeader,
       child: SafeArea(
@@ -358,6 +366,7 @@ class LightTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return SafeArea(
       bottom: false,
       child: SizedBox(
@@ -396,6 +405,7 @@ class _SquareBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -418,6 +428,7 @@ class BellButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -447,6 +458,7 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: size,
       height: size,
@@ -468,6 +480,7 @@ class StaffTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final back = onBack != null;
     return ColoredBox(
       color: AppColors.staffHeader,
@@ -519,6 +532,7 @@ class StaffBell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -546,6 +560,7 @@ class StaffCircleAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -589,6 +604,7 @@ class SolidButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final enabled = onPressed != null;
     return SizedBox(
       height: height,
@@ -640,6 +656,7 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final card = Container(
       decoration: BoxDecoration(
         color: color,
@@ -669,6 +686,7 @@ class IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: size,
       height: size,
@@ -703,6 +721,7 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -736,6 +755,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
@@ -769,6 +789,7 @@ class DateBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: 56,
       height: 64,
@@ -798,6 +819,7 @@ class StatusCapsule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final lower = label.toLowerCase();
     final fallbackIcon = lower.contains('pendiente')
         ? LucideIcons.clock
@@ -842,6 +864,7 @@ class SegmentChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -871,6 +894,7 @@ class ErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final text = message?.trim() ?? '';
     if (text.isEmpty) return const SizedBox.shrink();
     if (text == ApiException.connectionMessage && getIt.isRegistered<OfflineCache>()) {

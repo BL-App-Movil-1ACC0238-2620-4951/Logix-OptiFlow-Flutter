@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
@@ -14,6 +15,7 @@ class BookingDateStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
       listenable: bookingVm,
@@ -22,7 +24,7 @@ class BookingDateStep extends StatelessWidget {
         final slots = bookingVm.slotsFor(bookingVm.state.selectedDate);
         final morning = slots.where((slot) => _hour(slot.time) < 13).toList();
         final afternoon = slots.where((slot) => _hour(slot.time) >= 13).toList();
-        final month = DateFormat('MMMM yyyy', 'es').format(bookingVm.state.selectedDate ?? bookingVm.state.weekStart);
+        final month = DateFormat('MMMM yyyy', AppText.localeName).format(bookingVm.state.selectedDate ?? bookingVm.state.weekStart);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -52,9 +54,9 @@ class BookingDateStep extends StatelessWidget {
             if (bookingVm.state.loading)
               const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(color: AppColors.electric)))
             else ...[
-              if (slots.isEmpty) Text('No hay horarios disponibles para este día.', style: AppFonts.inter(fontSize: 13, color: AppColors.slate500)),
-              _SlotGroup('Mañana', morning),
-              _SlotGroup('Tarde', afternoon),
+              if (slots.isEmpty) Text(AppText.current.thereAreNoAvailableTimesForThisDay, style: AppFonts.inter(fontSize: 13, color: AppColors.slate500)),
+              _SlotGroup(AppText.current.tomorrow, morning),
+              _SlotGroup(AppText.current.afternoon, afternoon),
             ],
             const SizedBox(height: 8),
             Container(
@@ -68,8 +70,8 @@ class BookingDateStep extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(switch ((bookingVm.state.selectedSlot ?? slots.firstOrNull)?.durationMinutes) { null => 'Duración según el horario', final m => 'Duración aproximada: $m min' }, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                        Text('Llega 10 minutos antes de tu cita.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate500)),
+                        Text(switch ((bookingVm.state.selectedSlot ?? slots.firstOrNull)?.durationMinutes) { null => AppText.current.durationAccordingToTheSchedule, final m => AppText.current.approximateDurationMin((m).toString()) }, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                        Text(AppText.current.arrive10MinutesBeforeYourAppointment, style: AppFonts.inter(fontSize: 12, color: AppColors.slate500)),
                       ],
                     ),
                   ),
@@ -79,10 +81,10 @@ class BookingDateStep extends StatelessWidget {
             if (bookingVm.state.error != null) ...[
               const SizedBox(height: 12),
               Text(bookingVm.state.error!, style: AppFonts.inter(fontSize: 13, color: AppColors.errorRed)),
-              TextButton(onPressed: bookingVm.state.loading ? null : bookingVm.continueFromStore, child: const Text('Actualizar horarios')),
+              TextButton(onPressed: bookingVm.state.loading ? null : bookingVm.continueFromStore, child:  Text(AppText.current.refreshAvailability)),
             ],
             const SizedBox(height: 28),
-            SolidButton(label: 'Continuar', onPressed: bookingVm.state.selectedSlot == null ? null : bookingVm.continueFromDate, loading: bookingVm.state.loading),
+            SolidButton(label: AppText.current.continueLabel, onPressed: bookingVm.state.selectedSlot == null ? null : bookingVm.continueFromDate, loading: bookingVm.state.loading),
           ],
         );
         },
@@ -99,6 +101,7 @@ class _MonthArrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Material(
       color: const Color(0xFFF4F6FD),
       borderRadius: BorderRadius.circular(10),
@@ -117,13 +120,14 @@ class _DayCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
       listenable: bookingVm,
       builder: (context, _) {
         final selected = _same(bookingVm.state.selectedDate, day);
         final enabled = bookingVm.hasSlots(day);
-        final weekday = DateFormat('E', 'es').format(day).replaceAll('.', '').toUpperCase();
+        final weekday = DateFormat('E', AppText.localeName).format(day).replaceAll('.', '').toUpperCase();
         final fg = selected ? AppColors.white : (enabled ? AppColors.deepNavy : AppColors.slate300);
         return InkWell(
           onTap: enabled ? () => bookingVm.selectDate(day) : null,
@@ -159,6 +163,7 @@ class _SlotGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     if (slots.isEmpty) return const SizedBox.shrink();
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
@@ -202,6 +207,7 @@ class _SlotChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Material(
       color: active ? AppColors.navyBlue : AppColors.white,
       borderRadius: BorderRadius.circular(20),

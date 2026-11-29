@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -59,7 +60,7 @@ class SessionViewModel extends ChangeNotifier {
   String get homeRoute => homePath(session);
   bool canOpen(String path) => canAccessPath(session, path);
 
-  String get displayName => session?.name.trim().isNotEmpty == true ? session!.name.trim() : (session?.isPatient == false ? 'Personal' : 'Paciente');
+  String get displayName => session?.name.trim().isNotEmpty == true ? session!.name.trim() : (session?.isPatient == false ? AppText.current.staff : AppText.current.patient);
   String get firstName => displayName.split(' ').first;
   String get email => session?.email.trim().isNotEmpty == true ? session!.email.trim() : '';
   String get initials {
@@ -82,7 +83,21 @@ class SessionViewModel extends ChangeNotifier {
     }
     api.token = restored?.token;
     final settings = await loadAppSettingsUseCase.execute();
+    AppText.useLocale(settings.languageTag);
     _emit(_state.copyWith(session: () => restored, settings: settings, bootstrapped: true));
+    for (final listener in List.of(_readyListeners)) { listener(); }
+  }
+
+  Future<void> setLanguage(String languageTag) async {
+    if (!const ['en_US', 'es_419'].contains(languageTag)) {
+      throw ArgumentError.value(languageTag, 'languageTag');
+    }
+    if (_state.settings.languageTag == languageTag) return;
+    final settings = _state.settings.copyWith(languageTag: languageTag);
+    await saveAppSettingsUseCase.execute(settings);
+    AppText.useLocale(languageTag);
+    _emit(_state.copyWith(settings: settings));
+    // Recarga las proyecciones que contienen fechas y etiquetas formateadas.
     for (final listener in List.of(_readyListeners)) { listener(); }
   }
 
@@ -117,12 +132,12 @@ class SessionViewModel extends ChangeNotifier {
     required String password,
     required bool terms,
   }) {
-    if (register && clinical) return 'Las cuentas del personal las crea el administrador de la óptica.';
-    if (register && name.trim().isEmpty) return 'Ingresa tu nombre completo.';
-    if (!email.contains('@')) return 'Ingresa un correo válido.';
-    if (register && !clinical && phone.trim().isEmpty) return 'Ingresa tu teléfono.';
-    if (password.length < minPassword) return 'La contraseña debe tener al menos $minPassword caracteres.';
-    if (register && !terms) return 'Acepta los Términos de Servicio para continuar.';
+    if (register && clinical) return AppText.current.staffAccountsAreCreatedByTheOpticalStore;
+    if (register && name.trim().isEmpty) return AppText.current.enterYourFullName2;
+    if (!email.contains('@')) return AppText.current.enterAValidEmailAddress2;
+    if (register && !clinical && phone.trim().isEmpty) return AppText.current.enterYourPhoneNumber2;
+    if (password.length < minPassword) return AppText.current.thePasswordMustContainAtLeastCharacters((minPassword).toString());
+    if (register && !terms) return AppText.current.acceptTheTermsOfServiceToContinue;
     return null;
   }
 

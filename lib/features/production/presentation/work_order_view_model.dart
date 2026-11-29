@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
@@ -115,7 +116,7 @@ class WorkOrderViewModel extends ChangeNotifier {
       final order = await getWorkOrderUseCase.execute(id);
       _emit(_state.copyWith(loading: false, order: () => order));
     } catch (e) {
-      _emit(_state.copyWith(loading: false, error: () => _message(e, 'No se pudo cargar la orden.')));
+      _emit(_state.copyWith(loading: false, error: () => _message(e, AppText.current.theOrderCouldNotBeLoaded)));
     }
     try {
       final loaded = await catalog;
@@ -123,21 +124,21 @@ class WorkOrderViewModel extends ChangeNotifier {
     } catch (_) {}
   }
 
-  Future<void> assign(String technicianId) => _run('Técnico asignado.', (id) => assignTechnicianUseCase.execute(id, technicianId));
+  Future<void> assign(String technicianId) => _run(AppText.current.technicianAssigned, (id) => assignTechnicianUseCase.execute(id, technicianId));
 
   Future<void> sendTo(String laboratoryId) =>
-      _run('Orden enviada al laboratorio.', (id) => sendToLaboratoryUseCase.execute(id, laboratoryId));
+      _run(AppText.current.orderSentToTheLaboratory, (id) => sendToLaboratoryUseCase.execute(id, laboratoryId));
 
-  Future<void> completeAllLenses() => _run('Lentes marcados como fabricados.', (id) => completeLensesUseCase.execute(id));
+  Future<void> completeAllLenses() => _run(AppText.current.lensesMarkedAsManufactured, (id) => completeLensesUseCase.execute(id));
 
-  Future<void> completeLens(String lensId) => _run('Lente marcado como fabricado.', (id) => completeLensesUseCase.execute(id, [lensId]));
+  Future<void> completeLens(String lensId) => _run(AppText.current.lensMarkedAsManufactured, (id) => completeLensesUseCase.execute(id, [lensId]));
 
   /// Avanza a la siguiente etapa; en "Lista para entrega" registra la entrega.
   Future<void> advance() async {
     final status = _state.order?.status;
     final next = status == null ? null : WorkOrderStatus.next(status);
     if (next == null) return;
-    final done = next == WorkOrderStatus.delivered ? 'Entrega registrada.' : 'Orden en ${WorkOrderStatus.label(next).toLowerCase()}.';
+    final done = next == WorkOrderStatus.delivered ? AppText.current.deliveryRecorded : AppText.current.orderMovedTo((WorkOrderStatus.label(next).toLowerCase()).toString());
     await _run(done, (id) => updateWorkOrderStatusUseCase.execute(id, next));
   }
 
@@ -150,7 +151,7 @@ class WorkOrderViewModel extends ChangeNotifier {
   Future<void> reportDelay() async {
     final reason = _state.delayReason.trim();
     if (reason.isEmpty) {
-      _emit(_state.copyWith(error: () => 'Escribe el motivo del retraso.'));
+      _emit(_state.copyWith(error: () => AppText.current.enterTheReasonForTheDelay));
       return;
     }
     DateTime? date;
@@ -158,16 +159,16 @@ class WorkOrderViewModel extends ChangeNotifier {
       date = _input.parseStrict(_state.delayDate);
     } catch (_) {}
     if (date == null) {
-      _emit(_state.copyWith(error: () => 'Escribe la nueva fecha como dd/mm/aaaa.'));
+      _emit(_state.copyWith(error: () => AppText.current.enterTheNewDateAsDdMmYyyy));
       return;
     }
     final current = DateTime.tryParse(_state.order?.estimatedDeliveryDate ?? '');
     if (date.isBefore(StoreTime.today()) || (current != null && !date.isAfter(current))) {
-      _emit(_state.copyWith(error: () => 'La nueva fecha debe ser posterior a la entrega actual.'));
+      _emit(_state.copyWith(error: () => AppText.current.theNewDateMustBeLaterThanThe));
       return;
     }
     final iso = StoreTime.isoDay(date);
-    await _run('Retraso reportado; se avisó al paciente.', (id) => notifyDeliveryDelayUseCase.execute(id, reason, iso), closeDelay: true);
+    await _run(AppText.current.delayReportedThePatientWasNotified, (id) => notifyDeliveryDelayUseCase.execute(id, reason, iso), closeDelay: true);
   }
 
   Future<void> _run(String done, Future<WorkOrderDetail> Function(String id) call, {bool closeDelay = false}) async {
@@ -180,7 +181,7 @@ class WorkOrderViewModel extends ChangeNotifier {
       // El tablero de producción y los contadores se actualizan con el cambio.
       production.refreshStaffOrders();
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => _message(e, 'No se pudo guardar el cambio.')));
+      _emit(_state.copyWith(saving: false, error: () => _message(e, AppText.current.theChangeCouldNotBeSaved)));
     }
   }
 

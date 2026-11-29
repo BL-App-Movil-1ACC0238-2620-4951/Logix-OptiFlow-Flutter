@@ -50,14 +50,14 @@ void main() {
     expect(app.catalogVm.state.products.single.price, 'S/ 299.95');
   });
 
-  test('sin óptica asignada no consulta ni inventa stock', () async {
+  test('sin assigned optical store no consulta ni inventa stock', () async {
     var requests = 0;
     final app = await controller((_) async {
       requests++;
       return jsonResponse(stockFixture);
     }, storeId: null);
     await app.catalogVm.refreshInventory();
-    expect(app.catalogVm.state.inventoryError, contains('óptica asignada'));
+    expect(app.catalogVm.state.inventoryError, contains('assigned optical store'));
     expect(app.catalogVm.state.products, isEmpty);
     expect(requests, 0);
   });

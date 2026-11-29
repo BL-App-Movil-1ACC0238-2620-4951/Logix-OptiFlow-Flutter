@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -117,7 +118,7 @@ class PatientAccountViewModel extends ChangeNotifier {
       ));
     } catch (e) {
       if (request != _request) return;
-      _emit(_state.copyWith(loading: false, error: () => e is ApiException ? e.message : 'No se pudieron cargar tus compras.'));
+      _emit(_state.copyWith(loading: false, error: () => e is ApiException ? e.message : AppText.current.yourPurchasesCouldNotBeLoaded));
     }
   }
 
@@ -140,7 +141,7 @@ class PatientAccountViewModel extends ChangeNotifier {
     } catch (e) {
       _emit(_state.copyWith(
         payingSaleId: () => null,
-        paymentError: () => e is ApiException ? e.message : 'No se pudo abrir Mercado Pago. Intenta nuevamente.',
+        paymentError: () => e is ApiException ? e.message : AppText.current.mercadoPagoCouldNotBeOpenedTryAgain,
       ));
       return null;
     }

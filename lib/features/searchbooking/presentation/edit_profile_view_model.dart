@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
@@ -59,7 +60,7 @@ class EditProfileViewModel extends ChangeNotifier {
   final GetStaffPatientUseCase getPatientUseCase;
   final UpdatePatientProfileUseCase updatePatientProfileUseCase;
 
-  static final _display = DateFormat('dd/MM/yyyy');
+  static DateFormat get _display => DateFormat('dd/MM/yyyy');
 
   EditProfileUiState _state = const EditProfileUiState();
   EditProfileUiState get state => _state;
@@ -72,7 +73,7 @@ class EditProfileViewModel extends ChangeNotifier {
   Future<void> load() async {
     final current = session.session;
     if (current == null || !current.isPatient) {
-      _emit(_state.copyWith(loading: false, error: () => 'Inicia sesión para editar tu perfil.'));
+      _emit(_state.copyWith(loading: false, error: () => AppText.current.signInToEditYourProfile));
       return;
     }
     try {
@@ -90,7 +91,7 @@ class EditProfileViewModel extends ChangeNotifier {
         name: current.name,
         email: current.email,
         phone: current.phone,
-        error: () => e is ApiException ? e.message : 'No se pudieron cargar tus datos.',
+        error: () => e is ApiException ? e.message : AppText.current.yourDetailsCouldNotBeLoaded,
       ));
     }
   }
@@ -104,12 +105,12 @@ class EditProfileViewModel extends ChangeNotifier {
     if (_state.saving || current == null) return;
     final name = _state.name.trim();
     final phone = _state.phone.trim();
-    if (name.length < 2) return _emit(_state.copyWith(error: () => 'Escribe tu nombre completo.'));
-    if (phone.isEmpty) return _emit(_state.copyWith(error: () => 'Escribe tu teléfono.'));
+    if (name.length < 2) return _emit(_state.copyWith(error: () => AppText.current.enterYourFullName));
+    if (phone.isEmpty) return _emit(_state.copyWith(error: () => AppText.current.enterYourPhoneNumber));
     DateTime? birthDate;
     if (_state.birthDate.trim().isNotEmpty) {
       birthDate = _parseBirthDate(_state.birthDate);
-      if (birthDate == null) return _emit(_state.copyWith(error: () => 'Escribe la fecha como 24/05/1990.'));
+      if (birthDate == null) return _emit(_state.copyWith(error: () => AppText.current.enterTheDateAs24051990));
     }
     _emit(_state.copyWith(saving: true, error: () => null));
     try {
@@ -118,7 +119,7 @@ class EditProfileViewModel extends ChangeNotifier {
       session.updateProfile(name: patient.fullName.isEmpty ? name : patient.fullName, phone: patient.phone.isEmpty ? phone : patient.phone);
       _emit(_state.copyWith(saving: false, saved: true));
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => e is ApiException ? e.message : 'No se pudo guardar tu perfil.'));
+      _emit(_state.copyWith(saving: false, error: () => e is ApiException ? e.message : AppText.current.yourProfileCouldNotBeSaved));
     }
   }
 

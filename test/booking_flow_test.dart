@@ -236,7 +236,7 @@ void main() {
     expect(await app.bookingVm.confirmBooking(), isFalse);
     expect(app.bookingVm.state.step, 3);
     expect(app.bookingVm.state.appointment?.id, 'new-appointment');
-    expect(app.bookingVm.state.error, contains('nueva cita está reservada'));
+    expect(app.bookingVm.state.error, contains('new appointment is booked'));
     expect(await app.bookingVm.confirmBooking(), isTrue);
     expect(posts, 1);
     expect(patches, 2);

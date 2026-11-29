@@ -38,3 +38,20 @@ El APK queda en `build/app/outputs/flutter-apk/app-release.apk`.
 Abre `ios/Runner.xcworkspace` en Xcode, elige tu equipo en **Signing & Capabilities** y agrega `-ObjC` y `-all_load` en **Other Linker Flags** (para el probador virtual).
 
 El simulador de iOS no tiene cámara: el probador avisa que no está disponible y en el escáner se escribe el SKU. Las notificaciones push solo funcionan en Android.
+
+## Idiomas
+
+La aplicación inicia en inglés (`en_US`). El selector de la pantalla de acceso y de Ajustes permite cambiar a español latinoamericano (`es_419`). La preferencia se guarda en el dispositivo y se conserva al cerrar sesión. El cambio mantiene la identidad, el rol y el token de la cuenta.
+
+Los textos están en `lib/l10n/app_en.arb` y `lib/l10n/app_es_419.arb`. `app_es.arb` contiene el fallback que exige el generador para la variante regional. Las claves y los parámetros deben coincidir en los tres archivos.
+
+```powershell
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+```
+
+Las fechas de presentación usan el idioma seleccionado. Las fechas de entrada, los códigos de estados y roles, los identificadores, la moneda PEN y las rutas de la API conservan su contrato. Las solicitudes incluyen `Accept-Language: en-US` o `es-419`; los mensajes que devuelve el servidor dependen de los idiomas que este tenga configurados.
+
+`test/localization_test.dart` comprueba idioma inicial, fallback, persistencia, conservación de sesión, fechas, parámetros, encabezados y cambio de textos sin perder los datos escritos en el acceso.

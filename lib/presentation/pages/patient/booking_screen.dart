@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -32,14 +33,15 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
       listenable: bookingVm,
       builder: (context, _) {
         final title = switch (bookingVm.state.step) {
-          1 => 'Elige una óptica',
-          2 => 'Elige una fecha',
-          _ => 'Confirma tu reserva',
+          1 => AppText.current.chooseAnOpticalStore,
+          2 => AppText.current.chooseADate,
+          _ => AppText.current.confirmYourBooking,
         };
         return PatientScaffold(
           tab: PatientTab.appointments,
@@ -66,7 +68,7 @@ class _BookingScreenState extends State<BookingScreen> {
               BookingStepper(step: bookingVm.state.step),
               const SizedBox(height: 26),
               if (bookingVm.state.reschedulingId != null && bookingVm.state.step < 4)
-                Padding(padding: const EdgeInsets.only(bottom: 16), child: Text('Reservaremos el nuevo horario y después cancelaremos la cita anterior.', style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500))),
+                Padding(padding: const EdgeInsets.only(bottom: 16), child: Text(AppText.current.weWillBookTheNewTimeSlotAnd, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500))),
               if (bookingVm.state.step == 1) const BookingStoreStep(),
               if (bookingVm.state.step == 2) const BookingDateStep(),
               if (bookingVm.state.step == 3) const BookingConfirmStep(),
@@ -85,6 +87,7 @@ class BookingStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return SizedBox(
       height: 28,
       child: Stack(
@@ -113,6 +116,7 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final done = index < step || step == 4;
     final current = index == step && step != 4;
     final active = done || current;

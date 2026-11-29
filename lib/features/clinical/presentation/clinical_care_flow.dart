@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/features/searchbooking/domain/appointment.dart';
 import 'package:logix_optiflow/features/clinical/domain/clinical_forms.dart';
@@ -53,7 +54,7 @@ class ClinicalCareFlow {
       ? e.message
       : e is FormatException
           ? e.message.toString()
-          : 'No se pudo completar la operación. Intenta nuevamente.';
+          : AppText.current.theOperationCouldNotBeCompletedTryAgain;
   void _emit() {
     if (active) onChanged?.call();
   }
@@ -70,7 +71,7 @@ class ClinicalCareFlow {
         value.patientId != patientId ||
         value.appointmentId != appointmentId) {
       throw ApiException(
-          'La ficha recibida no corresponde a esta cita y paciente.');
+          AppText.current.theReceivedClinicalRecordDoesNotMatchThis);
     }
   }
 
@@ -104,7 +105,7 @@ class ClinicalCareFlow {
     _emit();
     try {
       if (patientId.isEmpty || appointmentId.isEmpty) {
-        throw ApiException('No se encontró la cita.');
+        throw ApiException(AppText.current.theAppointmentWasNotFound);
       }
       final results = await Future.wait<Object>([
         repository.patient(patientId),
@@ -117,10 +118,10 @@ class ClinicalCareFlow {
           .where((a) => a.id == appointmentId && a.patientId == patientId)
           .firstOrNull;
       if (loadedPatient.id != patientId || found == null) {
-        throw ApiException('No se encontró la cita de este paciente.');
+        throw ApiException(AppText.current.thisPatientSAppointmentWasNotFound);
       }
       if (found.status == 'CANCELLED') {
-        throw ApiException('La cita fue cancelada; no se puede atender.');
+        throw ApiException(AppText.current.theAppointmentWasCanceledAndCannotBeAttended);
       }
       patient = loadedPatient;
       appointment = found;
@@ -132,7 +133,7 @@ class ClinicalCareFlow {
       }
       if (found.status == 'COMPLETED' && step != CareStep.done) {
         throw ApiException(
-            'La cita ya fue completada. Consulta su ficha clínica.');
+            AppText.current.thisAppointmentIsAlreadyCompletedViewItsClinical);
       }
       _loaded = true;
     } catch (e) {
@@ -165,7 +166,7 @@ class ClinicalCareFlow {
   Future<bool> saveExamination() async {
     if (!_canSave || step != CareStep.examination) return false;
     if (observations.length > 500) {
-      error = 'Las observaciones pueden tener hasta 500 caracteres.';
+      error = AppText.current.notesCanContainUpTo500Characters;
       _emit();
       return false;
     }
@@ -181,7 +182,7 @@ class ClinicalCareFlow {
         if (!active) return false;
         _checkRecord(saved);
         if (saved.status == 'PENDING') {
-          throw ApiException('No se pudo verificar el registro del examen.');
+          throw ApiException(AppText.current.theExaminationRecordCouldNotBeVerified);
         }
         record = saved;
         step = CareStep.history;
@@ -232,7 +233,7 @@ class ClinicalCareFlow {
       if (!active) return false;
       _checkRecord(saved);
       if (saved.medicalHistory == null) {
-        throw ApiException('No se pudo verificar el guardado de antecedentes.');
+        throw ApiException(AppText.current.theSavedMedicalHistoryCouldNotBeVerified);
       }
       record = saved;
       step = CareStep.prescription;
@@ -288,7 +289,7 @@ class ClinicalCareFlow {
       if (completed.id != appointmentId ||
           completed.patientId != patientId ||
           completed.status != 'COMPLETED') {
-        throw ApiException('No se pudo verificar el cierre de esta cita.');
+        throw ApiException(AppText.current.theClosureOfThisAppointmentCouldNotBe);
       }
       appointment = completed;
       step = CareStep.done;
@@ -302,7 +303,7 @@ class ClinicalCareFlow {
     } catch (e) {
       if (active) {
         error = prescriptionSaved
-            ? 'La receta se guardó, pero no se pudo cerrar la cita: ${_message(e)}'
+            ? AppText.current.thePrescriptionWasSavedButTheAppointmentCould((_message(e)).toString())
             : _message(e);
       }
       return false;

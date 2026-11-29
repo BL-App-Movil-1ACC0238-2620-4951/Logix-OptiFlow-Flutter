@@ -225,7 +225,7 @@ Future<void> runClinicalFlowChecks() async {
   clinicalCheck(
       partialFlow.prescriptionSaved &&
           partialFlow.step == CareStep.prescription &&
-          partialFlow.error!.contains('La receta se guardó'),
+          partialFlow.error!.contains('The prescription was saved'),
       'Partial save must preserve its server confirmation');
   clinicalCheck(await partialFlow.savePrescriptionAndFinish(),
       'Retry must finish the appointment');

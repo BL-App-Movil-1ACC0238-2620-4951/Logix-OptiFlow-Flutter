@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -89,7 +90,7 @@ class PatientViewModel extends ChangeNotifier {
     return PatientViewMapper.appointment(
       id: appt.id, start: appt.start, end: appt.end,
       opticalStoreId: appt.opticalStoreId, timeSlotId: appt.timeSlotId,
-      title: 'Evaluación visual', storeName: store?.name ?? 'Óptica',
+      title: AppText.current.eyeExamination, storeName: store?.name ?? AppText.current.opticalStore,
       storeAddress: store?.address ?? '', status: status,
       isPast: appt.end.isBefore(DateTime.now()) || status == AppointmentStatus.completed,
       fromApi: true,
@@ -123,7 +124,7 @@ class PatientViewModel extends ChangeNotifier {
       );
     } catch (e) {
       if (active()) {
-        _state = _state.copyWith(appointmentsError: () => e is ApiException ? e.message : 'No se pudieron cargar tus citas. Intenta nuevamente.');
+        _state = _state.copyWith(appointmentsError: () => e is ApiException ? e.message : AppText.current.yourAppointmentsCouldNotBeLoadedTryAgain);
       }
     } finally {
       if (active()) _emit(_state.copyWith(appointmentsLoading: false));
@@ -180,7 +181,7 @@ class PatientViewModel extends ChangeNotifier {
       final values = await getPrescriptionUseCase.execute(recordId);
       _emit(_state.copyWith(selectedPrescription: () => PatientViewMapper.prescriptionUi(values, record?.examinationDate, record?.observations, session.displayName)));
     } catch (error) {
-      _emit(_state.copyWith(selectedPrescriptionError: () => error is ApiException ? error.message : 'No se pudo cargar la receta.'));
+      _emit(_state.copyWith(selectedPrescriptionError: () => error is ApiException ? error.message : AppText.current.thePrescriptionCouldNotBeLoaded));
     }
   }
 
@@ -197,7 +198,7 @@ class PatientViewModel extends ChangeNotifier {
       return true;
     } catch (e) {
       if (identical(current, _current)) {
-        _state = _state.copyWith(appointmentActionError: () => e is ApiException ? e.message : 'No se pudo cancelar la cita.');
+        _state = _state.copyWith(appointmentActionError: () => e is ApiException ? e.message : AppText.current.theAppointmentCouldNotBeCanceled);
       }
       return false;
     } finally {
@@ -208,7 +209,7 @@ class PatientViewModel extends ChangeNotifier {
   /// Califica la óptica de una cita atendida. Devuelve el error o null; un 409 significa que ya estaba calificada.
   Future<String?> rateStore(String storeId, int score, String comment) async {
     final current = _current;
-    if (current?.isAuthenticated != true || current?.isPatient != true) return 'Inicia sesión como paciente para calificar.';
+    if (current?.isAuthenticated != true || current?.isPatient != true) return AppText.current.signInAsAPatientToLeaveA;
     String? error;
     var rated = false;
     try {
@@ -223,7 +224,7 @@ class PatientViewModel extends ChangeNotifier {
       rated = e.statusCode == 409;
       error = e.message;
     } catch (_) {
-      error = 'No se pudo enviar la calificación.';
+      error = AppText.current.theRatingCouldNotBeSent;
     }
     if (rated && identical(current, _current)) _emit(_state.copyWith(ratedStoreIds: {..._state.ratedStoreIds, storeId}));
     return error;

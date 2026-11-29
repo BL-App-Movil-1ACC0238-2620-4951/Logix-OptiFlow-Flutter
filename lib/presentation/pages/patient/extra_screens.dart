@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -18,9 +19,10 @@ class _MessageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return PatientScaffold(
       tab: null,
-      topBar: DarkTopBar(title: 'Receta óptica', onBack: () => context.pop()),
+      topBar: DarkTopBar(title: AppText.current.opticalPrescription, onBack: () => context.pop()),
       body: Padding(padding: const EdgeInsets.all(24), child: SizedBox(width: double.infinity, child: child)),
     );
   }
@@ -31,13 +33,14 @@ class _NoPrescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return _MessageScreen(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Aún no tienes una receta registrada.', style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.navyBlue)),
+          Text(AppText.current.youHaveNoRecordedPrescriptionYet, style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.navyBlue)),
           const SizedBox(height: 8),
-          Text('Aparecerá aquí después de tu evaluación visual en la óptica.', style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
+          Text(AppText.current.itWillAppearHereAfterYourEyeExamination, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
         ],
       ),
     );
@@ -49,6 +52,7 @@ class PrescriptionListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     return ListenableBuilder(
       listenable: patientVm,
@@ -57,11 +61,11 @@ class PrescriptionListScreen extends StatelessWidget {
         if (!state.patientLoading && state.prescriptions.isEmpty) return const _NoPrescription();
         return PatientScaffold(
           tab: null,
-          topBar: DarkTopBar(title: 'Mis recetas', onBack: () => context.pop()),
+          topBar: DarkTopBar(title: AppText.current.myPrescriptions, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
             children: [
-              if (state.patientLoading) Text('Cargando tus recetas...', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
+              if (state.patientLoading) Text(AppText.current.loadingYourPrescriptions, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
               for (final (index, item) in state.prescriptions.indexed)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -76,7 +80,7 @@ class PrescriptionListScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(index == 0 ? 'Receta vigente' : 'Receta anterior', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                              Text(index == 0 ? AppText.current.currentPrescription : AppText.current.previousPrescription, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                               Text('${item.date} · ${item.summary}', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
                             ],
                           ),
@@ -115,6 +119,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _patientVm,
       builder: (context, _) {
@@ -127,12 +132,12 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(error ?? 'Cargando receta...', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
+                Text(error ?? AppText.current.loadingPrescription, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
                 if (error != null) ...[
                   const SizedBox(height: 10),
                   GestureDetector(
                     onTap: () => _patientVm.loadPrescription(id),
-                    child: Text('Reintentar', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                    child: Text(AppText.current.retry, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
                   ),
                 ],
               ],
@@ -149,7 +154,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
         final isCurrent = id == null || state.prescriptions.firstOrNull?.recordId == id;
         return PatientScaffold(
           tab: null,
-          topBar: DarkTopBar(title: 'Receta óptica', onBack: () => context.pop()),
+          topBar: DarkTopBar(title: AppText.current.opticalPrescription, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
             children: [
@@ -169,7 +174,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(isCurrent ? 'Tu receta más reciente' : 'Receta anterior', style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                          Text(isCurrent ? AppText.current.yourLatestPrescription : AppText.current.previousPrescription, style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                           Text(rx.issuedLabel, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
                         ],
                       ),
@@ -185,7 +190,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                 children: [
                   const Icon(LucideIcons.shieldCheck, size: 16, color: AppColors.slate500),
                   const SizedBox(width: 8),
-                  Flexible(child: Text('Tus datos de salud se almacenan de forma segura.', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500))),
+                  Flexible(child: Text(AppText.current.yourHealthDataIsStoredSecurely, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500))),
                 ],
               ),
             ],
@@ -202,6 +207,7 @@ class _PrescriptionBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -214,7 +220,7 @@ class _PrescriptionBody extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Paciente', style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
+                    Text(AppText.current.patient, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
                     Text(rx.patientName, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
                   ],
                 ),
@@ -222,7 +228,7 @@ class _PrescriptionBody extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('Fecha', style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
+                  Text(AppText.current.date, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
                   Text(rx.date, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: _ink)),
                 ],
               ),
@@ -232,9 +238,9 @@ class _PrescriptionBody extends StatelessWidget {
         const SizedBox(height: 14),
         _RxTable(values: [rx.sphereOd, rx.cylinderOd, rx.axisOd, rx.additionOd, rx.sphereOi, rx.cylinderOi, rx.axisOi, rx.additionOi]),
         const SizedBox(height: 16),
-        const _Caption('OBSERVACIONES E INDICACIÓN'),
+         _Caption(AppText.current.notesAndInstructions),
         const SizedBox(height: 8),
-        Text(rx.observations.isEmpty ? 'Sin observaciones.' : rx.observations, style: AppFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF374151), height: 19 / 13)),
+        Text(rx.observations.isEmpty ? AppText.current.noNotes2 : rx.observations, style: AppFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF374151), height: 19 / 13)),
         const SizedBox(height: 14),
         const SizedBox(width: double.infinity, height: 1, child: CustomPaint(painter: _DashedLine())),
         const SizedBox(height: 12),
@@ -245,8 +251,8 @@ class _PrescriptionBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Optometrista de OptiFlow', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: _ink)),
-                  Text('Receta emitida en la óptica', style: AppFonts.plusJakartaSans(fontSize: 10, color: AppColors.slate400)),
+                  Text(AppText.current.optiflowOptometrist, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: _ink)),
+                  Text(AppText.current.prescriptionIssuedAtTheOpticalStore, style: AppFonts.plusJakartaSans(fontSize: 10, color: AppColors.slate400)),
                 ],
               ),
             ),
@@ -254,7 +260,7 @@ class _PrescriptionBody extends StatelessWidget {
               children: [
                 Container(width: 80, height: 1, color: _ink),
                 const SizedBox(height: 4),
-                Text('Firma profesional', style: AppFonts.plusJakartaSans(fontSize: 9, color: AppColors.slate400)),
+                Text(AppText.current.professionalSignature, style: AppFonts.plusJakartaSans(fontSize: 9, color: AppColors.slate400)),
               ],
             ),
           ],
@@ -287,7 +293,8 @@ class _RxTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const headers = [('Ojo', '', 13), ('Esfera', 'SPH', 10), ('Cilindro', 'CYL', 10), ('Eje', 'AXIS', 8), ('Prisma', '', 10), ('Adición', 'ADD', 10)];
+    AppText.watch(context);
+    final headers = [(AppText.current.eye, '', 13), (AppText.current.sphere, 'SPH', 10), (AppText.current.cylinder, 'CYL', 10), (AppText.current.axis, 'AXIS', 8), (AppText.current.prism, '', 10), (AppText.current.addition, 'ADD', 10)];
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: _tableBorder)),
@@ -328,7 +335,7 @@ class _RxTable extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(row == 0 ? 'R (OD)' : 'L (OI)', style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
-                          Text(row == 0 ? 'Derecho' : 'Izquierdo', style: AppFonts.plusJakartaSans(fontSize: 9, color: AppColors.slate400)),
+                          Text(row == 0 ? AppText.current.right : AppText.current.left, style: AppFonts.plusJakartaSans(fontSize: 9, color: AppColors.slate400)),
                         ],
                       ),
                     ),
@@ -355,6 +362,7 @@ class _Cell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       padding: EdgeInsets.symmetric(vertical: vertical, horizontal: 2),
       alignment: Alignment.center,
@@ -370,6 +378,7 @@ class _Value extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Text(text, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w500, color: _ink));
   }
 }
@@ -380,6 +389,7 @@ class _Caption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Text(text, style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.deepNavy, letterSpacing: 0.6));
   }
 }

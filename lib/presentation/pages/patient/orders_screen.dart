@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -21,6 +22,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     return ListenableBuilder(
       listenable: patientVm,
@@ -29,7 +31,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
         return PatientScaffold(
           tab: PatientTab.orders,
           topBar: DarkTopBar(
-            title: 'Mis Pedidos',
+            title: AppText.current.myOrders,
             onBack: () => context.canPop() ? context.pop() : context.go('/p/home'),
             below: Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 18),
@@ -37,7 +39,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 children: [
                   for (var i = 0; i < 2; i++) ...[
                     if (i > 0) const SizedBox(width: 22),
-                    _Segment(['En curso', 'Entregados'][i], tab == i, () => setState(() => tab = i)),
+                    _Segment([AppText.current.inProgress, AppText.current.delivered3][i], tab == i, () => setState(() => tab = i)),
                   ],
                 ],
               ),
@@ -47,7 +49,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             padding: const EdgeInsets.fromLTRB(24, 26, 24, 28),
             children: [
               if (orders.isNotEmpty) ...[
-                Text(tab == 0 ? 'Pedido activo' : 'Pedidos entregados', style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                Text(tab == 0 ? AppText.current.activeOrder : AppText.current.deliveredOrders, style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                 const SizedBox(height: 12),
                 for (final order in orders) ...[
                   _OrderCard(order),
@@ -60,12 +62,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   const IconTile(icon: LucideIcons.box, background: AppColors.white, color: AppColors.navyBlue, size: 56, iconSize: 22),
                   const SizedBox(height: 14),
                   Text(
-                    tab == 0 ? 'No tienes más pedidos activos' : 'No tienes más pedidos entregados',
+                    tab == 0 ? AppText.current.youHaveNoMoreActiveOrders : AppText.current.youHaveNoMoreDeliveredOrders,
                     textAlign: TextAlign.center,
                     style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
                   ),
                   const SizedBox(height: 4),
-                  Text('Aquí verás el avance de tus próximos lentes.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                  Text(AppText.current.trackYourNextPairOfGlassesHere, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                 ],
               ),
             ],
@@ -84,6 +86,7 @@ class _Segment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Material(
       color: selected ? AppColors.skyTint : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
@@ -108,6 +111,7 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final filled = order.step.clamp(0, 4);
     return AppCard(
       onTap: () => context.push('/p/order/${order.id}'),
@@ -131,13 +135,13 @@ class _OrderCard extends StatelessWidget {
                         children: [
                           const Icon(LucideIcons.package, size: 12, color: AppColors.electric),
                           const SizedBox(width: 4),
-                          Text(order.delivered ? 'Entregado' : order.statusLabel, style: AppFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.electric)),
+                          Text(order.delivered ? AppText.current.delivered2 : order.statusLabel, style: AppFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.electric)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 3),
                     Text(order.title, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                    Text('Pedido #${order.code} · ${order.dateLabel}', style: AppFonts.inter(fontSize: 12, color: AppColors.slate500)),
+                    Text(AppText.current.order3((order.code).toString(), (order.dateLabel).toString()), style: AppFonts.inter(fontSize: 12, color: AppColors.slate500)),
                   ],
                 ),
               ),
@@ -156,7 +160,7 @@ class _OrderCard extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: Text('Pedido recibido', style: AppFonts.inter(fontSize: 11, color: AppColors.deepNavy))),
+              Expanded(child: Text(AppText.current.orderReceived, style: AppFonts.inter(fontSize: 11, color: AppColors.deepNavy))),
               Text(order.statusLabel, style: AppFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
             ],
           ),
@@ -167,7 +171,7 @@ class _OrderCard extends StatelessWidget {
             TextSpan(
               style: AppFonts.inter(fontSize: 12, color: AppColors.slate500),
               children: [
-                const TextSpan(text: 'Entrega estimada:  '),
+                 TextSpan(text: AppText.current.estimatedDelivery),
                 TextSpan(text: order.estimate.replaceAll(' y ', '–'), style: AppFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
               ],
             ),
@@ -184,28 +188,29 @@ class OrderTrackingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     return ListenableBuilder(
       listenable: patientVm,
       builder: (context, _) {
         final order = patientVm.orderById(id);
         if (order == null) {
-          return const PatientScaffold(tab: PatientTab.orders, topBar: DarkTopBar(title: 'Pedido'), body: Center(child: Text('Pedido no encontrado.')));
+          return  PatientScaffold(tab: PatientTab.orders, topBar: DarkTopBar(title: AppText.current.order), body: Center(child: Text(AppText.current.orderNotFound)));
         }
         final steps = [
-          ('Pedido recibido', order.history.firstOrNull ?? '—', LucideIcons.check),
+          (AppText.current.orderReceived, order.history.firstOrNull ?? '—', LucideIcons.check),
           // La orden nace al cerrar la venta, ya pagada.
-          ('Pago confirmado', order.statusDates['PENDING'] ?? order.history.firstOrNull ?? '—', LucideIcons.check),
-          ('En producción', order.statusDates['IN_WORKSHOP'] ?? (order.step >= 2 ? 'Trabajando en tus lentes' : 'Pendiente'), LucideIcons.eye),
+          (AppText.current.paymentConfirmed, order.statusDates['PENDING'] ?? order.history.firstOrNull ?? '—', LucideIcons.check),
+          (AppText.current.inProduction, order.statusDates['IN_WORKSHOP'] ?? (order.step >= 2 ? AppText.current.workingOnYourLenses : AppText.current.pending), LucideIcons.eye),
           (
-            order.delivered ? 'Entregado' : 'Listo para retirar',
-            order.statusDates[order.delivered ? 'DELIVERED' : 'READY_FOR_DELIVERY'] ?? 'Pendiente',
+            order.delivered ? AppText.current.delivered2 : AppText.current.readyForPickup,
+            order.statusDates[order.delivered ? 'DELIVERED' : 'READY_FOR_DELIVERY'] ?? AppText.current.pending,
             LucideIcons.package,
           ),
         ];
         return PatientScaffold(
           tab: PatientTab.orders,
-          topBar: DarkTopBar(title: 'Pedido #${order.code}', onBack: () => context.pop()),
+          topBar: DarkTopBar(title: AppText.current.order2((order.code).toString()), onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
             children: [
@@ -229,28 +234,28 @@ class OrderTrackingScreen extends StatelessWidget {
                         children: [
                           const Icon(LucideIcons.check, size: 14, color: AppColors.navyBlue),
                           const SizedBox(width: 6),
-                          Text(order.delivered ? 'Entregado' : order.statusLabel, style: AppFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.navyBlue)),
+                          Text(order.delivered ? AppText.current.delivered2 : order.statusLabel, style: AppFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.navyBlue)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 14),
                     Text(
                       order.delivered
-                          ? 'Tus lentes fueron entregados'
+                          ? AppText.current.yourLensesWereDelivered
                           : order.step >= 3
-                              ? 'Tus lentes están listos para retirar'
-                              : 'Tus lentes están en proceso', textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                              ? AppText.current.yourLensesAreReadyForPickup
+                              : AppText.current.yourLensesAreInProgress, textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                     const SizedBox(height: 6),
-                    Text(order.delivered ? 'Gracias por confiar en nosotros.' : 'Entrega estimada: ${order.estimate}.', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 13, color: AppColors.slate500)),
+                    Text(order.delivered ? AppText.current.thankYouForTrustingUs : AppText.current.estimatedDelivery3((order.estimate).toString()), textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 13, color: AppColors.slate500)),
                     if (order.delayReason != null) ...[
                       const SizedBox(height: 6),
-                      Text('Tu pedido tiene un retraso: ${order.delayReason}', textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 13, color: AppColors.errorRed)),
+                      Text(AppText.current.yourOrderIsDelayed((order.delayReason).toString()), textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 13, color: AppColors.errorRed)),
                     ],
                   ],
                 ),
               ),
               const SizedBox(height: 22),
-              Text('Seguimiento', style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+              Text(AppText.current.tracking, style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
               const SizedBox(height: 14),
               for (var index = 0; index < steps.length; index++)
                 _TrackStep(
@@ -271,13 +276,13 @@ class OrderTrackingScreen extends StatelessWidget {
                     const SizedBox(height: 12),
                     const Divider(height: 1, color: AppColors.lavender),
                     const SizedBox(height: 12),
-                    _InfoLine(LucideIcons.mapPin, 'RETIRO EN', order.pickup, null),
+                    _InfoLine(LucideIcons.mapPin, AppText.current.pickupAt, order.pickup, null),
                   ],
                 ),
               ),
               const SizedBox(height: 22),
               SolidButton(
-                label: '¿Necesitas ayuda?',
+                label: AppText.current.needHelp,
                 icon: LucideIcons.circleQuestionMark,
                 background: AppColors.white,
                 foreground: AppColors.navyBlue,
@@ -304,6 +309,7 @@ class _TrackStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final active = reached || current;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -350,6 +356,7 @@ class _InfoLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

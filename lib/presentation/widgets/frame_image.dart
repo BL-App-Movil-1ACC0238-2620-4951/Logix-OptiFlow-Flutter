@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 
 import 'package:logix_optiflow/core/theme/app_colors.dart';
@@ -9,12 +10,13 @@ class FrameImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final placeholder = Container(
       height: height, width: double.infinity,
       decoration: BoxDecoration(color: AppColors.skyTint, borderRadius: BorderRadius.circular(14)),
-      child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      child:  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Icon(Icons.remove_red_eye_outlined, size: 48, color: AppColors.navyBlue),
-        SizedBox(height: 8), Text('Sin fotografía'),
+        SizedBox(height: 8), Text(AppText.current.noPhoto),
       ]),
     );
     if (path.isEmpty) return placeholder;

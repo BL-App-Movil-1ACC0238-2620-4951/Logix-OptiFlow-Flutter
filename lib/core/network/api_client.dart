@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -80,7 +81,7 @@ class ApiClient {
       final response = await _client.get(uri, headers: {..._headers(requestToken), 'Accept': accept}).timeout(_timeout);
       if (response.statusCode >= 200 && response.statusCode < 300) return utf8.decode(response.bodyBytes);
       _decode(response, requestToken: requestToken);
-      throw ApiException('No se pudo completar la solicitud (${response.statusCode}).', statusCode: response.statusCode);
+      throw ApiException(AppText.current.theRequestCouldNotBeCompleted((response.statusCode).toString()), statusCode: response.statusCode);
     } catch (error) {
       throw _wrap(error);
     }
@@ -103,6 +104,7 @@ class ApiClient {
   Map<String, String> _headers(String? requestToken) => {
     'Accept': 'application/json',
     'Content-Type': 'application/json',
+    'Accept-Language': AppText.locale.toLanguageTag(),
     if (requestToken != null && requestToken.trim().isNotEmpty)
       'Authorization': 'Bearer $requestToken',
   };
@@ -119,7 +121,7 @@ class ApiClient {
     }
     if (response.statusCode >= 200 && response.statusCode < 300) {
       if (raw.trim().isNotEmpty && json == null) {
-        throw ApiException('El servidor devolvió una respuesta inválida.');
+        throw ApiException(AppText.current.theServerReturnedAnInvalidResponse);
       }
       return json;
     }
@@ -133,11 +135,11 @@ class ApiClient {
     }
     if (message == null && json is Map && json['detail'] is String) message = json['detail'] as String;
     message ??= switch (response.statusCode) {
-      401 => requestToken == null ? 'Correo o contraseña incorrectos.' : 'Tu sesión venció. Vuelve a iniciar sesión.',
-      403 => 'Tu cuenta no tiene permiso para realizar esta acción.',
+      401 => requestToken == null ? AppText.current.incorrectEmailOrPassword : AppText.current.yourSessionExpiredSignInAgain,
+      403 => AppText.current.yourAccountDoesNotHavePermissionToPerform,
       _ => null,
     };
-    throw ApiException(message ?? 'No se pudo completar la solicitud (${response.statusCode}).', statusCode: response.statusCode);
+    throw ApiException(message ?? AppText.current.theRequestCouldNotBeCompleted((response.statusCode).toString()), statusCode: response.statusCode);
   }
 
   Exception _wrap(Object error) {
@@ -150,6 +152,6 @@ class ApiClient {
     if (error is TimeoutException || error is http.ClientException) {
       return ApiException(ApiException.connectionMessage, connection: true);
     }
-    return ApiException(raw.isEmpty ? 'Error inesperado. Intenta de nuevo.' : raw);
+    return ApiException(raw.isEmpty ? AppText.current.unexpectedErrorTryAgain : raw);
   }
 }

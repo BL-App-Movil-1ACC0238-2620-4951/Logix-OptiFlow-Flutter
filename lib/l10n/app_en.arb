@@ -1,0 +1,1634 @@
+{
+  "@@locale": "en",
+  "fromOptiflow": " from OptiFlow.",
+  "andThe": " and the ",
+  "hAvg": " · {value1} h avg.",
+  "@hAvg": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "value100OnYourBirthday": "+100 on your\nbirthday",
+  "value0ToEnterThemLater": "0 to enter them later",
+  "value1AlertNeedsAttention": "1 alert needs attention",
+  "value1OrderIsWaitingForPickup": "1 order is waiting for pickup.",
+  "value1PrescriptionAvailable": "1 prescription available",
+  "value5ByDefault": "5 by default",
+  "every20MinutesLook6MetersAwayFor": ": every 20 minutes,\nlook 6 meters away for 20 seconds.",
+  "bookingSingleStep": "BOOKING · SINGLE STEP",
+  "openThisAppointmentSClinicalRecordWithThe": "Open this appointment's clinical record with the findings from the consultation.",
+  "openingMercadoPago": "Opening Mercado Pago…",
+  "opening": "Opening...",
+  "openTimeSlots": "Open time slots",
+  "openTimeSlotsForBooking": "Open time slots for booking",
+  "accessOptiflow": "Access OptiFlow",
+  "quickAccess": "Quick access",
+  "frequentActions": "Frequent actions",
+  "quickActions": "Quick actions",
+  "acceptTheTermsOfServiceToContinue": "Accept the Terms of Service to continue.",
+  "iAcceptThe": "I accept the ",
+  "enableLocationToFindNearbyOpticalStores": "Enable location to find nearby optical stores.",
+  "activate": "Activate",
+  "current": "Current: {value1}",
+  "@current": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshAppointments": "Refresh appointments",
+  "refreshPaymentStatus": "Refresh payment status",
+  "refreshAvailability": "Refresh availability",
+  "visitYourOpticalStoreAndTheStaffWill": "Visit your optical store and the staff will help you.",
+  "addition": "Addition",
+  "additionNear": "Addition (near)",
+  "addition2": "Addition +{value1}",
+  "@addition2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "administrator": "Administrator",
+  "agenda": "Agenda",
+  "booking": "Booking...",
+  "addStaffMember": "Add staff member",
+  "adjustment": "Adjustment",
+  "allergies": "Allergies",
+  "alerts": "Alerts",
+  "accountsRolesAndAccess": "Accounts, roles and access",
+  "medicalHistory": "Medical history",
+  "medicalHistory2": "Medical history",
+  "familyEyeHistory": "Family eye history",
+  "past": "Past",
+  "antiReflectiveBlueLightFilter": "Anti-reflective, blue light filter",
+  "itWillAppearHereAfterYourEyeExamination": "It will appear here after your eye examination at the optical store.",
+  "followTheRule": "Follow the rule ",
+  "application": "Application",
+  "applyDiscount": "Apply discount",
+  "approved": "Approved",
+  "approve": "Approve",
+  "pointAtTheFrameSCode": "Point at the frame's code",
+  "trackYourNextPairOfGlassesHere": "Track your next pair of glasses here.",
+  "featuredFrames": "Featured Frames",
+  "salesAdvisor": "Sales advisor",
+  "consultations": "Consultations",
+  "clinicalCare": "Clinical care",
+  "consultationInProgress": "Consultation in progress",
+  "consultationCompleted": "Consultation completed",
+  "completed": "Completed",
+  "delayed": "Delayed",
+  "yesterday": "Yesterday",
+  "helpAndDocumentation": "Help and documentation",
+  "helpAndSupport": "Help and support",
+  "noPrescriptionsHaveBeenRecordedYet": "No prescriptions have been recorded yet.",
+  "youHaveNoRecordedConsultationsYet": "You have no recorded consultations yet.",
+  "youHaveNoPastAppointmentsYet": "You have no past appointments yet.",
+  "youHaveNoPurchasesYet": "You have no purchases yet",
+  "youHaveNoFavoriteFramesYetTapThe": "You have no favorite frames yet. Tap the heart on a frame to save it.",
+  "youHaveNoPrescriptionsYet": "You have no prescriptions yet",
+  "youHaveNoRecordedPrescriptionYet": "You have no recorded prescription yet.",
+  "low": "Low",
+  "receipt": "Receipt",
+  "receipt2": "Receipt {value1}",
+  "@receipt2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "draft": "Draft",
+  "goodEvening": "Good evening",
+  "goodAfternoon": "Good afternoon",
+  "goodMorning": "Good morning",
+  "searchByFrame": "Search by frame",
+  "lookingForYourFace": "Looking for your face…",
+  "search": "Search",
+  "searchFramesAddressStyle": "Search frames, address, style...",
+  "searchFramesStyle": "Search frames, style...",
+  "searchModelSkuOrColor": "Search model, SKU or color",
+  "searchByNameEmailOrPhone": "Search by name, email or phone",
+  "appointmentRescheduled": "APPOINTMENT RESCHEDULED",
+  "stockControl": "STOCK CONTROL · {value1}",
+  "@stockControl": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "rateYourVisit": "Rate your visit",
+  "changeDates": "Change dates",
+  "changePrice": "Change price",
+  "changeRole": "Change role",
+  "camilaPazMorales": "Camila Paz Morales",
+  "canceled": "Canceled",
+  "canceling": "Canceling...",
+  "canceling2": "Canceling…",
+  "cancel": "Cancel",
+  "cancelAppointment": "Cancel appointment",
+  "keyFeatures": "Key features",
+  "loadingAvailableTimes": "Loading available times...",
+  "loadingTheAgenda": "Loading the agenda...",
+  "loadingAppointmentDetails": "Loading appointment details...",
+  "loadingFrames": "Loading frames...",
+  "loadingPatients": "Loading patients...",
+  "loadingPrescription": "Loading prescription...",
+  "loadingYourPurchases": "Loading your purchases...",
+  "loadingYourDetails": "Loading your details...",
+  "loadingYourPrescriptions": "Loading your prescriptions...",
+  "loadingOpticalStores": "Loading optical stores...",
+  "loading": "Loading...",
+  "catalogAndStock": "Catalog and stock",
+  "catalog": "Catalog · {value1} {value2}",
+  "@catalog": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogAgendaAndPatients": "Catalog, agenda and patients",
+  "closing": "Closing...",
+  "signOut": "Sign out",
+  "closeSaleAndIssueReceipt": "Close sale and issue receipt",
+  "cylinder": "Cylinder",
+  "appointmentBooked": "Appointment booked.",
+  "appointmentCanceled": "Appointment canceled",
+  "appointmentCanceled2": "Appointment canceled.",
+  "appointmentRescheduled2": "Appointment rescheduled",
+  "appointments": "Appointments",
+  "todaySAppointments": "Today's appointments",
+  "appointmentsAndAgenda": "Appointments and agenda",
+  "appointmentsOrdersAndReminders": "Appointments, orders and reminders",
+  "collectInCash": "Collect {value1} in cash",
+  "@collectInCash": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "color": "Color",
+  "commentOptional": "Comment (optional)",
+  "fullAcetate": "Full acetate",
+  "completed2": "Completed",
+  "completeRescheduling": "Complete rescheduling",
+  "purchaseWithoutReceipt": "Purchase without receipt",
+  "useNewAppointmentToSelectAPatientAnd": "Use New appointment to select a patient and an available slot. The agenda moves to the booked date.",
+  "withACurrentClinicalRecord": "With a current clinical record",
+  "settings": "Settings",
+  "settingsAndPermissions": "Settings and permissions",
+  "confirmYourBooking": "Confirm your booking",
+  "confirmed": "Confirmed",
+  "confirmed2": "Confirmed",
+  "confirmAppointment": "Confirm appointment",
+  "confirmRescheduling": "Confirm rescheduling",
+  "confirmBooking": "Confirm booking",
+  "checkAvailabilityAtYourOpticalStore": "Check availability at your optical store",
+  "checkingAvailability": "Checking availability…",
+  "checkingStock": "Checking stock...",
+  "checking": "Checking...",
+  "contactEmailOrPhoneOptional": "Contact (email or phone, optional)",
+  "continueLabel": "Continue",
+  "password": "Password",
+  "temporaryPasswordMin8": "Temporary password (min. 8)",
+  "followUpsAndMedicalHistory": "Follow-ups and medical history",
+  "email": "Email",
+  "emailAddress": "Email address",
+  "incorrectEmailOrPassword": "Incorrect email or password.",
+  "quotations": "Quotations",
+  "approvedQuotations": "Approved quotations",
+  "quotationsAndSales": "Quotations and sales",
+  "quotation": "Quotation",
+  "createQuotation": "Create quotation",
+  "createAccount": "Create account",
+  "whenYouBuyGlassesAtAnOpticalStore": "When you buy glasses at an optical store, your receipt will appear here.",
+  "account": "Account",
+  "tellUsMoreOptional": "Tell us more (optional)",
+  "cameraForTheVirtualFrameTryOnImages": "Camera: for the virtual frame try-on. Images are processed on your phone and are not sent to any server.",
+  "availableToday": "AVAILABLE TODAY",
+  "appointmentDetails": "Appointment details",
+  "right": "Right",
+  "deactivate": "Deactivate",
+  "discount": "Discount",
+  "discount2": "Discount ({value1})",
+  "@discount2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "discountOrPromotion": "Discount or promotion",
+  "from": "From",
+  "details": "Details",
+  "appointmentDetails2": "Appointment details",
+  "productDetails": "Product details",
+  "detailsAndStockManagement": "Details and stock management",
+  "frameDetails": "Frame details",
+  "diabetesHighBloodPressure": "Diabetes, high blood pressure",
+  "available": "Available",
+  "availableAt1OpticalStore": "Available at 1 optical store",
+  "availableAtOpticalStores": "Available at {value1} optical stores",
+  "@availableAtOpticalStores": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "availableForTryOnAndImmediateBooking": "Available for try-on and immediate booking",
+  "available2": "Available {value1}{value2}",
+  "@available2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "duration": "Duration",
+  "approximateDurationMin": "Approximate duration: {value1} min",
+  "@approximateDurationMin": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "timeSlotDuration": "Time slot duration",
+  "durationAccordingToTheSchedule": "Duration according to the schedule",
+  "day": "Day",
+  "editProfile": "Edit profile",
+  "cash": "Cash",
+  "eGTheLaboratoryIsOutOfThe": "E.g. The laboratory is out of the material",
+  "eGThePatientWillThinkAboutIt": "E.g. The patient will think about it",
+  "eGRayBanWayfarer": "E.g. Ray-Ban Wayfarer",
+  "axis": "Axis",
+  "axis2": "Axis {value1}°",
+  "@axis2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theDniMustContain8Digits": "The DNI must contain 8 digits.",
+  "theAdministratorOpensTimeSlotsInMoreOpening": "The administrator opens time slots in More → Opening hours. Appointments cannot be booked without available slots.",
+  "yourOpticalStoreSAdministratorManagesYourAccount": "Your optical store's administrator manages your account and permissions.",
+  "yourEmailIsYourSignInUsernameAnd": "Your email is your sign-in username and cannot be changed.",
+  "theDiscountMustBeGreaterThanZeroAnd": "The discount must be greater than zero and cannot exceed the subtotal.",
+  "thisTimeSlotIsNoLongerAvailableChoose": "This time slot is no longer available. Choose another one.",
+  "theReasonCanContainUpTo255Characters": "The reason can contain up to 255 characters.",
+  "thePatientAcceptedTheQuotationTheSaleCan": "The patient accepted the quotation. The sale can now be recorded.",
+  "thePatientHasNoAppointmentToday": "The patient has no appointment today",
+  "thePatientHasNoWorkOrders": "The patient has no work orders.",
+  "thePatientCanSignInWithTheirEmail": "The patient can sign in with their email and DNI as their password.",
+  "thePatientHasNoPrescriptionYetCompleteThe": "The patient has no prescription yet. Complete the clinical consultation first.",
+  "theVirtualTryOnIsAGuideFrames": "The virtual try-on is a guide: frames may look slightly different in person.",
+  "theServerHasNotConfirmedTheClosureYet": "The server has not confirmed the closure yet.",
+  "theServerHasNotConfirmedThePaymentYet": "The server has not confirmed the payment yet. Refresh its status before continuing.",
+  "theServerReturnedAnInvalidResponse": "The server returned an invalid response.",
+  "thisStockDoesNotBelongToYourOptical": "This stock does not belong to your optical store.",
+  "theReceivedStockBelongsToAnotherOpticalStore": "The received stock belongs to another optical store.",
+  "theTotalIsNotValidForACash": "The total is not valid for a cash payment.",
+  "theLastCardOrYapePaymentWasDeclined": "The last card or Yape payment was declined.",
+  "choosePatient": "Choose patient",
+  "chooseAtLeastOneFrameLensOrTreatment": "Choose at least one frame, lens or treatment.",
+  "chooseAPatientToViewTheirSales": "Choose a patient to view their sales.",
+  "chooseHowYouWillUseThePlatformTo": "Choose how you will use the platform to prepare your workspace.",
+  "choose1To5Stars": "Choose 1 to 5 stars",
+  "chooseTheSupplierForTheseUnits": "Choose the supplier for these units.",
+  "chooseTodaySAppointmentToStartTheConsultation": "Choose today's appointment to start the consultation.",
+  "chooseTheFrameAndSupplier": "Choose the frame and supplier.",
+  "chooseTheOpticalStoreAndTimeThatWork": "Choose the optical store and time that work best for you.",
+  "chooseAFrameAndSupplierAQuantityFrom": "Choose a frame and supplier, a quantity from 1 to 1000, and a minimum of zero or more.",
+  "chooseAModelAndDiscoverWhereItIs": "Choose a model and discover where it is available.",
+  "chooseARegisteredPatientAndAnAvailableTime": "Choose a registered patient and an available time slot.",
+  "chooseADate": "Choose a date",
+  "chooseAFrame": "Choose a frame",
+  "chooseAnOpticalStore": "Choose an optical store",
+  "issuedOn": "Issued on {value1}",
+  "@issuedOn": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "inAppointmentsViewYourOpticalStoreSAppointments": "In Appointments, view your optical store's appointments by day. Tap a weekday to change the date and use the arrows to move between weeks.",
+  "inAppointmentsOpenTheAppointmentAndTapCancel": "In Appointments, open the appointment and tap Cancel appointment or Reschedule appointment.",
+  "inAppointmentsTapBookAppointmentChooseTheOptical": "In Appointments, tap Book appointment. Choose the optical store, date and time, then confirm. You can also start from an optical store in Search.",
+  "inInventoryViewYourOpticalStoreSCatalog": "In Inventory, view your optical store's catalog and stock. Use Scan to find a frame by its code.",
+  "inMyProfileMyPurchasesTapPayBy": "In My Profile → My purchases, tap Pay by card or Yape. You can also pay cash at the optical store.",
+  "inMyProfileMyPrescriptionsTheOptometristRecords": "In My Profile → My prescriptions. The optometrist records it after your eye examination at the optical store.",
+  "inMyProfileTapEditProfileToChange": "In My Profile, tap Edit profile to change your name, phone number or date of birth.",
+  "inMoreQuotationsPrepareThePatientSQuotation": "In More → Quotations, prepare the patient's quotation. In Sales and payments, record the sale and its payment.",
+  "inPatientsSearchForAPatientAndOpen": "In Patients, search for a patient and open their record. Use New patient to register them at the optical store.",
+  "inOrdersTrackYourOrderThroughTheWorkshop": "In Orders, track your order through the workshop, quality control and ready-for-pickup stages. You will also receive a notification.",
+  "inConsultation": "In consultation ({value1})",
+  "@inConsultation": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "inProgress": "In progress",
+  "waiting": "Waiting",
+  "inProduction": "In production",
+  "inTheWaitingRoom": "In the waiting room",
+  "inTheWaitingRoom2": "In the waiting room",
+  "inStock": "In stock",
+  "inStockUnits": "In stock · {value1} units",
+  "@inStockUnits": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "inTheWorkshop": "In the workshop ({value1})",
+  "@inTheWorkshop": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopLab": "Workshop / lab",
+  "findYourStyle": "Find your style",
+  "satisfactionSurvey": "Satisfaction survey",
+  "previousConditions": "Previous conditions",
+  "stockIn": "Stock in",
+  "signInToMyAccount": "Sign in to my account",
+  "estimatedDelivery": "Estimated delivery:  ",
+  "estimatedDelivery2": "Estimated delivery: {value1}",
+  "@estimatedDelivery2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedDelivery3": "Estimated delivery: {value1}.",
+  "@estimatedDelivery3": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedDelivery4": "Estimated delivery: {value1}{value2}",
+  "@estimatedDelivery4": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryToday": "Delivery today",
+  "deliveryRecorded": "Delivery recorded.",
+  "delivery": "Delivery {value1}",
+  "@delivery": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "delivered": "Delivered",
+  "delivered2": "Delivered",
+  "delivered3": "Delivered",
+  "sending": "Sending...",
+  "submitRating": "Submit rating",
+  "submitResponse": "Submit response",
+  "team": "{value1} team",
+  "@team": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "youAreResponsibleForKeepingYourPasswordPrivate": "You are responsible for keeping your password private.",
+  "unexpectedErrorTryAgain": "Unexpected error. Try again.",
+  "timeToRestYourEyes": "Time to rest your eyes",
+  "thisFrameIsOutOfStockAtThis": "This frame is out of stock at this optical store.",
+  "scan": "Scan",
+  "scanProduct": "Scan product",
+  "enterTheFrameSSku": "Enter the frame's SKU.",
+  "enterTheReasonForTheDelay": "Enter the reason for the delay.",
+  "enterTheFrameSName": "Enter the frame's name.",
+  "enterTheSupplierSName": "Enter the supplier's name.",
+  "enterTheName": "Enter the name.",
+  "enterTheDateAs24051990": "Enter the date as 24/05/1990.",
+  "enterTheNewDateAsDdMmYyyy": "Enter the new date as dd/mm/yyyy.",
+  "enterTheTimesAsHhMmForExample": "Enter the times as HH:mm, for example 09:00.",
+  "enterYourFullName": "Enter your full name.",
+  "enterYourPhoneNumber": "Enter your phone number.",
+  "enterAValidEmailAddress": "Enter a valid email address.",
+  "enterADiscountGreaterThanZeroAndUp": "Enter a discount greater than zero and up to 100%.",
+  "enterARejectionReasonOfUpTo255": "Enter a rejection reason of up to 255 characters.",
+  "enterAPriceGreaterThanZero": "Enter a price greater than zero.",
+  "enterAValidLensPriceWithUpTo": "Enter a valid lens price with up to two decimal places.",
+  "thisTimeSlotHasPassedChooseAnotherOne": "This time slot has passed. Choose another one.",
+  "sphere": "Sphere",
+  "sphereAndCylinderInDioptersEG1": "Sphere and cylinder in diopters (e.g. -1.75); axis in degrees from 0 to 180.",
+  "spanish": "Spanish",
+  "thisAppointmentCannotBeRescheduled": "This appointment cannot be rescheduled.",
+  "thisDeviceHasNoCameraSoVirtualTry": "This device has no camera, so virtual try-on is unavailable.",
+  "thisPatientHasNoRecordedSales": "This patient has no recorded sales.",
+  "eyeExamination": "Eye examination",
+  "completeEyeExamination": "Complete eye examination",
+  "comprehensiveEyeExamination": "Comprehensive eye examination",
+  "examinationAndPrescription": "Examination and prescription",
+  "examination": "Examination",
+  "eyeExaminationLensesFrames": "Eye examination · Lenses · Frames",
+  "patientRecords": "Patient records",
+  "exploreFrames": "Explore Frames",
+  "exportAsCsv": "Export as CSV",
+  "export": "Export {value1}",
+  "@export": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "digitalRecord": "DIGITAL RECORD",
+  "manufactured": "Manufactured",
+  "moreUnitsNeededToClearTheAlert": "{value1} more units needed to clear the alert",
+  "@moreUnitsNeededToClearTheAlert": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "favorites": "Favorites",
+  "date": "Date",
+  "dateOfBirth": "Date of birth",
+  "dateOfBirthOptional": "Date of birth (optional)",
+  "patientRecord": "Patient Record",
+  "upToDateEyeExaminationRecordsPrescriptionsAnd": "Up-to-date eye examination records, prescriptions and follow-ups.",
+  "activeFilter": "Active filter: {value1}",
+  "@activeFilter": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "professionalSignature": "Professional signature",
+  "shape": "Shape",
+  "generating": "Generating...",
+  "generateQuotation": "Generate quotation",
+  "management": "Management",
+  "motherWithGlaucomaFatherWithHighMyopia": "Mother with glaucoma, father with high myopia...",
+  "thankYouForTrustingUs": "Thank you for trusting us.",
+  "saving": "Saving...",
+  "saveMedicalHistory": "Save medical history",
+  "saveChanges": "Save changes",
+  "savePatient": "Save patient",
+  "savePrice": "Save price",
+  "savePrescriptionAndFinish": "Save prescription and finish",
+  "saveReport": "Save report",
+  "justNow": "Just now",
+  "daysAgo": "{value1} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "hAgo": "{value1} h ago",
+  "@hAgo": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "to": "To",
+  "history": "History",
+  "clinicalHistory": "Clinical history",
+  "historyAndNewSale": "History and new sale",
+  "hello": "Hello, {value1}",
+  "@hello": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "time": "Time",
+  "availableTime": "Available time",
+  "openingHours": "Opening hours",
+  "availableTimes": "Available times",
+  "today": "Today",
+  "onlyTimeSlotsStartingLaterTodayCanBe": "Only time slots starting later today can be opened.",
+  "language": "Language",
+  "inactive": "Inactive",
+  "signInWithYourStaffAccountTheOptical": "Sign in with your staff account. The optical store's administrator assigns accounts and permissions.",
+  "enterThePatientSName2To80": "Enter the patient's name (2 to 80 characters).",
+  "enterThePatientSPhoneNumber": "Enter the patient's phone number.",
+  "enterYourFullName2": "Enter your full name.",
+  "enterYourPhoneNumber2": "Enter your phone number.",
+  "enterAValidEmailAddress2": "Enter a valid email address.",
+  "enterAValidPriceGreaterThanZeroWith": "Enter a valid price greater than zero with up to two decimal places.",
+  "addStock": "Add stock",
+  "signInAsAPatientToLeaveA": "Sign in as a patient to leave a rating.",
+  "signInAsAPatientAndSelectAn": "Sign in as a patient and select an available time slot.",
+  "signInToEditYourProfile": "Sign in to edit your profile.",
+  "signInToViewYourNotifications": "Sign in to view your notifications.",
+  "startConsultation": "Start consultation",
+  "startClinicalConsultation": "Start clinical consultation",
+  "signIn": "Sign in",
+  "home": "Home",
+  "inventory": "Inventory",
+  "left": "Left",
+  "eyeExaminationsAndPrescriptionsAreTheResponsibilityOf": "Eye examinations and prescriptions are the responsibility of each optical store's optometrist.",
+  "theAppointmentWasCanceledAndCannotBeAttended": "The appointment was canceled and cannot be attended.",
+  "thisAppointmentIsAlreadyCompletedViewItsClinical": "This appointment is already completed. View its clinical record.",
+  "thePasswordMustContainAtLeastCharacters": "The password must contain at least {value1} characters.",
+  "@thePasswordMustContainAtLeastCharacters": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theTemporaryPasswordMustContainAtLeast8": "The temporary password must contain at least 8 characters.",
+  "thePreviousQuotationWasRejected": "The previous quotation was rejected: {value1}",
+  "@thePreviousQuotationWasRejected": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theQuotationWasRejected": "The quotation was rejected.",
+  "theReceivedQuotationDoesNotMatchThisApproved": "The received quotation does not match this approved sale.",
+  "theReceivedQuotationDoesNotMatchThisPrescription": "The received quotation does not match this prescription or currency.",
+  "theDateOfBirthIsInvalid": "The date of birth is invalid.",
+  "theClinicalRecordAndPrescriptionWereSavedAnd": "The clinical record and prescription were saved, and the appointment is marked as completed.",
+  "theReceivedClinicalRecordDoesNotMatchThis": "The received clinical record does not match this appointment and patient.",
+  "theEndTimeMustBeLaterThanThe": "The end time must be later than the start time.",
+  "theFrameWasCreatedButItsStockWas": "The frame was created, but its stock was not added. {value1}",
+  "@theFrameWasCreatedButItsStockWas": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theNewAppointmentIsBookedButThePrevious": "The new appointment is booked, but the previous one could not be canceled. Retry to complete rescheduling; no additional booking will be created.",
+  "theNewDateMustBeLaterThanThe": "The new date must be later than the current delivery date.",
+  "thePrescriptionWasSavedButTheAppointmentCould": "The prescription was saved, but the appointment could not be closed: {value1}",
+  "@thePrescriptionWasSavedButTheAppointmentCould": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "thePrescriptionIsAlreadySavedRetryToClose": "The prescription is already saved. Retry to close the appointment.",
+  "theSaleForThisQuotationIsAlreadyRecorded": "The sale for this quotation is already recorded.",
+  "theReceivedSaleDoesNotMatchThisPatient": "The received sale does not match this patient and quotation.",
+  "theReceivedSaleDoesNotMatchTheRequested": "The received sale does not match the requested patient or quotation.",
+  "theSaleIsStillAwaitingPayment": "The sale is still awaiting payment.",
+  "theOpticalStoreWillAssignTheTypeOf": "The optical store will assign the type of care",
+  "theOpticalStoreWillReviewYourRequestAnd": "The optical store will review your request and notify you of the type of care.",
+  "laboratory": "Laboratory",
+  "staffAccountsAreCreatedByTheOpticalStore": "Staff accounts are created by the optical store's administrator.",
+  "theReceivedRecordsDoNotBelongToThis": "The received records do not belong to this patient.",
+  "notesCanContainUpTo500Characters": "Notes can contain up to 500 characters.",
+  "theSalesDoNotBelongToThisPatient": "The sales do not belong to this patient.",
+  "theReceivedSalesDoNotBelongToThis": "The received sales do not belong to this patient.",
+  "lens": "Lens",
+  "lensMarkedAsManufactured": "Lens marked as manufactured.",
+  "lenses": "Lenses",
+  "lensesMarkedAsManufactured": "Lenses marked as manufactured.",
+  "lenses2": "Lenses {value1}",
+  "@lenses2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "prescriptionLenses": "Prescription lenses",
+  "prescriptionLensesFrame": "Prescription lenses + frame",
+  "available3": "Available",
+  "readyForPickup": "Ready for pickup",
+  "call": "Call",
+  "arrive10MinutesBeforeYourAppointment": "Arrive 10 minutes before your appointment.",
+  "theMenuDependsOnYourRoleIfAn": "The menu depends on your role. If an option is missing, ask your optical store's administrator.",
+  "lensesCanBeMarkedWhenTheOrderIs": "Lenses can be marked when the order is in the workshop.",
+  "cardAndYapePaymentsTakePlaceOnMercado": "Card and Yape payments take place on Mercado Pago's website. OptiFlow does not view or store your card details.",
+  "wed": "WED",
+  "opticalStoreMap": "Optical store map",
+  "mark": "Mark",
+  "markAsRead": "Mark as read",
+  "markAll": "Mark all",
+  "material": "Material",
+  "tomorrow": "Tomorrow",
+  "message": "Message",
+  "myProfile": "My Profile",
+  "myAccount": "My account",
+  "myEyeHealth": "My eye health",
+  "lookStraightAheadAndKeepYourFaceInside": "Look straight ahead and keep your face inside the guide",
+  "myOrders": "My Orders",
+  "myAppointments": "My appointments",
+  "myAppointmentsPrescriptionAndFrames": "My appointments, prescription and frames",
+  "myPurchases": "My purchases",
+  "myOrders2": "My orders",
+  "myOptiflowPoints": "My OptiFlow points",
+  "myPrescriptions": "My prescriptions",
+  "fixedAmountS": "Fixed amount (S/)",
+  "frame": "Frame",
+  "frameRegistered": "Frame registered",
+  "frame2": "Frame {value1}",
+  "@frame2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "frame3": "Frame: {value1}",
+  "@frame3": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOptionalEGSchoolCampaign": "Reason (optional), e.g. School campaign",
+  "reasonForVisitVisualAcuityFindings": "Reason for visit, visual acuity, findings...",
+  "reasonForRejection": "Reason for rejection",
+  "reasonForDelay": "Reason for delay",
+  "movements": "Movements · {value1}",
+  "@movements": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "more": "More",
+  "moreTools": "More tools",
+  "minCharacters": "Min. {value1} characters",
+  "@minCharacters": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "minimum": "Minimum",
+  "atLeastCharacters": "At least {value1} characters",
+  "@atLeastCharacters": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "noOtherPatientCanViewYourInformation": "No other patient can view your information.",
+  "weCouldNotFindThisAppointment": "We could not find this appointment.",
+  "thereAreNoAppointmentsWaitingForConsultationToday": "There are no appointments waiting for consultation today.",
+  "thereIsNoDataForThisMonth": "There is no data for this month.",
+  "thereAreNoAvailableTimesForThisDate": "There are no available times for this date.",
+  "thereAreNoAvailableTimesForThisDay": "There are no available times for this day.",
+  "thereAreNoFramesInThisCategoryYet": "There are no frames in this category yet.",
+  "noFramesMatchYourSearch": "No frames match your search.",
+  "thereAreNoMoreAppointmentsToday": "There are no more appointments today.",
+  "noPatientsMatchThoseCriteria": "No patients match those criteria.",
+  "noPatientsMatchYourSearch": "No patients match your search.",
+  "thereAreNoRegisteredSuppliers": "There are no registered suppliers.",
+  "thereAreNoOpenTimeSlotsThatDay": "There are no open time slots that day.",
+  "thereAreNoAvailableSlotsTheAdministratorCan": "There are no available slots. The administrator can open them in More > Opening hours.",
+  "thereIsNoConfirmedBooking": "There is no confirmed booking.",
+  "thereAreNoOpticalStoresWithin5Km": "There are no optical stores within 5 km.",
+  "thereAreNoOpticalStoresAvailableForBooking": "There are no optical stores available for booking.",
+  "thereAreNoOrdersAtThisStage": "There are no orders at this stage.",
+  "theRequestedPatientWasNotFound": "The requested patient was not found.",
+  "thePatientWasNotFound": "The patient was not found.",
+  "thisPatientSAppointmentWasNotFound": "This patient's appointment was not found.",
+  "theAppointmentWasNotFound": "The appointment was not found.",
+  "theFrameWasNotFoundOrCouldNot": "The frame was not found or could not be loaded.",
+  "timeSlotsCouldNotBeOpened": "Time slots could not be opened.",
+  "opticalStoresCouldNotBeSearched": "Optical stores could not be searched.",
+  "stockAlertsCouldNotBeLoaded": "Stock alerts could not be loaded.",
+  "appointmentsCouldNotBeLoaded": "Appointments could not be loaded.",
+  "opticalStoresCouldNotBeLoaded": "Optical stores could not be loaded.",
+  "opticalStoresCouldNotBeLoadedTryAgain": "Optical stores could not be loaded. Try again.",
+  "opticalStoresCouldNotBeLoadedCheckYour": "Optical stores could not be loaded. Check your connection and try again.",
+  "ordersCouldNotBeLoaded": "Orders could not be loaded.",
+  "availableTimesCouldNotBeLoaded": "Available times could not be loaded.",
+  "movementsCouldNotBeLoaded": "Movements could not be loaded.",
+  "patientsCouldNotBeLoaded": "Patients could not be loaded.",
+  "suppliersCouldNotBeLoaded": "Suppliers could not be loaded.",
+  "timeSlotsCouldNotBeLoaded": "Time slots could not be loaded.",
+  "yourAppointmentsCouldNotBeLoadedTryAgain": "Your appointments could not be loaded. Try again.",
+  "yourPurchasesCouldNotBeLoaded": "Your purchases could not be loaded.",
+  "yourDetailsCouldNotBeLoaded": "Your details could not be loaded.",
+  "yourNotificationsCouldNotBeLoaded": "Your notifications could not be loaded.",
+  "mercadoPagoCouldNotBeOpened": "Mercado Pago could not be opened.",
+  "mercadoPagoCouldNotBeOpenedTryAgain": "Mercado Pago could not be opened. Try again.",
+  "theCameraCouldNotBeOpenedTapTo": "The camera could not be opened. Tap to retry or enter the SKU below.",
+  "faceDetectionCouldNotBeEnabled": "Face detection could not be enabled",
+  "thePriceCouldNotBeUpdated": "The price could not be updated.",
+  "theAppointmentCouldNotBeBooked": "The appointment could not be booked.",
+  "theAppointmentCouldNotBeCanceled": "The appointment could not be canceled.",
+  "theFrameCatalogCouldNotBeLoaded": "The frame catalog could not be loaded.",
+  "theCatalogCouldNotBeLoaded": "The catalog could not be loaded.",
+  "yourOpticalStoreSInventoryCouldNotBe": "Your optical store's inventory could not be loaded.",
+  "staffMembersCouldNotBeLoaded": "Staff members could not be loaded.",
+  "theReportCouldNotBeLoaded": "The report could not be loaded.",
+  "theClinicalSummaryCouldNotBeLoaded": "The clinical summary could not be loaded.",
+  "theAgendaCouldNotBeLoaded": "The agenda could not be loaded.",
+  "theOrderCouldNotBeLoaded": "The order could not be loaded.",
+  "thePrescriptionCouldNotBeLoaded": "The prescription could not be loaded.",
+  "theQuotationCouldNotBeCompletedTryAgain": "The quotation could not be completed. Try again.",
+  "theOperationCouldNotBeCompletedTryAgain": "The operation could not be completed. Try again.",
+  "theRequestCouldNotBeCompleted": "The request could not be completed ({value1}).",
+  "@theRequestCouldNotBeCompleted": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theSaleCouldNotBeCompletedTryAgain": "The sale could not be completed. Try again.",
+  "theBookingCouldNotBeConfirmedCheckYour": "The booking could not be confirmed. Check your appointments before trying again.",
+  "theRatingCouldNotBeSent": "The rating could not be sent.",
+  "yourResponseCouldNotBeSent": "Your response could not be sent.",
+  "theReportCouldNotBeExported": "The report could not be exported.",
+  "theFileCouldNotBeSaved": "The file could not be saved.",
+  "theChangeCouldNotBeSaved": "The change could not be saved.",
+  "theOpticalStoreCouldNotBeSaved": "The optical store could not be saved.",
+  "yourProfileCouldNotBeSaved": "Your profile could not be saved.",
+  "thePatientCouldNotBeRegistered": "The patient could not be registered.",
+  "theSupplierCouldNotBeRegistered": "The supplier could not be registered.",
+  "theFrameCouldNotBeRegistered": "The frame could not be registered.",
+  "theAppointmentCouldNotBeRescheduled": "The appointment could not be rescheduled.",
+  "theClosureOfThisAppointmentCouldNotBe": "The closure of this appointment could not be verified.",
+  "theSavedMedicalHistoryCouldNotBeVerified": "The saved medical history could not be verified.",
+  "theStockEntryCouldNotBeVerifiedCheck": "The stock entry could not be verified. Check movements before retrying.",
+  "theExaminationRecordCouldNotBeVerified": "The examination record could not be verified.",
+  "noUpcomingAppointments": "No upcoming appointments.",
+  "youHaveNoCanceledAppointments": "You have no canceled appointments.",
+  "youHaveNoUpcomingAppointments": "You have no upcoming appointments",
+  "youHaveNoUpcomingAppointments2": "You have no upcoming appointments.",
+  "youHaveNoMoreActiveOrders": "You have no more active orders",
+  "youHaveNoMoreDeliveredOrders": "You have no more delivered orders",
+  "youHaveNoNotificationsYet": "You have no notifications yet.",
+  "weDoNotSellOrShareYourData": "We do not sell or share your data with third parties. The exception is Mercado Pago, solely to process your payments.",
+  "name": "Name",
+  "fullName": "Full name",
+  "nameOrBusinessName": "Name or business name",
+  "notifications": "Notifications",
+  "notificationsToTellYouAboutYourAppointmentsAnd": "Notifications: to tell you about your appointments and order progress.",
+  "newAppointment": "New appointment",
+  "newQuotation": "New quotation",
+  "newDeliveryDate": "New delivery date",
+  "newFrame": "New frame",
+  "newSale": "New sale",
+  "newPatient": "New Patient",
+  "newStaffMember": "New staff member",
+  "newPatient2": "New patient",
+  "newPriceS": "New price (S/)",
+  "newSupplier": "New supplier",
+  "newThisMonth": "New this month",
+  "examinationNotes": "EXAMINATION NOTES",
+  "notesAndInstructions": "NOTES AND INSTRUCTIONS",
+  "notes": "Notes",
+  "eye": "Eye",
+  "rightEye": "Right eye",
+  "leftEye": "Left eye",
+  "optional": "Optional",
+  "optional0To4": "Optional · 0 to 4",
+  "optionalDdMmYyyy": "Optional · dd/mm/yyyy",
+  "operation": "Operation",
+  "optiflowConnectsPatientsWithOpticalStoresToBook": "OptiFlow connects patients with optical stores to book appointments, view prescriptions, track orders and pay.",
+  "optiflowVersion": "OptiFlow · Version {value1}",
+  "@optiflowVersion": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "optometrist": "Optometrist",
+  "optiflowOptometrist": "OptiFlow optometrist",
+  "opticalStoreOptometrist": "Optical store optometrist",
+  "workOrderOt": "Work order OT-{value1}",
+  "@workOrderOt": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "delayedOrder": "Delayed order",
+  "workOrder": "Work order",
+  "orderMovedTo": "Order moved to {value1}.",
+  "@orderMovedTo": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSentToTheLaboratory": "Order sent to the laboratory.",
+  "sortByDate": "Sort by date",
+  "tryingOnNow": "TRYING ON NOW",
+  "virtualTryOn": "VIRTUAL TRY-ON",
+  "patient": "Patient",
+  "activePatient": "Active patient",
+  "registeredPatient": "Registered patient",
+  "patients": "Patients",
+  "recentPatients": "Recent patients",
+  "paid": "Paid",
+  "paidWithCloseTheSaleToIssueThe": "Paid with {value1}. Close the sale to issue the receipt.",
+  "@paidWithCloseTheSaleToIssueThe": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "paidAwaitingClosure": "Paid · awaiting closure",
+  "payByCardOrYape": "Pay by card or Yape",
+  "payment": "Payment",
+  "paymentConfirmed": "Payment confirmed",
+  "paymentPending": "Payment pending",
+  "payments": "Payments",
+  "toPayByCardOrYapeThePatient": "To pay by card or Yape, the patient opens My purchases in their app and taps Pay.",
+  "moveTo": "Move to {value1}",
+  "@moveTo": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "order": "Order",
+  "order2": "Order #{value1}",
+  "@order2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "order3": "Order #{value1} · {value2}",
+  "@order3": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "activeOrder": "Active order",
+  "orderNotFound": "Order not found.",
+  "orderReceived": "Order received",
+  "orders": "Orders",
+  "deliveredOrders": "Delivered orders",
+  "readyOrders": "Ready orders",
+  "pending": "Pending",
+  "awaitingConfirmation": "Awaiting confirmation",
+  "awaitingPayment": "Awaiting payment",
+  "pendingAndSent": "Pending and sent",
+  "pending2": "Pending · {value1}",
+  "@pending2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "penicillinPollen": "Penicillin, pollen",
+  "profile": "Profile",
+  "profileUpdated": "Profile updated.",
+  "phonePermissions": "Phone permissions",
+  "staff": "Staff",
+  "clinicalStaff": "Clinical staff",
+  "privacyPolicy": "Privacy Policy",
+  "toBeAssignedAtTheOpticalStore": "To be assigned at the optical store",
+  "toBeConfirmed": "To be confirmed",
+  "forExampleAt": "For example, at {value1}.",
+  "@forExampleAt": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "awaitingManufacture": "Awaiting manufacture",
+  "percentage": "Percentage",
+  "priceS": "Price (S/)",
+  "priceUpdatedTo": "Price updated to {value1}.",
+  "@priceUpdatedTo": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "priceUpdated": "Price updated.",
+  "lensPriceS": "Lens price (S/)",
+  "preferences": "Preferences",
+  "preparing": "Preparing...",
+  "prepareAnotherQuotation": "Prepare another quotation",
+  "firstTimeSlot": "First time slot: {value1}",
+  "@firstTimeSlot": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "prism": "Prism",
+  "privacyAndSecurity": "Privacy and security",
+  "tryOnVirtually": "Try on virtually",
+  "lensProductionProgress": "Lens production progress",
+  "production": "Production",
+  "productionAndDeliveries": "Production and deliveries",
+  "products": "Products",
+  "professional": "Professional",
+  "supplier": "Supplier",
+  "supplierRegistered": "Supplier {value1} registered.",
+  "@supplierRegistered": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "suppliers": "Suppliers",
+  "tryYourGlassesOnFromHome": "Try your glasses on from home",
+  "virtualTryOn2": "Virtual try-on",
+  "tryNow": "Try now",
+  "nextConsultation": "Next consultation",
+  "nextAppointment": "Next appointment",
+  "upcoming": "Upcoming",
+  "nextFollowUpRecommendedIn9Months": "Next follow-up recommended in 9 months",
+  "youCanChangeYourNameAndPhoneNumber": "You can change your name and phone number in My Profile → Edit profile. To delete your data, contact your optical store.",
+  "bookingSent": "BOOKING SENT",
+  "pickupAt": "PICKUP AT",
+  "prescription": "Prescription",
+  "previousPrescription": "Previous prescription",
+  "prescriptionFrom": "Prescription from {value1}",
+  "@prescriptionFrom": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "prescriptionIssuedAtTheOpticalStore": "Prescription issued at the optical store",
+  "currentPrescription": "Current prescription",
+  "opticalPrescription": "Optical prescription",
+  "rejected": "Rejected",
+  "reject": "Reject",
+  "youReceive100PointsOnYourBirthdayYour": "You receive 100 points on your birthday. Your balance appears in My Profile.",
+  "youWillReceiveAReminder24HoursBefore": "You will receive a reminder 24 hours before your appointment.",
+  "reminderEnabled": "Reminder enabled",
+  "registeredInOptiflow": "Registered in OptiFlow",
+  "registered": "Registered · {value1}",
+  "@registered": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "registering": "Registering...",
+  "register": "Register",
+  "recordDeliveryToThePatient": "Record delivery to the patient",
+  "recordExamination": "Record examination",
+  "registerFrame": "Register frame",
+  "registerSupplier": "Register supplier",
+  "recordReplenishment": "Record replenishment",
+  "recordSale": "Record sale",
+  "signUp": "Sign up",
+  "quickPatientRegistration": "Quick patient registration",
+  "retry": "Retry",
+  "retryAppointmentClosure": "Retry appointment closure",
+  "replenish": "Replenish",
+  "report": "Report",
+  "reportDelay": "Report delay",
+  "reportSaved": "Report saved.",
+  "reports": "Reports",
+  "supplierReplenishment": "Supplier replenishment",
+  "stockReplenishment": "Stock replenishment",
+  "replenishmentRecorded": "Replenishment recorded",
+  "rescheduleAppointment": "Reschedule appointment",
+  "rescheduleAppointment2": "Reschedule appointment",
+  "needsAttention": "Needs attention",
+  "appointmentBooking": "Appointment booking",
+  "bookYourEyeExamination": "Book your eye examination",
+  "booked": "Booked",
+  "bookAppointment": "Book appointment",
+  "weWillBookTheNewTimeSlotAnd": "We will book the new time slot and then cancel the previous appointment.",
+  "youBookTheTimeSlotTheOpticalStore": "You book the time slot; the optical store reviews your needs and confirms the appropriate service.",
+  "youRatedOutOf5Stars": "You rated {value1} out of 5 stars",
+  "@youRatedOutOf5Stars": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "results": "Results",
+  "nearbyResults": "Nearby results",
+  "summary": "Summary",
+  "pickup": "Pickup",
+  "pickups": "Pickups",
+  "delayReportedThePatientWasNotified": "Delay reported; the patient was notified.",
+  "delay": "Delay: {value1}",
+  "@delay": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "checkTheTimes": "Check the times.",
+  "checkTheProductPricesAndDescriptions": "Check the product prices and descriptions.",
+  "role": "Role: {value1}",
+  "@role": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "faceDetected": "Face detected",
+  "stockAt": "STOCK AT {value1}",
+  "@stockAt": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "room1": "Room 1",
+  "stockOut": "Stock out",
+  "timeSlotsWereOpened": "{value1} time slots were opened.",
+  "@timeSlotsWereOpened": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "timeSlotsWillBeOpened": "{value1} time slots will be opened.",
+  "@timeSlotsWillBeOpened": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "theReceiptWasIssuedAndTheWorkOrder": "The receipt was issued and the work order was created.",
+  "setDuringTheFirstReplenishment": "Set during the first replenishment",
+  "yourTimeSlotAtWillBecomeAvailableIf": "Your time slot at {value1} will become available. If you need it later, you will have to book again.",
+  "@yourTimeSlotAtWillBecomeAvailableIf": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "upToUnitsCanBeAdded": "Up to {value1} units can be added.",
+  "@upToUnitsCanBeAdded": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "wasRegisteredAs": "{value1} was registered as {value2}.",
+  "@wasRegisteredAs": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "theLatestPrescriptionIsUsed": "The latest prescription is used.",
+  "tracking": "Tracking",
+  "chooseWhereYouWouldLikeToBeSeen": "Choose where you would like to be seen.",
+  "selectTime": "Select time",
+  "selectAppointment": "Select appointment",
+  "selectATimeSlot": "Select a time slot",
+  "selectAnAvailableTimeSlotToContinue": "Select an available time slot to continue.",
+  "selectADate": "Select a date",
+  "selectAFrameToSeeWhichNearbyOptical": "Select a frame to see which nearby optical stores have it.",
+  "selectAnOpticalStoreAndATimeSlot": "Select an optical store and a time slot.",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "separateItemsWithCommasLeaveAnythingThatDoes": "Separate items with commas. Leave anything that does not apply blank.",
+  "thisWillBeTheirTemporaryPassword": "This will be their temporary password",
+  "ifYouCannotAttendAnAppointmentCancelIt": "If you cannot attend an appointment, cancel it so another patient can book the time slot.",
+  "ifYouShareYourPhoneSignOutFrom": "If you share your phone, sign out from My Profile.",
+  "nextAppointments": "Next appointments",
+  "noAlertsYet": "No alerts yet",
+  "noAlertsYet2": "No alerts yet.",
+  "unassigned": "Unassigned",
+  "offlineDataUpdatedOn": "Offline · data updated on {value1}",
+  "@offlineDataUpdatedOn": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "noContactDetails": "No contact details",
+  "noRecordedFollowUps": "No recorded follow-ups",
+  "noDate": "No date",
+  "noPhoto": "No photo",
+  "noLenses": "No lenses",
+  "noMovementsInThisPeriod": "No movements in this period.",
+  "noNotes": "No notes",
+  "noNotes2": "No notes.",
+  "noProducts": "No products",
+  "noSuppliers": "No suppliers",
+  "noPrescriptions": "No prescriptions",
+  "outOfStock": "Out of stock",
+  "outOfStockAtThisOpticalStore": "Out of stock at this optical store",
+  "outOfStockAtYourOpticalStore": "Out of stock at your optical store",
+  "currentlyOutOfStock": "Currently out of stock",
+  "noAvailableTimeSlots": "No available time slots",
+  "noVisits": "No visits",
+  "onlyTheAdministratorWithAnAssignedOpticalStore": "Only the administrator with an assigned optical store can record stock entries.",
+  "currentStock": "Current stock",
+  "currentStockUnits": "Current stock: {value1} units",
+  "@currentStockUnits": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "lowStock": "Low stock",
+  "criticalStock": "Critical stock",
+  "criticalStockAndOrders": "Critical stock and orders",
+  "initialStockAtYourOpticalStore": "Initial stock at your optical store",
+  "minimumStock": "Minimum stock",
+  "resultingStockUnits": "Resulting stock: {value1} units",
+  "@resultingStockUnits": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "unconfirmedStock": "Unconfirmed stock: {value1}",
+  "@unconfirmedStock": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "subtotal": "Subtotal",
+  "branch": "Branch",
+  "sat": "SAT",
+  "yesCancel": "Yes, cancel",
+  "phone": "PHONE",
+  "opticalStoreWorkshop": "Optical store workshop",
+  "afternoon": "Afternoon",
+  "card": "Card",
+  "weWillNotifyYou24HoursInAdvance": "We will notify you 24 hours in advance.",
+  "weLookForwardToSeeingYouArrive10": "We look forward to seeing you. Arrive 10 minutes before your appointment.",
+  "phone2": "Phone",
+  "mobilePhone": "Mobile phone",
+  "averageSale": "Average sale {value1}",
+  "@averageSale": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendedFrameType": "Recommended frame type",
+  "tapHereToAllowCameraAccessOrEnable": "Tap here to allow camera access (or enable it in Settings).",
+  "tapHereToAllowCameraAccessOrEnable2": "Tap here to allow camera access (or enable it in Settings).\nYou can also enter the SKU below.",
+  "tapToRespond": "Tap to respond",
+  "tapToViewOpticalStores": "Tap to view optical stores.",
+  "tapAPinToViewTheOpticalStore": "Tap a pin to view the optical store",
+  "all": "All",
+  "noPatientsHaveBeenRegisteredYet": "No patients have been registered yet.",
+  "thereAreNoSuppliersYet": "There are no suppliers yet.",
+  "everythingIsReadyToGetStarted": "Everything is ready to get started.",
+  "all2": "All",
+  "all3": "All ({value1})",
+  "@all3": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Total",
+  "totalPatients": "Total patients",
+  "workingOnYourLenses": "Working on your lenses",
+  "treatment": "Treatment",
+  "treatments": "Treatments",
+  "yourAccess": "Your access",
+  "yourPasswordIsStoredEncryptedNeitherTheOptiflow": "Your password is stored encrypted. Neither the OptiFlow team nor the optical store can see it.",
+  "yourAccount": "Your account",
+  "yourAccountCannotRegisterPatients": "Your account cannot register patients.",
+  "yourAccountDoesNotHavePermissionToPerform": "Your account does not have permission to perform this action.",
+  "yourAccountHasNoAssignedOpticalStoreFor": "Your account has no assigned optical store for stock queries.",
+  "yourAccountHasNoAssignedOpticalStore": "Your account has no assigned optical store.",
+  "yourAccountHasNoAssignedOpticalStoreAsk": "Your account has no assigned optical store. Ask the administrator to assign one.",
+  "onlyYouAndAuthorizedOpticalStoreStaffCan": "Only you and authorized optical store staff can view your clinical history and prescriptions.",
+  "yourTimeSlotWasBooked": "Your time slot was booked",
+  "yourInformation": "Your information",
+  "yourWorkdayAtAGlance": "Your workday at a glance",
+  "yourFirstAndLastName": "Your first and last name",
+  "yourOpinionHelpsOtherPatientsChooseAnOptical": "Your opinion helps other patients choose an optical store.",
+  "yourOrderIsDelayed": "Your order is delayed: {value1}",
+  "@yourOrderIsDelayed": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "yourLatestPrescription": "Your latest prescription",
+  "yourSessionExpiresAfter24HoursYouWill": "Your session expires after 24 hours. You will then need to sign in again.",
+  "yourSessionExpiredSignInAgain": "Your session expired. Sign in again.",
+  "yourOpticalStoreAlwaysNearby": "Your optical store, always nearby",
+  "yourLastPaymentWasDeclinedYouCanTry": "Your last payment was declined. You can try again.",
+  "timeSlotsForThatDay": "Time slots for that day · {value1}",
+  "@timeSlotsForThatDay": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "availableSlotsAtYourOpticalStore": "Available slots at your optical store",
+  "yourHealthData": "Your health data",
+  "yourHealthDataIsStoredSecurely": "Your health data is stored securely.",
+  "yourLensesAreInProgress": "Your lenses are in progress",
+  "yourLensesAreReadyForPickup": "Your lenses are ready for pickup",
+  "yourLensesWereDelivered": "Your lenses were delivered",
+  "technician": "Technician",
+  "technicianAssigned": "Technician assigned.",
+  "laboratoryTechnician": "Laboratory technician",
+  "termsOfService": "Terms of Service",
+  "termsAndPrivacy": "Terms and privacy",
+  "location": "Location",
+  "locationToShowNearbyOpticalStoresOnThe": "Location: to show nearby optical stores on the map. You can decline and still search for optical stores.",
+  "units": "Units",
+  "unitsAtYourOpticalStore": "Units at your optical store",
+  "unitsBeingAdded": "Units being added",
+  "unitsSold": "Units sold",
+  "useOurArCameraToSeeHowThey": "Use our AR camera to see how they look on you",
+  "weUseYourNameEmailPhoneNumberAppointments": "We use your name, email, phone number, appointments, prescriptions and purchases only to provide the service.",
+  "usingTheApp": "Using the app",
+  "sale": "Sale",
+  "sale2": "Sale #{value1}",
+  "@sale2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "saleConfirmed": "Sale confirmed",
+  "saleRecorded": "Sale recorded",
+  "paidSales": "Paid sales",
+  "salesAwaitingClosure": "Sales awaiting closure",
+  "salesAndPayments": "Sales and payments",
+  "thisMonthSSalesProductionAndInventory": "This month's sales, production and inventory",
+  "viewAgenda": "View agenda",
+  "viewPatientRecord": "View patient record",
+  "viewMap": "View map",
+  "viewMyAppointments": "View my appointments",
+  "viewWorkOrder": "View work order",
+  "viewOrders": "View orders",
+  "viewProduct": "View product",
+  "viewStock": "View stock",
+  "viewAll": "View all",
+  "viewAll2": "View all",
+  "viewSale": "View sale",
+  "viewOpticalStoresWithAvailability": "View optical stores with availability",
+  "backToMedicalHistory": "Back to medical history",
+  "reload": "Reload",
+  "reloadRecord": "Reload record",
+  "backToToday": "Back to today",
+  "backToAgenda": "Back to agenda",
+  "backToHome": "Back to home",
+  "thereAreAlreadyOpenTimeSlotsInThat": "There are already open time slots in that range. Choose another time.",
+  "yape": "Yape",
+  "nearYou": "near you",
+  "framesFacesConsecutiveFailures": "frames: {value1} · faces: {value2} · consecutive failures: {value3}\n{value4}\n",
+  "@framesFacesConsecutiveFailures": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      }
+    }
+  },
+  "onTheMap": "on the map",
+  "modelsOutOfStockHere": "models out of stock here",
+  "fixedAmount": "fixed amount",
+  "framesBelowTheMinimum": "frames below the minimum",
+  "toBeConfirmed2": "to be confirmed",
+  "noDate2": "no date",
+  "isNowThisTakesEffectAtTheirNext": "{value1} is now {value2}; this takes effect at their next sign-in.",
+  "@isNowThisTakesEffectAtTheirNext": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsNeedAttention": "{value1} alerts need attention",
+  "@alertsNeedAttention": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "delayed2": "{value1} delayed",
+  "@delayed2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationsCompletedInTheWaitingRoom": "{value1} consultations completed · {value2} in the waiting room",
+  "@consultationsCompletedInTheWaitingRoom": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "stockProduction": "{value1} stock · {value2} production",
+  "@stockProduction": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "onTheWay": "{value1} on the way",
+  "@onTheWay": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "atThisOpticalStore": "{value1} at this optical store",
+  "@atThisOpticalStore": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsInTheChainSCatalog": "{value1} models in the chain's catalog.",
+  "@modelsInTheChainSCatalog": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersAreWaitingForPickup": "{value1} orders are waiting for pickup.",
+  "@ordersAreWaitingForPickup": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "awaitingConsultation": "{value1} awaiting consultation",
+  "@awaitingConsultation": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "awaitingDelivery": "{value1} awaiting delivery",
+  "@awaitingDelivery": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "toReplenish": "{value1} to replenish",
+  "@toReplenish": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "canSignInAgain": "{value1} can sign in again.",
+  "@canSignInAgain": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "prescriptionsAvailable": "{value1} prescriptions available",
+  "@prescriptionsAvailable": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "hasMinimum": "{value1} has {value2} {value3} (minimum {value4}).",
+  "@hasMinimum": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsAboveTheMinimum": "{value1} units above the minimum",
+  "@unitsAboveTheMinimum": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsAvailable": "{value1} units available",
+  "@unitsAvailable": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "canNoLongerSignIn": "{value1} can no longer sign in.",
+  "@canNoLongerSignIn": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentAtTheOpticalStore": "{value1} · Appointment at the optical store",
+  "@appointmentAtTheOpticalStore": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "arCamera": "{value1} · AR Camera",
+  "@arCamera": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "eyeExamination2": "{value1} · Eye examination",
+  "@eyeExamination2": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "opticalStores": "{value1} optical stores {value2}",
+  "@opticalStores": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "thankYouForYourRating": "Thank you for your rating!",
+  "openstreetmapContributors": "© OpenStreetMap contributors",
+  "cancelThisAppointment": "Cancel this appointment?",
+  "howDoIChangeMyDetails": "How do I change my details?",
+  "howDoICancelOrRescheduleAnAppointment": "How do I cancel or reschedule an appointment?",
+  "howDoIPay": "How do I pay?",
+  "howDoIBookAnAppointment": "How do I book an appointment?",
+  "howDoIKnowWhenMyGlassesAre": "How do I know when my glasses are ready?",
+  "howWasYourExperienceAt": "How was your experience at {value1}?",
+  "@howWasYourExperienceAt": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "whereCanIFindMyPrescription": "Where can I find my prescription?",
+  "needHelp": "Need help?",
+  "needMoreHelp": "Need more help?",
+  "forgotYourPassword": "Forgot your password?",
+  "whichPatientIsThisQuotationFor": "Which patient is this quotation for?",
+  "whatAreOptiflowPoints": "What are OptiFlow points?",
+  "alreadyKnowWhatYouLike": "ALREADY KNOW WHAT YOU LIKE?",
+  "opticalStore": "Optical store",
+  "optiflowOpticalStore": "OptiFlow optical store",
+  "opticalStoreSavedToYourFavorites": "Optical store saved to your favorites.",
+  "workOrders": "Work orders",
+  "workOrders2": "Work orders",
+  "ordersSynchronizedWithTheBackend": "Orders synchronized with the backend.",
+  "lastVisit": "LAST VISIT",
+  "latestPrescription": "Latest Prescription",
+  "latestPrescription2": "Latest prescription",
+  "lastCheckUp": "Last check-up",
+  "last30Days": "last 30 days",
+  "englishUnitedStates": "English (United States)",
+  "spanishLatinAmerica": "Spanish (Latin America)",
+  "canceled2": "Canceled",
+  "chooseLanguage": "Choose language",
+  "languageSaved": "Language saved",
+  "workshopStatus": "In the workshop",
+  "qualityControlStatus": "Quality control",
+  "readyForDeliveryStatus": "Ready for delivery",
+  "salesReportLabel": "Sales",
+  "singleUnit": "unit",
+  "orderPatientDue": "{value1} for {value2}: {value3}.",
+  "@orderPatientDue": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  }
+}

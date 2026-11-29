@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:intl/intl.dart';
 
 import 'package:logix_optiflow/core/time/store_time.dart';
@@ -25,16 +26,16 @@ abstract final class PatientViewMapper {
     final at = StoreTime.clock(start);
     return AppointmentUi(
       id: id,
-      day: DateFormat('d', 'es').format(at),
-      month: DateFormat('MMM', 'es').format(at).replaceAll('.', '').toUpperCase(),
-      monthName: _cap(DateFormat('MMMM', 'es').format(at)),
-      weekday: _cap(DateFormat('EEEE', 'es').format(at)),
+      day: DateFormat('d', AppText.localeName).format(at),
+      month: DateFormat('MMM', AppText.localeName).format(at).replaceAll('.', '').toUpperCase(),
+      monthName: _cap(DateFormat('MMMM', AppText.localeName).format(at)),
+      weekday: _cap(DateFormat('EEEE', AppText.localeName).format(at)),
       time: DateFormat('HH:mm').format(at),
       endTime: DateFormat('HH:mm').format(StoreTime.clock(end)),
       title: title,
       storeName: storeName,
       storeAddress: storeAddress,
-      professional: 'Por asignar en la óptica',
+      professional: AppText.current.toBeAssignedAtTheOpticalStore,
       status: status,
       isPast: isPast,
       fromApi: fromApi,
@@ -56,10 +57,10 @@ abstract final class PatientViewMapper {
       title: title,
       storeName: storeName,
       storeAddress: storeAddress,
-      day: DateFormat('d', 'es').format(date),
-      month: DateFormat('MMM', 'es').format(date).replaceAll('.', '').toUpperCase(),
-      monthName: _cap(DateFormat('MMMM', 'es').format(date)),
-      weekday: _cap(DateFormat('EEEE', 'es').format(date)),
+      day: DateFormat('d', AppText.localeName).format(date),
+      month: DateFormat('MMM', AppText.localeName).format(date).replaceAll('.', '').toUpperCase(),
+      monthName: _cap(DateFormat('MMMM', AppText.localeName).format(date)),
+      weekday: _cap(DateFormat('EEEE', AppText.localeName).format(date)),
       time: time,
       endTime: _plusMinutes(time, 45),
       status: AppointmentStatus.pending,
@@ -91,18 +92,18 @@ abstract final class PatientViewMapper {
     final delivery = DateTime.tryParse(order.estimatedDelivery ?? '');
     final frame = items.where((i) => i.type == 'FRAME').firstOrNull?.description;
     final lenses = items.where((i) => i.type != 'FRAME').map((i) => i.description).join(' · ');
-    String shortDateTime(DateTime at) => DateFormat("d MMM · HH:mm", 'es').format(StoreTime.clock(at));
+    String shortDateTime(DateTime at) => DateFormat("d MMM · HH:mm", AppText.localeName).format(StoreTime.clock(at));
     final history = [for (final change in order.statusHistory) shortDateTime(change.changedAt)];
     return OrderUi(
       id: id,
       code: 'OF-${id.substring(0, id.length < 4 ? id.length : 4).toUpperCase()}',
-      title: frame != null ? 'Lentes ópticos + montura' : 'Lentes ópticos',
-      dateLabel: DateFormat('d MMM', 'es').format(StoreTime.clock(created)),
+      title: frame != null ? AppText.current.prescriptionLensesFrame : AppText.current.prescriptionLenses,
+      dateLabel: DateFormat('d MMM', AppText.localeName).format(StoreTime.clock(created)),
       step: step,
-      estimate: delivery == null ? 'por confirmar' : DateFormat("d 'de' MMMM", 'es').format(delivery),
-      product: frame ?? 'Lentes',
-      productDetail: lenses.isNotEmpty ? lenses : (order.lensSpecification ?? 'Lentes'),
-      pickup: storeName ?? 'Óptica OptiFlow',
+      estimate: delivery == null ? AppText.current.toBeConfirmed2 : DateFormat.MMMMd(AppText.localeName).format(delivery),
+      product: frame ?? AppText.current.lenses,
+      productDetail: lenses.isNotEmpty ? lenses : (order.lensSpecification ?? AppText.current.lenses),
+      pickup: storeName ?? AppText.current.optiflowOpticalStore,
       history: history.isEmpty ? [shortDateTime(created)] : history,
       fromApi: true,
       statusDates: {for (final change in order.statusHistory) change.status: shortDateTime(change.changedAt)},
@@ -117,19 +118,19 @@ abstract final class PatientViewMapper {
     final pending = sale.status == SaleStatus.pendingPayment;
     return PurchaseUi(
       id: sale.id,
-      date: date == null ? 'Sin fecha' : DateFormat('d MMM yyyy', 'es').format(StoreTime.clock(date)),
+      date: date == null ? AppText.current.noDate : DateFormat('d MMM yyyy', AppText.localeName).format(StoreTime.clock(date)),
       amount: amount == null ? '—' : soles(amount),
       paymentMethod: switch (method) {
-        null => 'Pago pendiente',
-        'CASH' => 'Efectivo',
-        'CARD' => 'Tarjeta',
-        'YAPE' => 'Yape',
+        null => AppText.current.paymentPending,
+        'CASH' => AppText.current.cash,
+        'CARD' => AppText.current.card,
+        'YAPE' => AppText.current.yape,
         _ => _cap(method.toLowerCase()),
       },
       status: switch (sale.status) {
-        SaleStatus.paid => 'Pagada',
-        SaleStatus.pendingPayment => 'Pendiente de pago',
-        SaleStatus.closed => 'Completada',
+        SaleStatus.paid => AppText.current.paid,
+        SaleStatus.pendingPayment => AppText.current.awaitingPayment,
+        SaleStatus.closed => AppText.current.completed2,
       },
       receiptNumber: sale.receiptNumber,
       payable: pending,
@@ -140,10 +141,10 @@ abstract final class PatientViewMapper {
   static HistoryEntry history(ClinicalRecord record) {
     final when = record.examinationDate == null ? null : StoreTime.clock(record.examinationDate!);
     return HistoryEntry(
-      date: when == null ? '—' : DateFormat('dd MMM yyyy', 'es').format(when).toUpperCase().replaceAll('.', ''),
-      title: 'Evaluación visual',
-      summary: record.observations ?? 'Sin observaciones',
-      professional: 'Optometrista de la óptica',
+      date: when == null ? '—' : DateFormat('dd MMM yyyy', AppText.localeName).format(when).toUpperCase().replaceAll('.', ''),
+      title: AppText.current.eyeExamination,
+      summary: record.observations ?? AppText.current.noNotes,
+      professional: AppText.current.opticalStoreOptometrist,
     );
   }
 
@@ -169,7 +170,7 @@ abstract final class PatientViewMapper {
       for (final record in withRx)
         PrescriptionItemUi(
           recordId: record.id!,
-          date: record.examinationDate == null ? 'Sin fecha' : DateFormat('d MMM yyyy', 'es').format(StoreTime.clock(record.examinationDate!)),
+          date: record.examinationDate == null ? AppText.current.noDate : DateFormat('d MMM yyyy', AppText.localeName).format(StoreTime.clock(record.examinationDate!)),
           summary: 'OD ${_rx(record.prescription!.sphereOd)} · OI ${_rx(record.prescription!.sphereOs)}',
         ),
     ];
@@ -182,7 +183,7 @@ abstract final class PatientViewMapper {
     return PrescriptionUi(
       patientName: name,
       date: DateFormat('dd/MM/yyyy').format(date),
-      issuedLabel: 'Emitida el ${DateFormat('d MMM yyyy', 'es').format(date)}',
+      issuedLabel: AppText.current.issuedOn((DateFormat('d MMM yyyy', AppText.localeName).format(date)).toString()),
       sphereOd: _rx(values.sphereOd),
       cylinderOd: _rx(values.cylinderOd),
       axisOd: values.axisOd == null ? '—' : '${values.axisOd}°',

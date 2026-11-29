@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -46,7 +47,7 @@ class ProductionViewModel extends ChangeNotifier {
   /// Tablero de producción armado con las órdenes reales.
   List<ProductionOrder> get productionOrders => [
         for (final order in _state.orders)
-          StaffViewMapper.productionOrder(order, _state.patientNames[order.patientId] ?? 'Paciente'),
+          StaffViewMapper.productionOrder(order, _state.patientNames[order.patientId] ?? AppText.current.patient),
       ];
 
   Future<void> refreshStaffOrders() async {
@@ -67,7 +68,7 @@ class ProductionViewModel extends ChangeNotifier {
       }));
       if (active()) _state = _state.copyWith(orders: loaded, patientNames: names);
     } catch (e) {
-      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : 'No se pudieron cargar las órdenes.');
+      if (active()) _state = _state.copyWith(error: () => e is ApiException ? e.message : AppText.current.ordersCouldNotBeLoaded);
     } finally {
       if (active()) _emit(_state.copyWith(loading: false));
     }

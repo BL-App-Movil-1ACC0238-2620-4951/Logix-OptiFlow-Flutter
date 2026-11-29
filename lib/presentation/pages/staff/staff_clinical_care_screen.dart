@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -60,6 +61,7 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final agendaVm = getIt<AgendaViewModel>();
     final careVm = getIt<ClinicalCareViewModel>();
     return ListenableBuilder(
@@ -74,23 +76,23 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
           child: StaffScaffold(
             tab: null,
             showBottomBar: false,
-            topBar: StaffTopBar(title: 'Atención clínica', onBack: () => _back(flow)),
+            topBar: StaffTopBar(title: AppText.current.clinicalCare, onBack: () => _back(flow)),
             body: ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               children: [
                 if (!hasContext)
                   ..._appointmentPicker(agendaVm)
                 else if (flow == null)
-                  const _CenteredNote('Cargando la ficha de la cita...')
+                   _CenteredNote(AppText.current.loadingAppointmentDetails)
                 else ...[
                   _CareHero(flow),
                   const SizedBox(height: 18),
                   if (flow.loading)
-                    const _CenteredNote('Cargando la ficha de la cita...')
+                     _CenteredNote(AppText.current.loadingAppointmentDetails)
                   else if (flow.loadError != null) ...[
                     _CenteredNote(flow.loadError!),
                     const SizedBox(height: 14),
-                    StaffButton(label: 'Reintentar', icon: LucideIcons.clock, onPressed: flow.load),
+                    StaffButton(label: AppText.current.retry, icon: LucideIcons.clock, onPressed: flow.load),
                   ] else ...[
                     if (flow.step != CareStep.done) ...[
                       _StepIndicator(flow.step.index),
@@ -132,11 +134,11 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
             StoreTime.isoDay(StoreTime.day(item.startsAt!)) == today)
         .toList();
     return [
-      const _StepTitle('Selecciona la cita', 'Elige la cita de hoy que vas a atender.'),
+       _StepTitle(AppText.current.selectAppointment, AppText.current.chooseTodaySAppointmentToStartTheConsultation),
       const SizedBox(height: 14),
-      if (agendaVm.state.loading) const _CenteredNote('Cargando la agenda...'),
+      if (agendaVm.state.loading)  _CenteredNote(AppText.current.loadingTheAgenda),
       if (agendaVm.state.error != null) ErrorBanner(agendaVm.state.error),
-      if (!agendaVm.state.loading && agendaVm.state.error == null && candidates.isEmpty) const _CenteredNote('No hay citas pendientes para atender hoy.'),
+      if (!agendaVm.state.loading && agendaVm.state.error == null && candidates.isEmpty)  _CenteredNote(AppText.current.thereAreNoAppointmentsWaitingForConsultationToday),
       for (final item in candidates)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -159,7 +161,7 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
         ),
       const SizedBox(height: 8),
       StaffButton(
-        label: 'Actualizar citas',
+        label: AppText.current.refreshAppointments,
         icon: LucideIcons.refreshCw,
         background: AppColors.white,
         foreground: AppColors.staffInk,
@@ -170,18 +172,18 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
   }
 
   List<Widget> _examination(ClinicalCareFlow flow) => [
-        const _StepTitle('Registrar examen', 'Abre la ficha clínica de esta cita con lo observado en la consulta.'),
+         _StepTitle(AppText.current.recordExamination, AppText.current.openThisAppointmentSClinicalRecordWithThe),
         const SizedBox(height: 14),
-        StaffLabel('Observaciones', trailing: '${flow.observations.length}/500'),
+        StaffLabel(AppText.current.notes, trailing: '${flow.observations.length}/500'),
         const SizedBox(height: 8),
         _CareInput(flow, 'observations', flow.observations, (v) => flow.observations = v,
-            placeholder: 'Motivo de consulta, agudeza visual, hallazgos...', maxLength: 500, lines: 5),
+            placeholder: AppText.current.reasonForVisitVisualAcuityFindings, maxLength: 500, lines: 5),
         const SizedBox(height: 20),
-        StaffButton(label: flow.saving ? 'Guardando...' : 'Registrar examen', icon: LucideIcons.check, onPressed: flow.saving ? null : flow.saveExamination),
+        StaffButton(label: flow.saving ? AppText.current.saving : AppText.current.recordExamination, icon: LucideIcons.check, onPressed: flow.saving ? null : flow.saveExamination),
       ];
 
   List<Widget> _history(ClinicalCareFlow flow) => [
-        const _StepTitle('Antecedentes médicos', 'Sepáralos con comas. Puedes dejar vacío lo que no aplique.'),
+         _StepTitle(AppText.current.medicalHistory2, AppText.current.separateItemsWithCommasLeaveAnythingThatDoes),
         if (flow.observations.trim().isNotEmpty) ...[
           const SizedBox(height: 12),
           Container(
@@ -189,27 +191,27 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(color: _staffSoft, borderRadius: BorderRadius.circular(12)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('OBSERVACIONES DEL EXAMEN', style: AppFonts.inter(fontSize: 8, color: AppColors.staffAccent, letterSpacing: 1)),
+              Text(AppText.current.examinationNotes, style: AppFonts.inter(fontSize: 8, color: AppColors.staffAccent, letterSpacing: 1)),
               const SizedBox(height: 4),
               Text(flow.observations, style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
             ]),
           ),
         ],
         const SizedBox(height: 16),
-        const StaffLabel('Alergias'),
+         StaffLabel(AppText.current.allergies),
         const SizedBox(height: 8),
-        _CareInput(flow, 'allergies', flow.allergies, (v) => flow.allergies = v, placeholder: 'Penicilina, polen'),
+        _CareInput(flow, 'allergies', flow.allergies, (v) => flow.allergies = v, placeholder: AppText.current.penicillinPollen),
         const SizedBox(height: 16),
-        const StaffLabel('Enfermedades previas'),
+         StaffLabel(AppText.current.previousConditions),
         const SizedBox(height: 8),
-        _CareInput(flow, 'conditions', flow.previousConditions, (v) => flow.previousConditions = v, placeholder: 'Diabetes, hipertensión'),
+        _CareInput(flow, 'conditions', flow.previousConditions, (v) => flow.previousConditions = v, placeholder: AppText.current.diabetesHighBloodPressure),
         const SizedBox(height: 16),
-        StaffLabel('Antecedentes oculares familiares', trailing: '${flow.familyHistory.length}/1000'),
+        StaffLabel(AppText.current.familyEyeHistory, trailing: '${flow.familyHistory.length}/1000'),
         const SizedBox(height: 8),
         _CareInput(flow, 'family', flow.familyHistory, (v) => flow.familyHistory = v,
-            placeholder: 'Glaucoma en la madre, miopía alta en el padre...', maxLength: 1000, lines: 4),
+            placeholder: AppText.current.motherWithGlaucomaFatherWithHighMyopia, maxLength: 1000, lines: 4),
         const SizedBox(height: 20),
-        StaffButton(label: flow.saving ? 'Guardando...' : 'Guardar antecedentes', icon: LucideIcons.chevronRight, onPressed: flow.saving ? null : flow.saveHistory),
+        StaffButton(label: flow.saving ? AppText.current.saving : AppText.current.saveMedicalHistory, icon: LucideIcons.chevronRight, onPressed: flow.saving ? null : flow.saveHistory),
       ];
 
   List<Widget> _prescription(ClinicalCareFlow flow) {
@@ -232,10 +234,10 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
     }
 
     return [
-      const _StepTitle('Receta óptica', 'Esfera y cilindro en dioptrías (ej. -1.75); eje en grados de 0 a 180.'),
+       _StepTitle(AppText.current.opticalPrescription, AppText.current.sphereAndCylinderInDioptersEG1),
       if (locked) ...[
         const SizedBox(height: 12),
-        Text('La receta ya está guardada. Reintenta para cerrar la cita.', style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
+        Text(AppText.current.thePrescriptionIsAlreadySavedRetryToClose, style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
       ],
       const SizedBox(height: 14),
       AppCard(
@@ -245,7 +247,7 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
         child: Column(children: [
           Row(children: [
             const SizedBox(width: 34),
-            for (final label in ['Esfera', 'Cilindro', 'Eje'])
+            for (final label in [AppText.current.sphere, AppText.current.cylinder, AppText.current.axis])
               Expanded(child: Text(label, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 10, color: AppColors.slate400))),
           ]),
           const SizedBox(height: 8),
@@ -255,27 +257,27 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
         ]),
       ),
       const SizedBox(height: 16),
-      const StaffLabel('Adición (cerca)', trailing: 'Opcional · 0 a 4'),
+       StaffLabel(AppText.current.additionNear, trailing: AppText.current.optional0To4),
       const SizedBox(height: 8),
       _CareInput(flow, 'addition', form.addition, (v) => form.addition = v, placeholder: '2.00', numeric: true, maxLength: 6, readOnly: locked),
       const SizedBox(height: 16),
-      const StaffLabel('Tratamiento', trailing: 'Opcional'),
+       StaffLabel(AppText.current.treatment, trailing: AppText.current.optional),
       const SizedBox(height: 8),
-      _CareInput(flow, 'treatment', form.treatment, (v) => form.treatment = v, placeholder: 'Antirreflejo, filtro de luz azul', maxLength: 255, readOnly: locked),
+      _CareInput(flow, 'treatment', form.treatment, (v) => form.treatment = v, placeholder: AppText.current.antiReflectiveBlueLightFilter, maxLength: 255, readOnly: locked),
       const SizedBox(height: 16),
-      const StaffLabel('Tipo de montura recomendada', trailing: 'Opcional'),
+       StaffLabel(AppText.current.recommendedFrameType, trailing: AppText.current.optional),
       const SizedBox(height: 8),
-      _CareInput(flow, 'frame', form.recommendedFrameType, (v) => form.recommendedFrameType = v, placeholder: 'Completa de acetato', maxLength: 255, readOnly: locked),
+      _CareInput(flow, 'frame', form.recommendedFrameType, (v) => form.recommendedFrameType = v, placeholder: AppText.current.fullAcetate, maxLength: 255, readOnly: locked),
       const SizedBox(height: 20),
       StaffButton(
-        label: flow.saving ? 'Guardando...' : locked ? 'Reintentar cierre de cita' : 'Guardar receta y finalizar',
+        label: flow.saving ? AppText.current.saving : locked ? AppText.current.retryAppointmentClosure : AppText.current.savePrescriptionAndFinish,
         icon: LucideIcons.check,
         onPressed: flow.saving ? null : flow.savePrescriptionAndFinish,
       ),
       if (!locked) ...[
         const SizedBox(height: 10),
         StaffButton(
-          label: 'Volver a antecedentes',
+          label: AppText.current.backToMedicalHistory,
           background: AppColors.white,
           foreground: AppColors.staffInk,
           border: AppColors.staffBorder,
@@ -298,20 +300,20 @@ class _ClinicalCareScreenState extends State<ClinicalCareScreen> {
               child: const Icon(LucideIcons.check, size: 24, color: AppColors.white),
             ),
             const SizedBox(height: 12),
-            Text('Atención finalizada', style: AppFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.emerald700)),
+            Text(AppText.current.consultationCompleted, style: AppFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.emerald700)),
             const SizedBox(height: 6),
             Text(
-              'La ficha clínica y la receta quedaron guardadas y la cita figura como completada.',
+              AppText.current.theClinicalRecordAndPrescriptionWereSavedAnd,
               textAlign: TextAlign.center,
               style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk),
             ),
           ]),
         ),
         const SizedBox(height: 18),
-        StaffButton(label: 'Ver ficha del paciente', icon: LucideIcons.user, onPressed: () => context.replace('/s/patient/${Uri.encodeComponent(flow.patientId)}')),
+        StaffButton(label: AppText.current.viewPatientRecord, icon: LucideIcons.user, onPressed: () => context.replace('/s/patient/${Uri.encodeComponent(flow.patientId)}')),
         const SizedBox(height: 10),
         StaffButton(
-          label: 'Volver a la agenda',
+          label: AppText.current.backToAgenda,
           icon: LucideIcons.calendar,
           background: AppColors.white,
           foreground: AppColors.staffInk,
@@ -329,7 +331,8 @@ class _CareHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = flow.patient?.fullName ?? 'Paciente';
+    AppText.watch(context);
+    final name = flow.patient?.fullName ?? AppText.current.patient;
     final date = flow.appointment == null ? null : StoreTime.clock(flow.appointment!.start);
     final today = date != null && StoreTime.isoDay(date) == StoreTime.isoDay(StoreTime.today());
     return StaffHero(
@@ -341,12 +344,12 @@ class _CareHero extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              flow.step == CareStep.done ? 'Atención finalizada' : 'Atención en curso',
+              flow.step == CareStep.done ? AppText.current.consultationCompleted : AppText.current.consultationInProgress,
               style: AppFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.white),
             ),
           ),
           if (date != null)
-            Text('${today ? 'Hoy' : DateFormat('d MMM', 'es').format(date)} · ${DateFormat('HH:mm').format(date)}', style: AppFonts.inter(fontSize: 9, color: AppColors.slate300)),
+            Text('${today ? AppText.current.today : DateFormat('d MMM', AppText.localeName).format(date)} · ${DateFormat('HH:mm').format(date)}', style: AppFonts.inter(fontSize: 9, color: AppColors.slate300)),
         ]),
         const SizedBox(height: 16),
         Row(children: [
@@ -355,7 +358,7 @@ class _CareHero extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(name, style: AppFonts.inter(fontSize: 14, color: AppColors.white)),
-              Text('Evaluación visual', style: AppFonts.inter(fontSize: 9, color: AppColors.slate300)),
+              Text(AppText.current.eyeExamination, style: AppFonts.inter(fontSize: 9, color: AppColors.slate300)),
             ]),
           ),
         ]),
@@ -367,10 +370,11 @@ class _CareHero extends StatelessWidget {
 class _StepIndicator extends StatelessWidget {
   const _StepIndicator(this.current);
   final int current;
-  static const _labels = ['Examen', 'Antecedentes', 'Receta'];
+  static List<String> get _labels => [AppText.current.examination, AppText.current.medicalHistory, AppText.current.prescription];
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Row(children: [
       for (var i = 0; i < _labels.length; i++)
         Expanded(
@@ -399,6 +403,7 @@ class _StepTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: AppFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
       const SizedBox(height: 6),
@@ -413,6 +418,7 @@ class _CenteredNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Padding(
       padding: const EdgeInsets.only(top: 30),
       child: Text(text, textAlign: TextAlign.center, style: AppFonts.inter(fontSize: 13, color: AppColors.slate400)),
@@ -450,6 +456,7 @@ class _CareInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final border = OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.slate200));
     return TextFormField(
       key: ValueKey('${flow.formRevision}-$keyName'),

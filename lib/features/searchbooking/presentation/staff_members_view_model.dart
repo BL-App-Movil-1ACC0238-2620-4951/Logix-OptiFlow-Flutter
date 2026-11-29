@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -12,10 +13,10 @@ import 'package:logix_optiflow/features/searchbooking/domain/staff_member.dart';
 const staffRoles = [UserRole.optometrist, UserRole.salesAdvisor, UserRole.technician, UserRole.admin];
 
 String staffRoleLabel(String role) => switch (UserRole.fromApi(role)) {
-      UserRole.optometrist => 'Optometrista',
-      UserRole.salesAdvisor => 'Asesor de ventas',
-      UserRole.technician => 'Técnico de laboratorio',
-      UserRole.admin => 'Administrador',
+      UserRole.optometrist => AppText.current.optometrist,
+      UserRole.salesAdvisor => AppText.current.salesAdvisor,
+      UserRole.technician => AppText.current.laboratoryTechnician,
+      UserRole.admin => AppText.current.administrator,
       _ => role,
     };
 
@@ -103,7 +104,7 @@ class StaffMembersViewModel extends ChangeNotifier {
       final list = await getStaffMembersUseCase.execute(storeId);
       _emit(_state.copyWith(loading: false, members: list));
     } catch (e) {
-      _emit(_state.copyWith(loading: false, error: () => _message(e, 'No se pudo cargar el personal.')));
+      _emit(_state.copyWith(loading: false, error: () => _message(e, AppText.current.staffMembersCouldNotBeLoaded)));
     }
   }
 
@@ -120,11 +121,11 @@ class StaffMembersViewModel extends ChangeNotifier {
     final cleanName = name.trim();
     final cleanEmail = email.trim();
     final error = cleanName.isEmpty
-        ? 'Escribe el nombre.'
+        ? AppText.current.enterTheName
         : !_email.hasMatch(cleanEmail)
-            ? 'Escribe un correo válido.'
+            ? AppText.current.enterAValidEmailAddress
             : password.length < 8
-                ? 'La contraseña temporal debe tener al menos 8 caracteres.'
+                ? AppText.current.theTemporaryPasswordMustContainAtLeast8
                 : null;
     if (error != null) {
       _emit(_state.copyWith(error: () => error));
@@ -132,19 +133,19 @@ class StaffMembersViewModel extends ChangeNotifier {
     }
     final role = _state.role.apiValue;
     await _save(
-      'Se registró a $cleanName como ${staffRoleLabel(role).toLowerCase()}.',
+      AppText.current.wasRegisteredAs((cleanName).toString(), (staffRoleLabel(role).toLowerCase()).toString()),
       () => registerStaffMemberUseCase.execute(name: cleanName, email: cleanEmail, password: password, opticalStoreId: store, role: role),
       closeForm: true,
     );
   }
 
   Future<void> changeRole(StaffMember member, UserRole role) => _save(
-        '${member.name} ahora es ${staffRoleLabel(role.apiValue).toLowerCase()}; rige desde su siguiente inicio de sesión.',
+        AppText.current.isNowThisTakesEffectAtTheirNext((member.name).toString(), (staffRoleLabel(role.apiValue).toLowerCase()).toString()),
         () => assignStaffRoleUseCase.execute(member.id, role.apiValue),
       );
 
   Future<void> toggleActive(StaffMember member) => _save(
-        member.active ? '${member.name} ya no puede iniciar sesión.' : '${member.name} puede volver a iniciar sesión.',
+        member.active ? AppText.current.canNoLongerSignIn((member.name).toString()) : AppText.current.canSignInAgain((member.name).toString()),
         () => updateStaffMemberStatusUseCase.execute(member.id, !member.active),
       );
 
@@ -163,7 +164,7 @@ class StaffMembersViewModel extends ChangeNotifier {
         showForm: closeForm ? false : _state.showForm,
       ));
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => _message(e, 'No se pudo guardar el cambio.')));
+      _emit(_state.copyWith(saving: false, error: () => _message(e, AppText.current.theChangeCouldNotBeSaved)));
     }
   }
 

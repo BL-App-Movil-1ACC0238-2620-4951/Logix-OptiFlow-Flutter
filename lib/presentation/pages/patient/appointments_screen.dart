@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -43,6 +44,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -63,14 +65,14 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
         return PatientScaffold(
           tab: PatientTab.appointments,
           topBar: DarkTopBar(
-            title: 'Mis citas',
+            title: AppText.current.myAppointments,
             onBack: () => _back(context, '/p/home'),
             below: Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 22),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  for (final (i, label) in const ['Próximas', 'Anteriores', 'Canceladas'].indexed)
+                  for (final (i, label) in  [AppText.current.upcoming, AppText.current.past, AppText.current.canceled].indexed)
                     SegmentChip(
                       text: label,
                       selected: _tab == i,
@@ -103,7 +105,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                         children: [
                           const Icon(LucideIcons.plus, size: 16, color: AppColors.deepNavy),
                           const SizedBox(width: 10),
-                          Text('Reservar cita', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.deepNavy)),
+                          Text(AppText.current.bookAppointment, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.deepNavy)),
                         ],
                       ),
                     ),
@@ -117,9 +119,9 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       switch (_tab) {
-                        0 => 'No tienes citas próximas.',
-                        1 => 'Aún no tienes citas anteriores.',
-                        _ => 'No tienes citas canceladas.',
+                        0 => AppText.current.youHaveNoUpcomingAppointments2,
+                        1 => AppText.current.youHaveNoPastAppointmentsYet,
+                        _ => AppText.current.youHaveNoCanceledAppointments,
                       },
                       style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500),
                     ),
@@ -148,6 +150,7 @@ class _AppointmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       onTap: onTap,
       borderColor: AppColors.lavender,
@@ -160,7 +163,7 @@ class _AppointmentCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                StatusCapsule(item.status.label),
+                StatusCapsule(item.status.localizedLabel),
                 const SizedBox(height: 5),
                 Text(item.title, style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                 const SizedBox(height: 5),
@@ -184,9 +187,9 @@ class AppointmentDetailScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColors.white,
-        title: Text('¿Cancelar la cita?', style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+        title: Text(AppText.current.cancelThisAppointment, style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
         content: Text(
-          'Se liberará tu horario en ${item.storeName}. Si la necesitas después, tendrás que reservar otra.',
+          AppText.current.yourTimeSlotAtWillBecomeAvailableIf((item.storeName).toString()),
           style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500),
         ),
         actions: [
@@ -196,7 +199,7 @@ class AppointmentDetailScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text('Sí, cancelar', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.errorRed)),
+            child: Text(AppText.current.yesCancel, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.errorRed)),
           ),
         ],
       ),
@@ -204,18 +207,19 @@ class AppointmentDetailScreen extends StatelessWidget {
     if (accepted != true || !context.mounted) return;
     final cancelled = await vm.cancelAppointment(item.id);
     if (!context.mounted) return;
-    showAppMessage(context, cancelled ? 'Cita cancelada' : vm.state.appointmentActionError ?? 'No se pudo cancelar la cita.');
+    showAppMessage(context, cancelled ? AppText.current.appointmentCanceled : vm.state.appointmentActionError ?? AppText.current.theAppointmentCouldNotBeCanceled);
     if (cancelled) _back(context, '/p/appointments');
   }
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final vm = getIt<PatientViewModel>();
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
         final item = vm.appointmentById(id);
-        final topBar = DarkTopBar(title: 'Detalle de cita', onBack: () => _back(context, '/p/appointments'));
+        final topBar = DarkTopBar(title: AppText.current.appointmentDetails2, onBack: () => _back(context, '/p/appointments'));
         if (item == null) {
           return PatientScaffold(
             tab: PatientTab.appointments,
@@ -226,8 +230,8 @@ class AppointmentDetailScreen extends StatelessWidget {
                   : Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(vm.state.appointmentsError ?? 'No encontramos esta cita.', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
-                        TextButton(onPressed: vm.refreshAppointments, child: const Text('Volver a cargar')),
+                        Text(vm.state.appointmentsError ?? AppText.current.weCouldNotFindThisAppointment, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
+                        TextButton(onPressed: vm.refreshAppointments, child:  Text(AppText.current.reload)),
                       ],
                     ),
             ),
@@ -265,7 +269,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                             color: AppColors.deepNavy,
                           ),
                           const SizedBox(width: 6),
-                          Text(item.status.label, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                          Text(item.status.localizedLabel, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                         ],
                       ),
                     ),
@@ -306,11 +310,11 @@ class AppointmentDetailScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Column(
                   children: [
-                    _DetailLine(icon: LucideIcons.mapPin, label: 'Ubicación', value: item.storeName, extra: item.storeAddress),
+                    _DetailLine(icon: LucideIcons.mapPin, label: AppText.current.location, value: item.storeName, extra: item.storeAddress),
                     const SizedBox(height: 14),
                     const Divider(height: 1, color: AppColors.lavender),
                     const SizedBox(height: 14),
-                    _DetailLine(icon: LucideIcons.user, label: 'Profesional', value: item.professional),
+                    _DetailLine(icon: LucideIcons.user, label: AppText.current.professional, value: item.professional),
                   ],
                 ),
               ),
@@ -331,8 +335,8 @@ class AppointmentDetailScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Recordatorio activado', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                            Text('Te avisaremos 24 horas antes.', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
+                            Text(AppText.current.reminderEnabled, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                            Text(AppText.current.weWillNotifyYou24HoursInAdvance, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
                           ],
                         ),
                       ),
@@ -347,7 +351,7 @@ class AppointmentDetailScreen extends StatelessWidget {
               if (active) ...[
                 const SizedBox(height: 20),
                 SolidButton(
-                  label: 'Reprogramar cita',
+                  label: AppText.current.rescheduleAppointment2,
                   leadingIcon: LucideIcons.pencil,
                   background: AppColors.white,
                   foreground: AppColors.electric,
@@ -362,7 +366,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      busy ? 'Cancelando…' : 'Cancelar cita',
+                      busy ? AppText.current.canceling2 : AppText.current.cancelAppointment,
                       textAlign: TextAlign.center,
                       style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric),
                     ),
@@ -386,6 +390,7 @@ class _DetailLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -433,7 +438,7 @@ class _RateStoreCardState extends State<_RateStoreCard> {
 
   Future<void> _send() async {
     if (_score == 0) {
-      showAppMessage(context, 'Elige de 1 a 5 estrellas');
+      showAppMessage(context, AppText.current.choose1To5Stars);
       return;
     }
     if (_sending) return;
@@ -446,6 +451,7 @@ class _RateStoreCardState extends State<_RateStoreCard> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       radius: 20,
       borderColor: AppColors.lavender,
@@ -454,17 +460,17 @@ class _RateStoreCardState extends State<_RateStoreCard> {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('¡Gracias por calificar!', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                Text(AppText.current.thankYouForYourRating, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                 const SizedBox(height: 4),
-                Text('Tu opinión ayuda a otros pacientes a elegir óptica.', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
+                Text(AppText.current.yourOpinionHelpsOtherPatientsChooseAnOptical, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
               ],
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Califica tu visita', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                Text(AppText.current.rateYourVisit, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                 const SizedBox(height: 4),
-                Text('¿Cómo te atendieron en ${widget.storeName}?', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
+                Text(AppText.current.howWasYourExperienceAt((widget.storeName).toString()), style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -485,7 +491,7 @@ class _RateStoreCardState extends State<_RateStoreCard> {
                   maxLines: 3,
                   style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.deepNavy),
                   decoration: InputDecoration(
-                    hintText: 'Comentario (opcional)',
+                    hintText: AppText.current.commentOptional,
                     hintStyle: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate400),
                     counterText: '',
                     isDense: true,
@@ -496,7 +502,7 @@ class _RateStoreCardState extends State<_RateStoreCard> {
                 ),
                 const SizedBox(height: 12),
                 SolidButton(
-                  label: _sending ? 'Enviando...' : 'Enviar calificación',
+                  label: _sending ? AppText.current.sending : AppText.current.submitRating,
                   height: 46,
                   textStyle: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700),
                   onPressed: _send,
@@ -536,7 +542,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
       initialDate: _vm.state.selectedDate ?? today,
       firstDate: today,
       lastDate: today.add(const Duration(days: 365)),
-      helpText: 'Elige una fecha',
+      helpText: AppText.current.chooseADate,
     );
     if (picked != null) _vm.selectDate(picked);
   }
@@ -544,39 +550,40 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
   Future<void> _confirm() async {
     if (_vm.state.loading) return;
     if (_vm.state.stores.isEmpty) {
-      showAppMessage(context, 'No se pudieron cargar las ópticas. Intenta de nuevo.');
+      showAppMessage(context, AppText.current.opticalStoresCouldNotBeLoadedTryAgain);
       return;
     }
     if (_vm.state.selectedDate == null) {
-      showAppMessage(context, 'Selecciona una fecha');
+      showAppMessage(context, AppText.current.selectADate);
       return;
     }
     if (_vm.state.selectedSlot == null) {
-      showAppMessage(context, 'Selecciona un horario');
+      showAppMessage(context, AppText.current.selectATimeSlot);
       return;
     }
     if (_vm.state.step == 2 && !_vm.continueFromDate()) {
-      showAppMessage(context, _vm.state.error ?? 'Selecciona un horario');
+      showAppMessage(context, _vm.state.error ?? AppText.current.selectATimeSlot);
       return;
     }
     final done = await _vm.confirmBooking();
     if (!mounted) return;
-    showAppMessage(context, done ? 'Cita reprogramada' : _vm.state.error ?? 'No se pudo reprogramar la cita.');
+    showAppMessage(context, done ? AppText.current.appointmentRescheduled2 : _vm.state.error ?? AppText.current.theAppointmentCouldNotBeRescheduled);
     if (done) context.go('/p/appointments');
   }
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
         final slots = _vm.slotsFor(state.selectedDate);
         final date = state.selectedDate;
-        final dateText = date == null ? '' : DateFormat("EEEE d 'de' MMMM", 'es').format(date);
+        final dateText = date == null ? '' : DateFormat.yMMMMEEEEd(AppText.localeName).format(date);
         return PatientScaffold(
           tab: PatientTab.appointments,
-          topBar: DarkTopBar(title: 'Detalle de cita', onBack: () => _back(context, '/p/appointments')),
+          topBar: DarkTopBar(title: AppText.current.appointmentDetails2, onBack: () => _back(context, '/p/appointments')),
           body: ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -590,14 +597,14 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Reprograma cita', style: AppFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.navyBlue)),
+                    Text(AppText.current.rescheduleAppointment, style: AppFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.navyBlue)),
                     const SizedBox(height: 10),
-                    Text('Elige la óptica y el horario que mejor te convenga.', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
+                    Text(AppText.current.chooseTheOpticalStoreAndTimeThatWork, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
                     const SizedBox(height: 18),
-                    const _FormLabel('Óptica'),
+                     _FormLabel(AppText.current.opticalStore),
                     if (state.stores.isEmpty)
                       Text(
-                        state.loading ? 'Cargando ópticas...' : state.error ?? 'No se pudieron cargar las ópticas. Revisa tu conexión e intenta de nuevo.',
+                        state.loading ? AppText.current.loadingOpticalStores : state.error ?? AppText.current.opticalStoresCouldNotBeLoadedCheckYour,
                         style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500),
                       )
                     else
@@ -610,16 +617,16 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                         },
                       ),
                     const SizedBox(height: 18),
-                    const _FormLabel('Fecha'),
+                     _FormLabel(AppText.current.date),
                     _FieldBox(onTap: _pickDate, child: Text(dateText.isEmpty ? '' : dateText[0].toUpperCase() + dateText.substring(1), style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.deepNavy))),
                     const SizedBox(height: 18),
-                    const _FormLabel('Horarios disponibles'),
+                     _FormLabel(AppText.current.availableTimes),
                     if (state.loading)
                       const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(color: AppColors.electric)))
                     else if (slots.isEmpty)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: Text('No hay horarios disponibles para esta fecha.', style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
+                        child: Text(AppText.current.thereAreNoAvailableTimesForThisDate, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
                       ),
                     if (!state.loading)
                       for (var i = 0; i < slots.length; i += 3) ...[
@@ -642,7 +649,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                           const Icon(LucideIcons.calendarClock, size: 20, color: Color(0xFF0E6A93)),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Text('Recibirás un recordatorio 24 horas antes de tu cita.', style: AppFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF0E5A80))),
+                            child: Text(AppText.current.youWillReceiveAReminder24HoursBefore, style: AppFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF0E5A80))),
                           ),
                         ],
                       ),
@@ -653,7 +660,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                     ],
                     const SizedBox(height: 18),
                     SolidButton(
-                      label: state.appointment != null ? 'Completar reprogramación' : 'Confirmar reserva',
+                      label: state.appointment != null ? AppText.current.completeRescheduling : AppText.current.confirmBooking,
                       leadingIcon: LucideIcons.calendarPlus,
                       height: 48,
                       loading: state.loading && state.step == 3,
@@ -676,10 +683,7 @@ class _FormLabel extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Text(text, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(text, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827)))); }
 }
 
 class _FieldBox extends StatelessWidget {
@@ -688,21 +692,7 @@ class _FieldBox extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          height: 46,
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.centerLeft,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF4F8FF),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: _fieldBorder),
-          ),
-          child: child,
-        ),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return GestureDetector(onTap: onTap, child: Container(height: 46, width: double.infinity, padding: const EdgeInsets.symmetric(horizontal: 16), alignment: Alignment.centerLeft, decoration: BoxDecoration(color: const Color(0xFFF4F8FF), borderRadius: BorderRadius.circular(8), border: Border.all(color: _fieldBorder)), child: child)); }
 }
 
 class _Dropdown extends StatelessWidget {
@@ -713,6 +703,7 @@ class _Dropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return PopupMenuButton<int>(
       color: AppColors.white,
       onSelected: onSelect,
@@ -747,6 +738,7 @@ class _TimeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     const selectedBg = Color(0xFFBFDBFE);
     return GestureDetector(
       onTap: onTap,

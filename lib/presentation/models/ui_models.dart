@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:logix_optiflow/features/searchbooking/domain/appointment.dart';
 
 class AppointmentUi {
@@ -110,11 +111,11 @@ class OrderUi {
   bool get delivered => step >= 4;
 
   String get statusLabel => switch (step) {
-        0 => 'Pedido recibido',
-        1 => 'Pago confirmado',
-        2 => 'En producción',
-        3 => 'Listo para retirar',
-        _ => 'Entregado',
+        0 => AppText.current.orderReceived,
+        1 => AppText.current.paymentConfirmed,
+        2 => AppText.current.inProduction,
+        3 => AppText.current.readyForPickup,
+        _ => AppText.current.delivered2,
       };
 }
 

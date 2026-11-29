@@ -1,4 +1,7 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:logix_optiflow/presentation/widgets/language_selector.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -16,6 +19,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     final sessionVm = getIt<SessionViewModel>();
     final accountVm = getIt<PatientAccountViewModel>();
@@ -26,7 +30,7 @@ class ProfileScreen extends StatelessWidget {
         return PatientScaffold(
           tab: PatientTab.profile,
           topBar: LightTopBar(
-            title: 'Mi Perfil',
+            title: AppText.current.myProfile,
             onBack: () => context.canPop() ? context.pop() : context.go('/p/home'),
             trailing: GestureDetector(
               onTap: () => context.push('/p/settings'),
@@ -70,7 +74,7 @@ class ProfileScreen extends StatelessWidget {
                         children: [
                           const Icon(LucideIcons.pencil, size: 14, color: AppColors.deepNavy),
                           const SizedBox(width: 8),
-                          Text('Editar perfil', style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
+                          Text(AppText.current.editProfile, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
                         ],
                       ),
                     ),
@@ -80,38 +84,38 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 22),
               _PointsCard(account.points),
               const SizedBox(height: 22),
-              Text('Mi salud visual', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
+              Text(AppText.current.myEyeHealth, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
               const SizedBox(height: 10),
               MenuGroup(children: [
-                MenuRow(icon: LucideIcons.heart, title: 'Historial clínico', subtitle: 'Controles y antecedentes', onTap: () => context.push('/p/history')),
+                MenuRow(icon: LucideIcons.heart, title: AppText.current.clinicalHistory, subtitle: AppText.current.followUpsAndMedicalHistory, onTap: () => context.push('/p/history')),
                 MenuRow(
                   icon: LucideIcons.fileText,
-                  title: 'Mis recetas',
-                  subtitle: switch (patientVm.state.prescriptions.length) { 0 => 'Aún no tienes recetas', 1 => '1 receta disponible', final n => '$n recetas disponibles' },
+                  title: AppText.current.myPrescriptions,
+                  subtitle: switch (patientVm.state.prescriptions.length) { 0 => AppText.current.youHaveNoPrescriptionsYet, 1 => AppText.current.value1PrescriptionAvailable, final n => AppText.current.prescriptionsAvailable((n).toString()) },
                   onTap: () => context.push('/p/prescriptions'),
                 ),
               ]),
               const SizedBox(height: 18),
               Padding(
                 padding: const EdgeInsets.only(left: 4),
-                child: Text('Cuenta', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
+                child: Text(AppText.current.account, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.deepNavy)),
               ),
               const SizedBox(height: 10),
               MenuGroup(children: [
                 MenuRow(
                   icon: LucideIcons.receipt,
-                  title: 'Mis compras',
+                  title: AppText.current.myPurchases,
                   subtitle: account.loading
-                      ? 'Consultando...'
-                      : switch (account.purchases.length) { 0 => 'Aún no tienes compras', 1 => '1 compra', final n => '$n compras' },
+                      ? AppText.current.checking
+                      : switch (account.purchases.length) { 0 => AppText.current.youHaveNoPurchasesYet, 1 => '1 compra', final n => '$n compras' },
                   onTap: () => context.push('/p/purchases'),
                 ),
-                MenuRow(icon: LucideIcons.settings, title: 'Configuración', onTap: () => context.push('/p/settings')),
-                MenuRow(icon: LucideIcons.circleQuestionMark, title: 'Ayuda y soporte', onTap: () => context.push('/p/info/help')),
+                MenuRow(icon: LucideIcons.settings, title: AppText.current.settings, onTap: () => context.push('/p/settings')),
+                MenuRow(icon: LucideIcons.circleQuestionMark, title: AppText.current.helpAndSupport, onTap: () => context.push('/p/info/help')),
               ]),
               const SizedBox(height: 18),
               SolidButton(
-                label: 'Cerrar sesión',
+                label: AppText.current.signOut,
                 background: AppColors.white,
                 foreground: AppColors.electric,
                 border: AppColors.skyTint,
@@ -135,6 +139,7 @@ class _PointsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final soft = AppColors.white.withValues(alpha: 0.8);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -152,12 +157,12 @@ class _PointsCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Mis puntos OptiFlow', style: AppFonts.plusJakartaSans(fontSize: 13, color: soft)),
-                Text(points == null ? 'Consultando...' : '$points puntos', style: AppFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.white)),
+                Text(AppText.current.myOptiflowPoints, style: AppFonts.plusJakartaSans(fontSize: 13, color: soft)),
+                Text(points == null ? AppText.current.checking : '$points puntos', style: AppFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.white)),
               ],
             ),
           ),
-          Text('+100 en tu\ncumpleaños', textAlign: TextAlign.end, style: AppFonts.plusJakartaSans(fontSize: 11, color: soft)),
+          Text(AppText.current.value100OnYourBirthday, textAlign: TextAlign.end, style: AppFonts.plusJakartaSans(fontSize: 11, color: soft)),
         ],
       ),
     );
@@ -171,6 +176,7 @@ class MenuGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       borderColor: AppColors.lavender,
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -196,6 +202,7 @@ class MenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -226,6 +233,7 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     return ListenableBuilder(
       listenable: patientVm,
@@ -235,7 +243,7 @@ class HistoryScreen extends StatelessWidget {
         final soft = AppColors.white.withValues(alpha: 0.75);
         return PatientScaffold(
           tab: PatientTab.profile,
-          topBar: LightTopBar(title: 'Historial clínico', onBack: () => context.pop()),
+          topBar: LightTopBar(title: AppText.current.clinicalHistory, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
             children: [
@@ -254,13 +262,13 @@ class HistoryScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Último control', style: AppFonts.plusJakartaSans(fontSize: 12, color: soft)),
+                          Text(AppText.current.lastCheckUp, style: AppFonts.plusJakartaSans(fontSize: 12, color: soft)),
                           Text(
-                            latest == null ? 'Sin controles registrados' : _prettyDate(latest.date),
+                            latest == null ? AppText.current.noRecordedFollowUps : _prettyDate(latest.date),
                             style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.white),
                           ),
                           if (latest != null)
-                            Text('Próximo control recomendado en 9 meses', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.white.withValues(alpha: 0.8))),
+                            Text(AppText.current.nextFollowUpRecommendedIn9Months, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.white.withValues(alpha: 0.8))),
                         ],
                       ),
                     ),
@@ -268,10 +276,10 @@ class HistoryScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 28),
-              Text('Atenciones', style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+              Text(AppText.current.consultations, style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
               const SizedBox(height: 16),
               if (history.isEmpty)
-                Text('Aún no tienes atenciones registradas.', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
+                Text(AppText.current.youHaveNoRecordedConsultationsYet, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
               for (var index = 0; index < history.length; index++)
                 InkWell(
                   onTap: () => context.push('/p/prescription'),
@@ -319,26 +327,14 @@ class HistoryScreen extends StatelessWidget {
   }
 
   String _prettyDate(String upper) {
-    const months = {
-      'ENE': 'enero',
-      'FEB': 'febrero',
-      'MAR': 'marzo',
-      'ABR': 'abril',
-      'MAY': 'mayo',
-      'JUN': 'junio',
-      'JUL': 'julio',
-      'AGO': 'agosto',
-      'SEP': 'septiembre',
-      'SET': 'septiembre',
-      'OCT': 'octubre',
-      'NOV': 'noviembre',
-      'DIC': 'diciembre',
-    };
-    final parts = upper.split(' ');
-    if (parts.length != 3) return upper;
-    final day = int.tryParse(parts[0])?.toString() ?? parts[0];
-    return '$day de ${months[parts[1]] ?? parts[1].toLowerCase()} de ${parts[2]}';
+    try {
+      final date = DateFormat('dd MMM yyyy', AppText.localeName).parse(upper.toLowerCase());
+      return DateFormat.yMMMMd(AppText.localeName).format(date);
+    } catch (_) {
+      return upper;
+    }
   }
+
 }
 
 class SettingsScreen extends StatelessWidget {
@@ -347,6 +343,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final sessionVm = getIt<SessionViewModel>();
     return ListenableBuilder(
       listenable: sessionVm,
@@ -354,7 +351,7 @@ class SettingsScreen extends StatelessWidget {
         if (staff) {
           return StaffScaffold(
             tab: StaffTab.more,
-            topBar: StaffTopBar(title: 'Mi cuenta', onBack: () => context.pop()),
+            topBar: StaffTopBar(title: AppText.current.myAccount, onBack: () => context.pop()),
             body: ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -364,46 +361,47 @@ class SettingsScreen extends StatelessWidget {
                     Text(sessionVm.displayName, style: Theme.of(context).textTheme.titleLarge),
                     Text(sessionVm.session?.email ?? ''),
                     const SizedBox(height: 8),
-                    Text(sessionVm.session?.role.label ?? ''),
+                    Text(sessionVm.session?.role.localizedLabel ?? ''),
                     const SizedBox(height: 8),
-                    const Text('El administrador de la óptica gestiona tu cuenta y tus permisos.'),
+                     Text(AppText.current.yourOpticalStoreSAdministratorManagesYourAccount),
                   ],
                 )),
                 const SizedBox(height: 20),
-                SolidButton(label: 'Cerrar sesión', icon: Icons.logout, onPressed: () async { await sessionVm.logout(); }),
+                const LanguageSelector(),
+                const SizedBox(height: 20),
+                SolidButton(label: AppText.current.signOut, icon: Icons.logout, onPressed: () async { await sessionVm.logout(); }),
               ],
             ),
           );
         }
         return PatientScaffold(
           tab: PatientTab.profile,
-          topBar: LightTopBar(title: 'Configuración', onBack: () => context.pop()),
+          topBar: LightTopBar(title: AppText.current.settings, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
             children: [
               Padding(
                 padding: const EdgeInsets.only(left: 4),
-                child: Text('Preferencias', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                child: Text(AppText.current.preferences, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
               ),
               const SizedBox(height: 10),
               MenuGroup(children: [
-                MenuRow(icon: LucideIcons.bell, title: 'Notificaciones', subtitle: 'Citas, pedidos y recordatorios', onTap: () => context.push('/p/notifications')),
-                MenuRow(icon: LucideIcons.lock, title: 'Privacidad y seguridad', onTap: () => context.push('/p/info/privacy')),
-                MenuRow(icon: LucideIcons.circleQuestionMark, title: 'Ayuda y documentación', onTap: () => context.push('/p/info/help')),
+                MenuRow(icon: LucideIcons.bell, title: AppText.current.notifications, subtitle: AppText.current.appointmentsOrdersAndReminders, onTap: () => context.push('/p/notifications')),
+                MenuRow(icon: LucideIcons.lock, title: AppText.current.privacyAndSecurity, onTap: () => context.push('/p/info/privacy')),
+                MenuRow(icon: LucideIcons.circleQuestionMark, title: AppText.current.helpAndDocumentation, onTap: () => context.push('/p/info/help')),
               ]),
               const SizedBox(height: 22),
               Padding(
                 padding: const EdgeInsets.only(left: 4),
-                child: Text('Aplicación', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                child: Text(AppText.current.application, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
               ),
               const SizedBox(height: 10),
               MenuGroup(children: [
-                // La app solo está en español: se muestra como dato, sin flecha.
-                const MenuRow(icon: LucideIcons.settings, title: 'Idioma', subtitle: 'Español', showArrow: false),
-                MenuRow(icon: LucideIcons.fileText, title: 'Términos y privacidad', onTap: () => context.push('/p/info/terms')),
+                const Padding(padding: EdgeInsets.all(12), child: LanguageSelector()),
+                MenuRow(icon: LucideIcons.fileText, title: AppText.current.termsAndPrivacy, onTap: () => context.push('/p/info/terms')),
               ]),
               const SizedBox(height: 36),
-              Text('OptiFlow · Versión $appVersion', textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate300)),
+              Text(AppText.current.optiflowVersion((appVersion).toString()), textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate300)),
             ],
           ),
         );

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +20,7 @@ import 'package:logix_optiflow/presentation/widgets/staff_widgets.dart';
 /// "17 nov 2026" a partir de una fecha ISO del backend.
 String? workOrderDate(String? iso) {
   final date = DateTime.tryParse(iso ?? '');
-  return date == null ? null : DateFormat('d MMM yyyy', 'es').format(date).replaceAll('.', '');
+  return date == null ? null : DateFormat('d MMM yyyy', AppText.localeName).format(date).replaceAll('.', '');
 }
 
 /// Orden de trabajo (`/s/work-order/{id}`), igual a Kotlin: el técnico y el admin la cambian; el resto solo la lee.
@@ -58,6 +59,7 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final canEdit = getIt<SessionViewModel>().canOpen('/s/production');
     return ListenableBuilder(
       listenable: _vm,
@@ -67,12 +69,12 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
         return StaffScaffold(
           tab: null,
           showBottomBar: false,
-          topBar: StaffTopBar(title: 'Orden de trabajo', onBack: () => context.canPop() ? context.pop() : context.go('/s/production')),
+          topBar: StaffTopBar(title: AppText.current.workOrder, onBack: () => context.canPop() ? context.pop() : context.go('/s/production')),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
             children: [
               if (state.loading)
-                Text('Cargando...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
+                Text(AppText.current.loading, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
               else if (order != null)
                 ..._content(order, state, canEdit),
               if (state.message != null) ...[
@@ -116,29 +118,29 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            StaffPill(WorkOrderStatus.label(status), background: AppColors.white),
+            StaffPill(AppText.workOrderStatus(status), background: AppColors.white),
             if (order.delayed && status != WorkOrderStatus.delivered) ...[
               const SizedBox(width: 8),
-              const StaffPill('Atrasada', icon: LucideIcons.bell, background: AppColors.white),
+               StaffPill(AppText.current.delayed, icon: LucideIcons.bell, background: AppColors.white),
             ],
           ]),
           const SizedBox(height: 14),
-          Text('${order.code} · ${_patientName(order) ?? 'Paciente'}', style: AppFonts.inter(fontSize: 20, color: AppColors.staffInk)),
+          Text('${order.code} · ${_patientName(order) ?? AppText.current.patient}', style: AppFonts.inter(fontSize: 20, color: AppColors.staffInk)),
           const SizedBox(height: 6),
           Text(
-            status == WorkOrderStatus.delivered ? 'Entregada' : 'Entrega estimada: ${workOrderDate(order.estimatedDeliveryDate) ?? 'sin fecha'}',
+            status == WorkOrderStatus.delivered ? AppText.current.delivered : AppText.current.estimatedDelivery2((workOrderDate(order.estimatedDeliveryDate) ?? AppText.current.noDate2).toString()),
             style: AppFonts.inter(fontSize: 11, color: AppColors.staffAccent),
           ),
           if (order.delayReason != null) ...[
             const SizedBox(height: 4),
-            Text('Retraso: ${order.delayReason}', style: AppFonts.inter(fontSize: 11, color: AppColors.errorRed)),
+            Text(AppText.current.delay((order.delayReason).toString()), style: AppFonts.inter(fontSize: 11, color: AppColors.errorRed)),
           ],
         ]),
       ),
       const SizedBox(height: 22),
       Row(children: [
-        Expanded(child: Text('Lentes', style: title)),
-        if (canMark) _Link('Marcar todos', _vm.completeAllLenses, link),
+        Expanded(child: Text(AppText.current.lenses, style: title)),
+        if (canMark) _Link(AppText.current.markAll, _vm.completeAllLenses, link),
       ]),
       const SizedBox(height: 10),
       AppCard(
@@ -147,7 +149,7 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         child: Column(children: [
           if (order.lenses.isEmpty)
-            Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text('Sin lentes', style: body)),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text(AppText.current.noLenses, style: body)),
           for (final (index, lens) in order.lenses.indexed) ...[
             if (index > 0) const Divider(height: 1, color: AppColors.staffBorder),
             Padding(
@@ -157,11 +159,11 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(lens.specifications ?? 'Lente', style: AppFonts.inter(fontSize: 11, color: AppColors.staffInk)),
-                    Text(lens.completed ? 'Fabricado' : 'Por fabricar', style: AppFonts.inter(fontSize: 9, color: AppColors.slate400)),
+                    Text(lens.specifications ?? AppText.current.lens, style: AppFonts.inter(fontSize: 11, color: AppColors.staffInk)),
+                    Text(lens.completed ? AppText.current.manufactured : AppText.current.awaitingManufacture, style: AppFonts.inter(fontSize: 9, color: AppColors.slate400)),
                   ]),
                 ),
-                if (canEdit && inWorkshop && !lens.completed && lens.id != null) _Link('Marcar', () => _vm.completeLens(lens.id!), link),
+                if (canEdit && inWorkshop && !lens.completed && lens.id != null) _Link(AppText.current.mark, () => _vm.completeLens(lens.id!), link),
               ]),
             ),
           ],
@@ -169,12 +171,12 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
       ),
       if (canEdit && status == WorkOrderStatus.pending) ...[
         const SizedBox(height: 6),
-        Text('Los lentes se marcan cuando la orden está en el taller.', style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
+        Text(AppText.current.lensesCanBeMarkedWhenTheOrderIs, style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
       ],
       const SizedBox(height: 20),
-      Text('Técnico', style: title),
+      Text(AppText.current.technician, style: title),
       const SizedBox(height: 6),
-      Text(order.technician?.name ?? 'Sin asignar', style: body),
+      Text(order.technician?.name ?? AppText.current.unassigned, style: body),
       if (canEdit && !finished && state.technicians.isNotEmpty) ...[
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [
@@ -185,9 +187,9 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
         ]),
       ],
       const SizedBox(height: 20),
-      Text('Laboratorio', style: title),
+      Text(AppText.current.laboratory, style: title),
       const SizedBox(height: 6),
-      Text(order.laboratory?.name ?? 'Taller de la óptica', style: body),
+      Text(order.laboratory?.name ?? AppText.current.opticalStoreWorkshop, style: body),
       if (canSend && state.laboratories.isNotEmpty) ...[
         const SizedBox(height: 8),
         for (final lab in state.laboratories)
@@ -202,7 +204,7 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
           ),
       ],
       const SizedBox(height: 20),
-      Text('Historial', style: title),
+      Text(AppText.current.history, style: title),
       const SizedBox(height: 8),
       AppCard(
         radius: 18,
@@ -213,9 +215,9 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(children: [
-                Expanded(child: Text(WorkOrderStatus.label(change.status), style: AppFonts.inter(fontSize: 11, color: AppColors.staffInk))),
+                Expanded(child: Text(AppText.workOrderStatus(change.status), style: AppFonts.inter(fontSize: 11, color: AppColors.staffInk))),
                 Text(
-                  change.changedAt == null ? '—' : DateFormat('d MMM · HH:mm', 'es').format(StoreTime.clock(change.changedAt!)).replaceAll('.', ''),
+                  change.changedAt == null ? '—' : DateFormat('d MMM · HH:mm', AppText.localeName).format(StoreTime.clock(change.changedAt!)).replaceAll('.', ''),
                   style: AppFonts.inter(fontSize: 11, color: AppColors.slate400),
                 ),
               ]),
@@ -227,25 +229,25 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
         if (next != null)
           StaffButton(
             label: state.saving
-                ? 'Guardando...'
+                ? AppText.current.saving
                 : next == WorkOrderStatus.delivered
-                    ? 'Registrar entrega al paciente'
-                    : 'Pasar a ${WorkOrderStatus.label(next).toLowerCase()}',
+                    ? AppText.current.recordDeliveryToThePatient
+                    : AppText.current.moveTo((AppText.workOrderStatus(next).toLowerCase()).toString()),
             icon: LucideIcons.chevronRight,
             onPressed: state.saving ? null : _vm.advance,
           ),
         const SizedBox(height: 12),
         if (state.showDelay) ...[
-          const StaffLabel('Motivo del retraso'),
+           StaffLabel(AppText.current.reasonForDelay),
           const SizedBox(height: 6),
           StaffInput(
             controller: _reason,
-            placeholder: 'Ej. El laboratorio no tiene el material',
+            placeholder: AppText.current.eGTheLaboratoryIsOutOfThe,
             onChanged: _vm.setDelayReason,
             inputFormatters: [LengthLimitingTextInputFormatter(255)],
           ),
           const SizedBox(height: 10),
-          const StaffLabel('Nueva fecha de entrega'),
+           StaffLabel(AppText.current.newDeliveryDate),
           const SizedBox(height: 6),
           StaffInput(
             controller: _date,
@@ -258,7 +260,7 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
           Row(children: [
             Expanded(
               child: StaffButton(
-                label: 'Cancelar',
+                label: AppText.current.cancel,
                 background: AppColors.white,
                 foreground: AppColors.staffInk,
                 border: AppColors.staffBorder,
@@ -267,12 +269,12 @@ class _WorkOrderScreenState extends State<WorkOrderScreen> {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: StaffButton(label: state.saving ? 'Guardando...' : 'Reportar', background: AppColors.errorRed, onPressed: state.saving ? null : _vm.reportDelay),
+              child: StaffButton(label: state.saving ? AppText.current.saving : AppText.current.report, background: AppColors.errorRed, onPressed: state.saving ? null : _vm.reportDelay),
             ),
           ]),
         ] else
           StaffButton(
-            label: 'Reportar retraso',
+            label: AppText.current.reportDelay,
             background: AppColors.white,
             foreground: AppColors.errorRed,
             border: AppColors.staffBorder,
@@ -290,7 +292,7 @@ class _Link extends StatelessWidget {
   final TextStyle style;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: Text(text, style: style));
+  Widget build(BuildContext context) { AppText.watch(context); return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: Text(text, style: style)); }
 }
 
 class _Notice extends StatelessWidget {
@@ -301,6 +303,7 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),

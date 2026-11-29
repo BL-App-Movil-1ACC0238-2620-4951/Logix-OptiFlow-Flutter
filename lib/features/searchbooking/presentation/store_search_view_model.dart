@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -53,7 +54,7 @@ class StoreSearchViewModel extends ChangeNotifier {
 
   /// Nombre de la óptica asignada al personal, o su rol si aún no se conoce.
   String get staffStoreName =>
-      _state.stores.where((s) => s.id == session.session?.opticalStoreId).firstOrNull?.name ?? session.session?.role.label ?? '';
+      _state.stores.where((s) => s.id == session.session?.opticalStoreId).firstOrNull?.name ?? session.session?.role.localizedLabel ?? '';
 
   /// Carga todas las ópticas y las guarda en [StoreSearchUiState.stores].
   Future<List<OpticalStore>> loadStores() async {
@@ -91,7 +92,7 @@ class StoreSearchViewModel extends ChangeNotifier {
     final location = _state.userLocation;
     _emit(_state.copyWith(loading: true, error: () => null, message: () => null));
     if (_state.filter == StoreFilter.nearby && location == null) {
-      _emit(_state.copyWith(loading: false, results: const [], message: () => 'Activa la ubicación para ver las ópticas cercanas.'));
+      _emit(_state.copyWith(loading: false, results: const [], message: () => AppText.current.enableLocationToFindNearbyOpticalStores));
       return;
     }
     try {
@@ -100,7 +101,7 @@ class StoreSearchViewModel extends ChangeNotifier {
       if (_state.filter == StoreFilter.nearby && location != null) {
         final nearby = await getNearbyOpticalStoresUseCase.execute(location);
         found = nearby.where((s) => name == null || s.name.toLowerCase().contains(name.toLowerCase())).toList();
-        if (found.isEmpty) message = 'No hay ópticas a menos de 5 km.';
+        if (found.isEmpty) message = AppText.current.thereAreNoOpticalStoresWithin5Km;
       } else {
         final result = await searchOpticalStoresUseCase.execute(name: name);
         found = result.stores;
@@ -111,7 +112,7 @@ class StoreSearchViewModel extends ChangeNotifier {
       unawaited(_loadFirstSlots(found));
     } catch (e) {
       if (request != _searchRequest) return;
-      _emit(_state.copyWith(results: const [], loading: false, error: () => e is ApiException ? e.message : 'No se pudieron buscar las ópticas.'));
+      _emit(_state.copyWith(results: const [], loading: false, error: () => e is ApiException ? e.message : AppText.current.opticalStoresCouldNotBeSearched));
     }
   }
 
@@ -128,10 +129,10 @@ class StoreSearchViewModel extends ChangeNotifier {
         return;
       }
     } catch (_) {
-      _emit(_state.copyWith(error: () => 'No se pudo guardar la óptica.'));
+      _emit(_state.copyWith(error: () => AppText.current.theOpticalStoreCouldNotBeSaved));
       return;
     }
-    _emit(_state.copyWith(favoriteIds: {..._state.favoriteIds, storeId}, message: () => 'Óptica guardada en tus favoritas.'));
+    _emit(_state.copyWith(favoriteIds: {..._state.favoriteIds, storeId}, message: () => AppText.current.opticalStoreSavedToYourFavorites));
   }
 
   Future<void> _loadFirstSlots(List<OpticalStore> stores) async {

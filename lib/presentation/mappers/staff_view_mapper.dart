@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart' show DateUtils;
 import 'package:intl/intl.dart';
 import 'package:logix_optiflow/features/production/domain/production_order.dart';
@@ -18,7 +19,7 @@ abstract final class StaffViewMapper {
       appointmentId: appointment.id, patientId: appointment.patientId, name: name,
       time: DateFormat('HH:mm').format(StoreTime.clock(appointment.start)),
       duration: '${appointment.end.difference(appointment.start).inMinutes} min',
-      service: 'Evaluación visual', status: status, startsAt: appointment.start, endsAt: appointment.end,
+      service: AppText.current.eyeExamination, status: status, startsAt: appointment.start, endsAt: appointment.end,
     );
   }
 
@@ -32,12 +33,12 @@ abstract final class StaffViewMapper {
     final date = DateTime.tryParse(order.dueDate ?? '');
     final day = today ?? StoreTime.today();
     final due = date == null
-        ? 'Sin fecha'
+        ? AppText.current.noDate
         : order.delayed
-            ? 'Atrasada'
+            ? AppText.current.delayed
             : DateUtils.isSameDay(date, day)
-                ? 'Entrega hoy'
-                : 'Entrega ${DateFormat('d MMM', 'es').format(date).replaceAll('.', '')}';
+                ? AppText.current.deliveryToday
+                : AppText.current.delivery((DateFormat('d MMM', AppText.localeName).format(date).replaceAll('.', '')).toString());
     return ProductionOrder(
       id: order.id,
       code: 'OT-${order.id.substring(0, order.id.length < 4 ? order.id.length : 4).toUpperCase()}',

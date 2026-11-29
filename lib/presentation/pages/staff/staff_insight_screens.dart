@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -50,21 +51,22 @@ class _AlertsScreenState extends State<AlertsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final reportVm = getIt<ReportViewModel>();
     return ListenableBuilder(
       listenable: Listenable.merge([reportVm, getIt<ProductionViewModel>()]),
       builder: (context, _) {
         final all = reportVm.alerts;
         final alerts = all.where((alert) => switch (filter) {
-              1 => alert.kind == 'Inventario',
-              2 => alert.kind == 'Producción',
+              1 => alert.kind == AppText.current.inventory,
+              2 => alert.kind == AppText.current.production,
               _ => true,
             }).toList();
         final error = reportVm.state.alertsError;
         return StaffScaffold(
           tab: null,
           showBottomBar: false,
-          topBar: StaffTopBar(title: 'Alertas', onBack: () => _back(context)),
+          topBar: StaffTopBar(title: AppText.current.alerts, onBack: () => _back(context)),
           body: RefreshIndicator(
             onRefresh: reportVm.refreshAlerts,
             child: ListView(
@@ -72,23 +74,23 @@ class _AlertsScreenState extends State<AlertsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
               children: [
                 Row(children: [
-                  for (final (i, label) in const ['Todas', 'Inventario', 'Producción'].indexed) ...[
+                  for (final (i, label) in  [AppText.current.all, AppText.current.inventory, AppText.current.production].indexed) ...[
                     if (i > 0) const SizedBox(width: 8),
                     StaffChip(label, selected: filter == i, onTap: () => setState(() => filter = i)),
                   ],
                 ]),
                 const SizedBox(height: 20),
-                StaffSectionTitle('Pendientes · ${alerts.length}'),
+                StaffSectionTitle(AppText.current.pending2((alerts.length).toString())),
                 const SizedBox(height: 12),
                 if (reportVm.state.alertsLoading && all.isEmpty)
-                  _muted('Cargando...')
+                  _muted(AppText.current.loading)
                 else ...[
                   if (error != null)
                     Row(children: [
                       Expanded(child: _muted(error)),
-                      TextButton(onPressed: reportVm.refreshAlerts, child: const Text('Reintentar')),
+                      TextButton(onPressed: reportVm.refreshAlerts, child:  Text(AppText.current.retry)),
                     ]),
-                  if (alerts.isEmpty && error == null) _muted('Sin alertas por ahora.'),
+                  if (alerts.isEmpty && error == null) _muted(AppText.current.noAlertsYet2),
                 ],
                 for (final alert in alerts) ...[
                   AppCard(
@@ -98,9 +100,9 @@ class _AlertsScreenState extends State<AlertsScreen> {
                     onTap: () => _open(alert.route),
                     child: Row(children: [
                       StaffIconTile(
-                        alert.kind == 'Inventario'
+                        alert.kind == AppText.current.inventory
                             ? LucideIcons.bell
-                            : alert.title == 'Pedidos listos'
+                            : alert.title == AppText.current.readyOrders
                                 ? LucideIcons.box
                                 : LucideIcons.clock,
                         size: 40,
@@ -159,7 +161,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         fileName: 'optiflow-${kind.path}-${DateFormat('yyyy-MM').format(month)}.csv',
         bytes: utf8.encode(csv),
         mimeType: 'text/csv',
-        dialogTitle: 'Guardar reporte',
+        dialogTitle: AppText.current.saveReport,
       );
       ok = uri == null ? null : true;
     } catch (_) {
@@ -170,19 +172,20 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final reportVm = getIt<ReportViewModel>();
     return ListenableBuilder(
       listenable: reportVm,
       builder: (context, _) {
         final state = reportVm.state;
         final report = state.report;
-        final monthLabel = DateFormat('MMMM y', 'es').format(state.month);
+        final monthLabel = DateFormat('MMMM y', AppText.localeName).format(state.month);
         final now = StoreTime.today();
         final isCurrent = state.month.year == now.year && state.month.month == now.month;
         return StaffScaffold(
           tab: null,
           showBottomBar: false,
-          topBar: StaffTopBar(title: 'Reportes', onBack: () => _back(context)),
+          topBar: StaffTopBar(title: AppText.current.reports, onBack: () => _back(context)),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
             children: [
@@ -203,31 +206,31 @@ class _ReportsScreenState extends State<ReportsScreen> {
               ),
               const SizedBox(height: 14),
               if (report == null) ...[
-                _muted(state.reportLoading ? 'Cargando...' : state.reportError ?? 'No hay datos para este mes.'),
-                if (!state.reportLoading) Align(alignment: Alignment.centerLeft, child: TextButton(onPressed: reportVm.refreshReport, child: const Text('Reintentar'))),
+                _muted(state.reportLoading ? AppText.current.loading : state.reportError ?? AppText.current.thereIsNoDataForThisMonth),
+                if (!state.reportLoading) Align(alignment: Alignment.centerLeft, child: TextButton(onPressed: reportVm.refreshReport, child:  Text(AppText.current.retry))),
               ] else ...[
                 _SalesHero(report),
                 const SizedBox(height: 16),
                 Row(children: [
-                  Expanded(child: _ReportStat('${report.sales.approvedQuotations}', 'Cotizaciones aprobadas', '${report.sales.rejectedQuotations} rechazadas')),
+                  Expanded(child: _ReportStat('${report.sales.approvedQuotations}', AppText.current.approvedQuotations, '${report.sales.rejectedQuotations} rechazadas')),
                   const SizedBox(width: 14),
                   Expanded(child: _ReportStat(
                     '${report.production?.ordersByStatus.values.fold<int>(0, (a, b) => a + b) ?? 0}',
-                    'Órdenes de trabajo',
+                    AppText.current.workOrders2,
                     report.production == null
                         ? '—'
                         : '${report.production!.delayedOrders} atrasadas'
-                            '${report.production!.averageFabricationHours == null ? '' : ' · ${report.production!.averageFabricationHours!.toStringAsFixed(1)} h prom.'}',
+                            '${report.production!.averageFabricationHours == null ? '' : AppText.current.hAvg((report.production!.averageFabricationHours!.toStringAsFixed(1)).toString())}',
                   )),
                 ]),
                 const SizedBox(height: 14),
                 Row(children: [
-                  Expanded(child: _ReportStat('${report.inventory?.unitsOut ?? 0}', 'Unidades vendidas', '${report.inventory?.unitsIn ?? 0} ingresaron')),
+                  Expanded(child: _ReportStat('${report.inventory?.unitsOut ?? 0}', AppText.current.unitsSold, '${report.inventory?.unitsIn ?? 0} ingresaron')),
                   const SizedBox(width: 14),
-                  Expanded(child: _ReportStat('${report.inventory?.lowStockProducts ?? 0}', 'Stock crítico', 'monturas bajo el mínimo')),
+                  Expanded(child: _ReportStat('${report.inventory?.lowStockProducts ?? 0}', AppText.current.criticalStock, AppText.current.framesBelowTheMinimum)),
                 ]),
                 const SizedBox(height: 22),
-                const StaffSectionTitle('Exportar en CSV'),
+                 StaffSectionTitle(AppText.current.exportAsCsv),
                 const SizedBox(height: 12),
                 if (state.exportMessage != null) ...[
                   Text(state.exportMessage!, style: AppFonts.inter(fontSize: 12, color: AppColors.staffGreen)),
@@ -239,7 +242,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 ],
                 for (final kind in ReportKind.values) ...[
                   StaffButton(
-                    label: state.exporting == kind ? 'Preparando...' : 'Exportar ${kind.label}',
+                    label: state.exporting == kind ? AppText.current.preparing : AppText.current.export((kind.localizedLabel).toString()),
                     icon: LucideIcons.fileText,
                     background: AppColors.white,
                     foreground: AppColors.staffInk,
@@ -263,11 +266,7 @@ class _MonthArrow extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Icon(icon, size: 22, color: onTap == null ? AppColors.slate300 : AppColors.staffInk),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: Icon(icon, size: 22, color: onTap == null ? AppColors.slate300 : AppColors.staffInk)); }
 }
 
 class _SalesHero extends StatelessWidget {
@@ -276,6 +275,7 @@ class _SalesHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final history = report.salesHistory;
     final top = history.fold<double>(0, (max, value) => value > max ? value : max);
     final soft = AppFonts.inter(fontSize: 9, color: AppColors.white.withValues(alpha: 0.8));
@@ -284,11 +284,11 @@ class _SalesHero extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: _reportBlue, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Ventas cobradas', style: soft),
+        Text(AppText.current.paidSales, style: soft),
         const SizedBox(height: 14),
         Text(soles(report.sales.totalAmount), style: AppFonts.inter(fontSize: 26, color: AppColors.white)),
         const SizedBox(height: 10),
-        Text('Ticket promedio ${soles(report.sales.averageTicket)}', style: soft),
+        Text(AppText.current.averageSale((soles(report.sales.averageTicket)).toString()), style: soft),
         const SizedBox(height: 16),
         SizedBox(
           height: 96,
@@ -313,7 +313,7 @@ class _SalesHero extends StatelessWidget {
         Row(children: [
           for (var i = 0; i < months.length; i++) ...[
             if (i > 0) const SizedBox(width: 8),
-            Expanded(child: Text(DateFormat('MMM', 'es').format(months[i]).replaceAll('.', ''), style: AppFonts.inter(fontSize: 8, color: AppColors.white.withValues(alpha: 0.8)))),
+            Expanded(child: Text(DateFormat('MMM', AppText.localeName).format(months[i]).replaceAll('.', ''), style: AppFonts.inter(fontSize: 8, color: AppColors.white.withValues(alpha: 0.8)))),
           ],
         ]),
       ]),
@@ -329,6 +329,7 @@ class _ReportStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       radius: 20,
       borderColor: AppColors.lavender,

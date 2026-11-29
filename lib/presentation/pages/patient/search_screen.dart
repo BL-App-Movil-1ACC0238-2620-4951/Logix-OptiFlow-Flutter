@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -61,7 +63,7 @@ class _SearchScreenState extends State<SearchScreen> {
         return PatientScaffold(
           tab: PatientTab.search,
           topBar: LightTopBar(
-            title: 'Buscar',
+            title: AppText.current.search,
             onBack: () => context.canPop() ? context.pop() : context.go('/p/home'),
             trailing: BellButton(onTap: () => context.push('/p/notifications')),
           ),
@@ -70,7 +72,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               SearchField(
                 controller: _query,
-                placeholder: 'Buscar armazón, dirección, estilo...',
+                placeholder: AppText.current.searchFramesAddressStyle,
                 onChanged: _onQueryChanged,
                 onSubmitted: (_) => _vm.searchStores(),
               ),
@@ -105,13 +107,13 @@ class _SearchScreenState extends State<SearchScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      state.userLocation != null ? 'Resultados cercanos' : 'Resultados',
+                      state.userLocation != null ? AppText.current.nearbyResults : AppText.current.results,
                       style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy),
                     ),
                   ),
                   GestureDetector(
                     onTap: () => context.push('/p/search/map'),
-                    child: Text('Ver mapa', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                    child: Text(AppText.current.viewMap, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
                   ),
                 ],
               ),
@@ -152,6 +154,7 @@ class SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final border = OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: Color(0xFF8B9AC0)));
     return Container(
       height: 44,
@@ -188,6 +191,7 @@ class _CatalogBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -213,9 +217,9 @@ class _CatalogBanner extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('¿YA SABES QUÉ TE GUSTA?', style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.electric)),
-                  Text('Busca por montura', style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                  Text('Elige un modelo y descubre dónde está disponible.', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500, height: 1.25)),
+                  Text(AppText.current.alreadyKnowWhatYouLike, style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                  Text(AppText.current.searchByFrame, style: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                  Text(AppText.current.chooseAModelAndDiscoverWhereItIs, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500, height: 1.25)),
                 ],
               ),
             ),
@@ -235,7 +239,8 @@ class _MapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = state.userLocation != null ? 'cerca de ti' : 'en el mapa';
+    AppText.watch(context);
+    final label = state.userLocation != null ? AppText.current.nearYou : AppText.current.onTheMap;
     return Container(
       height: 144,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.skyTint)),
@@ -255,7 +260,7 @@ class _MapPreview extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 3, offset: Offset(0, 1))],
                 ),
-                child: Text('${stores.length} ópticas $label', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                child: Text(AppText.current.opticalStores((stores.length).toString(), (label).toString()), style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
               ),
             ),
           ),
@@ -284,6 +289,7 @@ class _StoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final rating = store.rating == null ? '—' : store.rating!.toStringAsFixed(1).replaceAll('.', ',');
     final details = [rating, if (distanceKm != null) distanceLabel(distanceKm!)].join(' · ');
     return AppCard(
@@ -299,7 +305,7 @@ class _StoreCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Pill(
-                  firstSlot == null ? 'Sin turnos libres' : firstSlotLabel(firstSlot!),
+                  firstSlot == null ? AppText.current.noAvailableTimeSlots : firstSlotLabel(firstSlot!),
                   background: AppColors.skyTint,
                   color: AppColors.deepNavy,
                   icon: LucideIcons.clock,
@@ -317,7 +323,7 @@ class _StoreCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 3),
-                Text('Examen visual · Lentes · Monturas', maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
+                Text(AppText.current.eyeExaminationLensesFrames, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate400)),
               ],
             ),
           ),
