@@ -1710,5 +1710,6 @@
   "lensProgressive": "Progresivo",
   "treatmentAntiReflective": "Antirreflejo",
   "treatmentBlueLightFilter": "Filtro de luz azul",
-  "treatmentPhotochromic": "Fotocromático"
+  "treatmentPhotochromic": "Fotocromático",
+  "appointmentsTab": "Citas"
 }

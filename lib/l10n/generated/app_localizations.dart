@@ -4446,7 +4446,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPrescriptions.
   ///
   /// In en, this message translates to:
-  /// **'No prescriptions'**
+  /// **'None yet'**
   String get noPrescriptions;
 
   /// No description provided for @outOfStock.
@@ -6069,6 +6069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photochromic'**
   String get treatmentPhotochromic;
+
+  /// No description provided for @appointmentsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get appointmentsTab;
 }
 
 class _AppLocalizationsDelegate
