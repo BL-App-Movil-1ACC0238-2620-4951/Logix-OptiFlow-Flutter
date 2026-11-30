@@ -1,6 +1,7 @@
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/report/domain/report_metrics.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Métricas del administrador (`/reports/sales`, `/reports/production`, `/reports/inventory`).
 class ReportApi {
@@ -41,7 +42,7 @@ class ReportApi {
 
   Future<Map<String, dynamic>> _map(String path, DateTime from, DateTime to, [Map<String, String?> extra = const {}]) async {
     final json = await _client.get(path, {'from': _day(from), 'to': _day(to), ...extra});
-    if (json is! Map) throw ApiException('El servidor devolvió un reporte inválido.');
+    if (json is! Map) throw ApiException(AppText.current.invalidReportFromServer);
     return Map<String, dynamic>.from(json);
   }
 

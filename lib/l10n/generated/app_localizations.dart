@@ -1335,12 +1335,6 @@ abstract class AppLocalizations {
   /// **'The patient has no prescription yet. Complete the clinical consultation first.'**
   String get thePatientHasNoPrescriptionYetCompleteThe;
 
-  /// No description provided for @theVirtualTryOnIsAGuideFrames.
-  ///
-  /// In en, this message translates to:
-  /// **'The virtual try-on is a guide: frames may look slightly different in person.'**
-  String get theVirtualTryOnIsAGuideFrames;
-
   /// No description provided for @theServerHasNotConfirmedTheClosureYet.
   ///
   /// In en, this message translates to:
@@ -1712,12 +1706,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value1} team'**
   String team(String value1);
-
-  /// No description provided for @youAreResponsibleForKeepingYourPasswordPrivate.
-  ///
-  /// In en, this message translates to:
-  /// **'You are responsible for keeping your password private.'**
-  String get youAreResponsibleForKeepingYourPasswordPrivate;
 
   /// No description provided for @unexpectedErrorTryAgain.
   ///
@@ -2288,12 +2276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left'**
   String get left;
-
-  /// No description provided for @eyeExaminationsAndPrescriptionsAreTheResponsibilityOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Eye examinations and prescriptions are the responsibility of each optical store\'s optometrist.'**
-  String get eyeExaminationsAndPrescriptionsAreTheResponsibilityOf;
 
   /// No description provided for @theAppointmentWasCanceledAndCannotBeAttended.
   ///
@@ -3255,12 +3237,6 @@ abstract class AppLocalizations {
   /// **'You have no notifications yet.'**
   String get youHaveNoNotificationsYet;
 
-  /// No description provided for @weDoNotSellOrShareYourData.
-  ///
-  /// In en, this message translates to:
-  /// **'We do not sell or share your data with third parties. The exception is Mercado Pago, solely to process your payments.'**
-  String get weDoNotSellOrShareYourData;
-
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
@@ -3416,12 +3392,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Operation'**
   String get operation;
-
-  /// No description provided for @optiflowConnectsPatientsWithOpticalStoresToBook.
-  ///
-  /// In en, this message translates to:
-  /// **'OptiFlow connects patients with optical stores to book appointments, view prescriptions, track orders and pay.'**
-  String get optiflowConnectsPatientsWithOpticalStoresToBook;
 
   /// No description provided for @optiflowVersion.
   ///
@@ -3896,12 +3866,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next follow-up recommended in 9 months'**
   String get nextFollowUpRecommendedIn9Months;
-
-  /// No description provided for @youCanChangeYourNameAndPhoneNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'You can change your name and phone number in My Profile → Edit profile. To delete your data, contact your optical store.'**
-  String get youCanChangeYourNameAndPhoneNumber;
 
   /// No description provided for @bookingSent.
   ///
@@ -4383,12 +4347,6 @@ abstract class AppLocalizations {
   /// **'This will be their temporary password'**
   String get thisWillBeTheirTemporaryPassword;
 
-  /// No description provided for @ifYouCannotAttendAnAppointmentCancelIt.
-  ///
-  /// In en, this message translates to:
-  /// **'If you cannot attend an appointment, cancel it so another patient can book the time slot.'**
-  String get ifYouCannotAttendAnAppointmentCancelIt;
-
   /// No description provided for @ifYouShareYourPhoneSignOutFrom.
   ///
   /// In en, this message translates to:
@@ -4827,12 +4785,6 @@ abstract class AppLocalizations {
   /// **'Your time slot was booked'**
   String get yourTimeSlotWasBooked;
 
-  /// No description provided for @yourInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Your information'**
-  String get yourInformation;
-
   /// No description provided for @yourWorkdayAtAGlance.
   ///
   /// In en, this message translates to:
@@ -5000,18 +4952,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use our AR camera to see how they look on you'**
   String get useOurArCameraToSeeHowThey;
-
-  /// No description provided for @weUseYourNameEmailPhoneNumberAppointments.
-  ///
-  /// In en, this message translates to:
-  /// **'We use your name, email, phone number, appointments, prescriptions and purchases only to provide the service.'**
-  String get weUseYourNameEmailPhoneNumberAppointments;
-
-  /// No description provided for @usingTheApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Using the app'**
-  String get usingTheApp;
 
   /// No description provided for @sale.
   ///
@@ -5589,6 +5529,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value1} for {value2}: {value3}.'**
   String orderPatientDue(String value1, String value2, String value3);
+
+  /// No description provided for @termsAcceptanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Acceptance'**
+  String get termsAcceptanceTitle;
+
+  /// No description provided for @termsAcceptance1.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating your account you accept these Terms of Service and the OptiFlow Privacy Policy. If you do not agree, please do not use the app.'**
+  String get termsAcceptance1;
+
+  /// No description provided for @termsAcceptance2.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: November 2026.'**
+  String get termsAcceptance2;
+
+  /// No description provided for @termsServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2. The service'**
+  String get termsServiceTitle;
+
+  /// No description provided for @termsService1.
+  ///
+  /// In en, this message translates to:
+  /// **'OptiFlow connects patients with optical stores to book eye examinations, check prescriptions, browse frames and follow their orders.'**
+  String get termsService1;
+
+  /// No description provided for @termsService2.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not replace in-person care: the examination, the prescription and the lens fitting are the responsibility of the store\'s optometrist.'**
+  String get termsService2;
+
+  /// No description provided for @termsService3.
+  ///
+  /// In en, this message translates to:
+  /// **'The virtual try-on is only a guide. Size and final fit are confirmed at the store.'**
+  String get termsService3;
+
+  /// No description provided for @termsAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Your account'**
+  String get termsAccountTitle;
+
+  /// No description provided for @termsAccount1.
+  ///
+  /// In en, this message translates to:
+  /// **'Register with real information: your name, email and phone number.'**
+  String get termsAccount1;
+
+  /// No description provided for @termsAccount2.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your password private and sign out on shared devices.'**
+  String get termsAccount2;
+
+  /// No description provided for @termsAccount3.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts used to impersonate someone else or to book fake appointments may be suspended.'**
+  String get termsAccount3;
+
+  /// No description provided for @termsOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Appointments, orders and payments'**
+  String get termsOrdersTitle;
+
+  /// No description provided for @termsOrders1.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments depend on the time slots each store publishes. If you cannot attend, cancel from My appointments to free the slot.'**
+  String get termsOrders1;
+
+  /// No description provided for @termsOrders2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are shown in soles (S/) as stated in your quotation, and payment is made at the store.'**
+  String get termsOrders2;
+
+  /// No description provided for @termsOrders3.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery dates are estimates and may change if the workshop needs more time.'**
+  String get termsOrders3;
+
+  /// No description provided for @termsOrders4.
+  ///
+  /// In en, this message translates to:
+  /// **'OptiFlow points have no cash value and can only be used as a benefit at the store.'**
+  String get termsOrders4;
+
+  /// No description provided for @privacyDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Data we collect'**
+  String get privacyDataTitle;
+
+  /// No description provided for @privacyData1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, email, phone number and date of birth.'**
+  String get privacyData1;
+
+  /// No description provided for @privacyData2.
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments, clinical records, prescriptions, quotations and orders that the store registers for you.'**
+  String get privacyData2;
+
+  /// No description provided for @privacyData3.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is only used for the virtual try-on and is processed on your phone; the images are not stored.'**
+  String get privacyData3;
+
+  /// No description provided for @privacyUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'6. How we use your data'**
+  String get privacyUseTitle;
+
+  /// No description provided for @privacyUse1.
+  ///
+  /// In en, this message translates to:
+  /// **'To manage your appointments, prescriptions and orders and to send you reminders about them.'**
+  String get privacyUse1;
+
+  /// No description provided for @privacyUse2.
+  ///
+  /// In en, this message translates to:
+  /// **'Only authorized store staff can see your clinical record, according to their role.'**
+  String get privacyUse2;
+
+  /// No description provided for @privacyUse3.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell or share your data with third parties for commercial purposes.'**
+  String get privacyUse3;
+
+  /// No description provided for @privacyUse4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password is stored encrypted and the connection to the server uses HTTPS.'**
+  String get privacyUse4;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7. Your rights'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRights1.
+  ///
+  /// In en, this message translates to:
+  /// **'You can update your name and phone number from My profile.'**
+  String get privacyRights1;
+
+  /// No description provided for @privacyRights2.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask the store for a copy or the deletion of your data, under Peru\'s Personal Data Protection Law (Law No. 29733).'**
+  String get privacyRights2;
+
+  /// No description provided for @privacyRights3.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical records are kept for the time required by health regulations.'**
+  String get privacyRights3;
+
+  /// No description provided for @termsChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'8. Changes'**
+  String get termsChangesTitle;
+
+  /// No description provided for @termsChanges1.
+  ///
+  /// In en, this message translates to:
+  /// **'If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.'**
+  String get termsChanges1;
+
+  /// No description provided for @stageNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get stageNotStarted;
+
+  /// No description provided for @stageQualityControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality control'**
+  String get stageQualityControl;
+
+  /// No description provided for @stageReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get stageReady;
+
+  /// No description provided for @nearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get nearMe;
+
+  /// No description provided for @firstAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'First available'**
+  String get firstAvailable;
+
+  /// No description provided for @saleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get saleClosed;
+
+  /// No description provided for @noServerConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Please try again in a moment.'**
+  String get noServerConnection;
+
+  /// No description provided for @sessionExpiredSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpiredSignInAgain;
+
+  /// No description provided for @invalidAuthResponseFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid authentication response.'**
+  String get invalidAuthResponseFromServer;
+
+  /// No description provided for @invalidAuthResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid authentication response.'**
+  String get invalidAuthResponse;
+
+  /// No description provided for @prescriptionDoesNotMatchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The prescription received does not belong to this record.'**
+  String get prescriptionDoesNotMatchRecord;
+
+  /// No description provided for @incompletePrescriptionFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an incomplete prescription.'**
+  String get incompletePrescriptionFromServer;
+
+  /// No description provided for @paymentLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment link could not be generated.'**
+  String get paymentLinkFailed;
+
+  /// No description provided for @invalidStaffListFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid staff list.'**
+  String get invalidStaffListFromServer;
+
+  /// No description provided for @invalidCommercialIdFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid commercial identifier.'**
+  String get invalidCommercialIdFromServer;
+
+  /// No description provided for @invalidAmountFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid amount.'**
+  String get invalidAmountFromServer;
+
+  /// No description provided for @unknownQuotationStatusFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unknown quotation status.'**
+  String get unknownQuotationStatusFromServer;
+
+  /// No description provided for @quotationWithoutProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'The quotation received has no products.'**
+  String get quotationWithoutProducts;
+
+  /// No description provided for @invalidQuantityReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity received is not valid.'**
+  String get invalidQuantityReceived;
+
+  /// No description provided for @unknownSaleStatusFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unknown sale status.'**
+  String get unknownSaleStatusFromServer;
+
+  /// No description provided for @invalidInventoryListFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid inventory list.'**
+  String get invalidInventoryListFromServer;
+
+  /// No description provided for @invalidNotificationsFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned invalid notifications.'**
+  String get invalidNotificationsFromServer;
+
+  /// No description provided for @invalidPointsBalanceFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid points balance.'**
+  String get invalidPointsBalanceFromServer;
+
+  /// No description provided for @invalidWorkOrderFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid work order.'**
+  String get invalidWorkOrderFromServer;
+
+  /// No description provided for @invalidReportFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid report.'**
+  String get invalidReportFromServer;
+
+  /// No description provided for @rangeTooShortForSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'The range is too short for a time slot.'**
+  String get rangeTooShortForSlot;
+
+  /// No description provided for @patientDoesNotMatchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient received does not match the requested record.'**
+  String get patientDoesNotMatchRecord;
+
+  /// No description provided for @enterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {value1}.'**
+  String enterValue(String value1);
+
+  /// No description provided for @valueMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} must be between -{value2} and {value2}.'**
+  String valueMustBeBetween(String value1, String value2);
+
+  /// No description provided for @axisMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} must be between 0 and 180 degrees.'**
+  String axisMustBeBetween(String value1);
+
+  /// No description provided for @additionMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'The addition must be between 0 and 4.'**
+  String get additionMustBeBetween;
+
+  /// No description provided for @treatmentFrameMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment and frame can have up to 255 characters.'**
+  String get treatmentFrameMaxLength;
+
+  /// No description provided for @maxItemsPerField.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at most 20 items per field.'**
+  String get maxItemsPerField;
+
+  /// No description provided for @maxCharsPerItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item can have up to 100 characters.'**
+  String get maxCharsPerItem;
+
+  /// No description provided for @familyHistoryMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Family history can have up to 1000 characters.'**
+  String get familyHistoryMaxLength;
+
+  /// No description provided for @sphereOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD sphere'**
+  String get sphereOd;
+
+  /// No description provided for @cylinderOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD cylinder'**
+  String get cylinderOd;
+
+  /// No description provided for @axisOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD axis'**
+  String get axisOd;
+
+  /// No description provided for @sphereOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS sphere'**
+  String get sphereOs;
+
+  /// No description provided for @cylinderOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS cylinder'**
+  String get cylinderOs;
+
+  /// No description provided for @axisOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS axis'**
+  String get axisOs;
+
+  /// No description provided for @registeredOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on {value1}'**
+  String registeredOnDate(String value1);
+
+  /// No description provided for @lensesCountDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} lenses · {value2}'**
+  String lensesCountDetail(String value1, String value2);
+
+  /// No description provided for @emailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'email@gmail.com'**
+  String get emailPlaceholder;
+
+  /// No description provided for @staffEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'camila@email.com'**
+  String get staffEmailPlaceholder;
+
+  /// No description provided for @onePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'1 prescription'**
+  String get onePrescription;
+
+  /// No description provided for @prescriptionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} prescriptions'**
+  String prescriptionsCount(String value1);
+
+  /// No description provided for @pendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} pending'**
+  String pendingCount(String value1);
+
+  /// No description provided for @onePatientCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} patient'**
+  String onePatientCount(String value1);
+
+  /// No description provided for @patientsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} patients'**
+  String patientsCount(String value1);
+
+  /// No description provided for @todayLower.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get todayLower;
+
+  /// No description provided for @timeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} to {value2}'**
+  String timeRange(String value1, String value2);
+
+  /// No description provided for @lensSingleVision156.
+  ///
+  /// In en, this message translates to:
+  /// **'Single vision 1.56'**
+  String get lensSingleVision156;
+
+  /// No description provided for @lensSingleVision160Thin.
+  ///
+  /// In en, this message translates to:
+  /// **'Single vision 1.60 thin'**
+  String get lensSingleVision160Thin;
+
+  /// No description provided for @lensBifocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bifocal'**
+  String get lensBifocal;
+
+  /// No description provided for @lensProgressive.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressive'**
+  String get lensProgressive;
+
+  /// No description provided for @treatmentAntiReflective.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-reflective'**
+  String get treatmentAntiReflective;
+
+  /// No description provided for @treatmentBlueLightFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue light filter'**
+  String get treatmentBlueLightFilter;
+
+  /// No description provided for @treatmentPhotochromic.
+  ///
+  /// In en, this message translates to:
+  /// **'Photochromic'**
+  String get treatmentPhotochromic;
 }
 
 class _AppLocalizationsDelegate

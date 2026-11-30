@@ -8,6 +8,7 @@ import 'package:logix_optiflow/features/searchbooking/infrastructure/optical_sto
 import 'package:logix_optiflow/features/searchbooking/infrastructure/staff_member_dto.dart';
 import 'package:logix_optiflow/features/searchbooking/infrastructure/staff_patient_dto.dart';
 import 'package:logix_optiflow/features/searchbooking/infrastructure/time_slot_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Ópticas, horarios, citas y pacientes (contexto Search & Booking).
 class SearchBookingApi {
@@ -124,7 +125,7 @@ class SearchBookingApi {
   Future<List<StaffPatient>> staffPatients() async => _list(await _client.get('patients')).map(StaffPatientDto.fromJson).toList();
   Future<StaffPatient> staffPatient(String id) async {
     final patient = StaffPatientDto.fromJson(Map<String, dynamic>.from(await _client.get('patients/${Uri.encodeComponent(id)}') as Map));
-    if (patient.id != id) throw ApiException('El paciente recibido no coincide con la ficha solicitada.');
+    if (patient.id != id) throw ApiException(AppText.current.patientDoesNotMatchRecord);
     return patient;
   }
   /// El paciente cambia su nombre, teléfono y fecha de nacimiento.
@@ -146,5 +147,5 @@ class SearchBookingApi {
     return list.whereType<Map>().map((e) => OpticalStoreDto.fromJson(Map<String, dynamic>.from(e))).toList();
   }
 
-  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, 'El servidor devolvió una lista del personal inválida.');
+  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, AppText.current.invalidStaffListFromServer);
 }

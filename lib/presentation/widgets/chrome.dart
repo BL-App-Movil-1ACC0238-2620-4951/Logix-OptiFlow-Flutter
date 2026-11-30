@@ -821,7 +821,7 @@ class StatusCapsule extends StatelessWidget {
   Widget build(BuildContext context) {
     AppText.watch(context);
     final lower = label.toLowerCase();
-    final fallbackIcon = lower.contains('pendiente')
+    final fallbackIcon = lower.contains('pendiente') || lower.contains('pending')
         ? LucideIcons.clock
         : lower.contains('cancel')
             ? LucideIcons.x

@@ -1,5 +1,7 @@
 import 'package:logix_optiflow/core/localization/app_text.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:logix_optiflow/presentation/pages/patient/account_screens.dart';
 
 import 'package:logix_optiflow/core/theme/app_fonts.dart';
 import 'package:logix_optiflow/core/theme/app_colors.dart';
@@ -47,16 +49,33 @@ class AuthField extends StatelessWidget {
   }
 }
 
-class AuthTermsRow extends StatelessWidget {
+class AuthTermsRow extends StatefulWidget {
   const AuthTermsRow({super.key, required this.accepted, required this.onToggle});
   final bool accepted;
   final VoidCallback onToggle;
 
   @override
+  State<AuthTermsRow> createState() => _AuthTermsRowState();
+}
+
+class _AuthTermsRowState extends State<AuthTermsRow> {
+  // Aún no hay sesión, así que se abre con Navigator y no por una ruta protegida del router.
+  late final _openTerms = TapGestureRecognizer()
+    ..onTap = () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const InfoScreen(topic: InfoTopic.terms, staff: true)));
+
+  @override
+  void dispose() {
+    _openTerms.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppText.watch(context);
+    final accepted = widget.accepted;
     return InkWell(
-      onTap: onToggle,
+      onTap: widget.onToggle,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -78,9 +97,9 @@ class AuthTermsRow extends StatelessWidget {
                 style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500, height: 1.45),
                 children:  [
                   TextSpan(text: AppText.current.iAcceptThe),
-                  TextSpan(text: AppText.current.termsOfService, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
+                  TextSpan(text: AppText.current.termsOfService, recognizer: _openTerms, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
                   TextSpan(text: AppText.current.andThe),
-                  TextSpan(text: AppText.current.privacyPolicy, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
+                  TextSpan(text: AppText.current.privacyPolicy, recognizer: _openTerms, style: TextStyle(color: AppColors.electric, fontWeight: FontWeight.w600)),
                   TextSpan(text: AppText.current.fromOptiflow),
                 ],
               ),

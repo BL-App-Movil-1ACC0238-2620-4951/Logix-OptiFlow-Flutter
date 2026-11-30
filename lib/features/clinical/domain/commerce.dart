@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 enum QuotationStatus { draft, approved, rejected }
 enum SaleStatus { pendingPayment, paid, closed }
 
@@ -65,6 +66,6 @@ num? commerceAmount(String input) {
 
 String soles(num amount) => 'S/ ${amount.toStringAsFixed(2)}';
 String saleStatusLabel(SaleStatus status) => switch (status) {
-  SaleStatus.pendingPayment => 'Pendiente de pago', SaleStatus.paid => 'Pagada', SaleStatus.closed => 'Cerrada',
+  SaleStatus.pendingPayment => AppText.current.awaitingPayment, SaleStatus.paid => AppText.current.paid, SaleStatus.closed => AppText.current.saleClosed,
 };
-String paymentMethodLabel(String? method) => switch (method) { 'CASH' => 'Efectivo', 'CARD' => 'Tarjeta', 'YAPE' => 'Yape', null => '-', _ => method };
+String paymentMethodLabel(String? method) => switch (method) { 'CASH' => AppText.current.cash, 'CARD' => AppText.current.card, 'YAPE' => 'Yape', null => '-', _ => method };

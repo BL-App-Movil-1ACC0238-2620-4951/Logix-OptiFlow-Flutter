@@ -20,7 +20,7 @@ const _ink = Color(0xFF111827);
 String framePriceLabel(FrameItem frame) => 'S/ ${frame.price.toStringAsFixed(2)}';
 
 /// Forma en mayúsculas o "MONTURA" si no tiene.
-String frameShapeLabel(FrameItem frame) => frame.shape?.toUpperCase() ?? 'MONTURA';
+String frameShapeLabel(FrameItem frame) => frame.shape?.toUpperCase() ?? AppText.current.frame.toUpperCase();
 
 class _FramePhoto extends StatelessWidget {
   const _FramePhoto({required this.frame});

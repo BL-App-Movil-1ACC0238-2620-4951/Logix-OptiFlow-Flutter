@@ -68,7 +68,7 @@ class _NewPatientScreenState extends State<NewPatientScreen> {
             const SizedBox(height: 20),
              StaffLabel(AppText.current.emailAddress),
             const SizedBox(height: 10),
-            StaffInput(controller: email, enabled: !busy, placeholder: 'camila@correo.com', icon: LucideIcons.mail, keyboardType: TextInputType.emailAddress, inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
+            StaffInput(controller: email, enabled: !busy, placeholder: AppText.current.staffEmailPlaceholder, icon: LucideIcons.mail, keyboardType: TextInputType.emailAddress, inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
             const SizedBox(height: 20),
              StaffLabel(AppText.current.mobilePhone),
             const SizedBox(height: 10),
@@ -333,7 +333,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
                     for (final item in ProductionStage.values) ...[
                       _StageChip(
                         count: orders.where((order) => order.stage == item).length,
-                        label: item.label,
+                        label: item.localizedLabel,
                         selected: item == stage,
                         muted: item == ProductionStage.pending && item != stage,
                         onTap: () => setState(() => stage = item),
@@ -344,7 +344,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
                 ),
               ),
               const SizedBox(height: 26),
-              Text('${stage.label} · ${visible.length}', style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+              Text('${stage.localizedLabel} · ${visible.length}', style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
               const SizedBox(height: 14),
               if (productionVm.state.loading && orders.isEmpty)
                 const Center(child: CircularProgressIndicator())
@@ -355,7 +355,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
                 ])
               else if (visible.isEmpty) Text(AppText.current.thereAreNoOrdersAtThisStage, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
               for (final order in visible) ...[
-                _OrderCard(order, stage.label, onTap: () async {
+                _OrderCard(order, stage.localizedLabel, onTap: () async {
                   await context.push('/s/work-order/${order.id}');
                   productionVm.refreshStaffOrders();
                 }),

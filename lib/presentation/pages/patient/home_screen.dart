@@ -106,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
-                              switch (prescriptions) { 0 => AppText.current.noPrescriptions, 1 => '1 receta', _ => '$prescriptions recetas' },
+                              switch (prescriptions) { 0 => AppText.current.noPrescriptions, 1 => AppText.current.onePrescription, _ => AppText.current.prescriptionsCount('$prescriptions') },
                               style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.slate500),
                             ),
                           ),

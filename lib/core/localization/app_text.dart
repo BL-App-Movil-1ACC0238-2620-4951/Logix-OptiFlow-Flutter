@@ -5,6 +5,9 @@ import 'package:intl/intl.dart';
 import 'package:logix_optiflow/l10n/generated/app_localizations.dart';
 import 'package:logix_optiflow/features/auth/domain/user_role.dart';
 import 'package:logix_optiflow/features/searchbooking/domain/appointment.dart';
+import 'package:logix_optiflow/features/production/domain/production_order.dart';
+import 'package:logix_optiflow/features/searchbooking/presentation/store_search_ui_state.dart';
+import 'package:logix_optiflow/features/clinical/domain/commerce.dart';
 
 /// Recursos compartidos por las vistas y sus mensajes de validación.
 abstract final class AppText {
@@ -69,5 +72,37 @@ extension LocalizedReportKind on ReportKind {
         ReportKind.sales => AppText.current.salesReportLabel,
         ReportKind.production => AppText.current.production,
         ReportKind.inventory => AppText.current.inventory,
+      };
+}
+
+extension LocalizedProductionStage on ProductionStage {
+  String get localizedLabel => switch (this) {
+        ProductionStage.pending => AppText.current.stageNotStarted,
+        ProductionStage.inWorkshop => AppText.current.inProduction,
+        ProductionStage.qualityControl => AppText.current.stageQualityControl,
+        ProductionStage.ready => AppText.current.stageReady,
+        ProductionStage.delivered => AppText.current.delivered3,
+      };
+}
+
+extension LocalizedStoreFilter on StoreFilter {
+  String get localizedLabel => switch (this) {
+        StoreFilter.all => AppText.current.all,
+        StoreFilter.nearby => AppText.current.nearMe,
+        StoreFilter.firstSlot => AppText.current.firstAvailable,
+      };
+}
+
+/// El nombre en español se sigue enviando a la API; aquí solo cambia lo que se muestra.
+extension LocalizedQuoteOption on QuoteOption {
+  String get localizedName => switch (name) {
+        'Monofocal 1.56' => AppText.current.lensSingleVision156,
+        'Monofocal 1.60 delgado' => AppText.current.lensSingleVision160Thin,
+        'Bifocal' => AppText.current.lensBifocal,
+        'Progresivo' => AppText.current.lensProgressive,
+        'Antirreflejo' => AppText.current.treatmentAntiReflective,
+        'Filtro de luz azul' => AppText.current.treatmentBlueLightFilter,
+        'Fotocromático' => AppText.current.treatmentPhotochromic,
+        _ => name,
       };
 }

@@ -45,7 +45,7 @@ class NotificationsViewModel extends ChangeNotifier {
   List<NotificationSection> get sections {
     final today = StoreTime.today();
     final yesterday = today.subtract(const Duration(days: 1));
-    final groups = {'Hoy': <PatientNotification>[], 'Ayer': <PatientNotification>[], 'Anteriores': <PatientNotification>[]};
+    final groups = {AppText.current.today: <PatientNotification>[], AppText.current.yesterday: <PatientNotification>[], AppText.current.past: <PatientNotification>[]};
     for (final item in _state.items) {
       final day = StoreTime.day(item.occurredAt);
       groups[day == today ? AppText.current.today : day == yesterday ? AppText.current.yesterday : AppText.current.past]!.add(item);

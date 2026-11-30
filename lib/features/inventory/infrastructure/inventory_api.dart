@@ -1,6 +1,7 @@
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/inventory/domain/inventory.dart';
 import 'package:logix_optiflow/features/inventory/infrastructure/inventory_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Monturas, stock, proveedores y movimientos (contexto Store Management & Inventory).
 class InventoryApi {
@@ -48,5 +49,5 @@ class InventoryApi {
   Future<List<LowStockAlert>> lowStockAlerts(String opticalStoreId) async =>
       _list(await _client.get('inventory/alerts', {'opticalStoreId': opticalStoreId})).map(InventoryDto.lowStockAlert).toList();
 
-  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, 'El servidor devolvió una lista de inventario inválida.');
+  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, AppText.current.invalidInventoryListFromServer);
 }

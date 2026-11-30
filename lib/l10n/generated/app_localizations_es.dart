@@ -681,10 +681,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'El paciente todavía no tiene receta. Primero debe pasar por la atención clínica.';
 
   @override
-  String get theVirtualTryOnIsAGuideFrames =>
-      'El probador virtual es una referencia: la montura puede verse un poco distinta en persona.';
-
-  @override
   String get theServerHasNotConfirmedTheClosureYet =>
       'El servidor aún no confirmó el cierre.';
 
@@ -913,10 +909,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String team(String value1) {
     return 'Equipo de $value1';
   }
-
-  @override
-  String get youAreResponsibleForKeepingYourPasswordPrivate =>
-      'Eres responsable de no compartir tu contraseña.';
 
   @override
   String get unexpectedErrorTryAgain => 'Error inesperado. Intenta de nuevo.';
@@ -1234,10 +1226,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get left => 'Izquierdo';
-
-  @override
-  String get eyeExaminationsAndPrescriptionsAreTheResponsibilityOf =>
-      'La atención visual y las recetas son responsabilidad del optómetra de cada óptica.';
 
   @override
   String get theAppointmentWasCanceledAndCannotBeAttended =>
@@ -1813,10 +1801,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get youHaveNoNotificationsYet => 'No tienes notificaciones por ahora.';
 
   @override
-  String get weDoNotSellOrShareYourData =>
-      'No vendemos ni compartimos tus datos con terceros. La excepción es Mercado Pago, solo para procesar tus pagos.';
-
-  @override
   String get name => 'Nombre';
 
   @override
@@ -1894,10 +1878,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get operation => 'Operación';
-
-  @override
-  String get optiflowConnectsPatientsWithOpticalStoresToBook =>
-      'OptiFlow conecta a pacientes con ópticas para reservar citas, ver recetas, seguir pedidos y pagar.';
 
   @override
   String optiflowVersion(String value1) {
@@ -2161,10 +2141,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get nextFollowUpRecommendedIn9Months =>
       'Próximo control recomendado en 9 meses';
-
-  @override
-  String get youCanChangeYourNameAndPhoneNumber =>
-      'Puedes cambiar tu nombre y teléfono en Mi Perfil → Editar perfil. Para eliminar tus datos, pídelo en tu óptica.';
 
   @override
   String get bookingSent => 'RESERVA ENVIADA';
@@ -2443,10 +2419,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get thisWillBeTheirTemporaryPassword => 'Será su contraseña temporal';
 
   @override
-  String get ifYouCannotAttendAnAppointmentCancelIt =>
-      'Si no vas a asistir a una cita, cancélala para que el horario quede libre para otro paciente.';
-
-  @override
   String get ifYouShareYourPhoneSignOutFrom =>
       'Si usas un celular compartido, cierra sesión desde Mi Perfil.';
 
@@ -2691,9 +2663,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get yourTimeSlotWasBooked => 'Tu horario fue reservado';
 
   @override
-  String get yourInformation => 'Tu información';
-
-  @override
   String get yourWorkdayAtAGlance => 'Tu jornada, de un vistazo';
 
   @override
@@ -2788,13 +2757,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get useOurArCameraToSeeHowThey =>
       'Usa nuestra cámara AR para ver cómo te quedan';
-
-  @override
-  String get weUseYourNameEmailPhoneNumberAppointments =>
-      'Usamos tu nombre, correo, teléfono, citas, recetas y compras solo para darte el servicio.';
-
-  @override
-  String get usingTheApp => 'Uso de la app';
 
   @override
   String get sale => 'Venta';
@@ -3145,6 +3107,338 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderPatientDue(String value1, String value2, String value3) {
     return '$value1 de $value2: $value3.';
   }
+
+  @override
+  String get termsAcceptanceTitle => '1. Aceptación';
+
+  @override
+  String get termsAcceptance1 =>
+      'Al crear tu cuenta aceptas estos Términos de Servicio y la Política de Privacidad de OptiFlow. Si no estás de acuerdo, no uses la app.';
+
+  @override
+  String get termsAcceptance2 => 'Última actualización: noviembre de 2026.';
+
+  @override
+  String get termsServiceTitle => '2. El servicio';
+
+  @override
+  String get termsService1 =>
+      'OptiFlow conecta a pacientes con ópticas para reservar exámenes visuales, consultar sus recetas, ver monturas y seguir sus pedidos.';
+
+  @override
+  String get termsService2 =>
+      'La app no reemplaza la atención presencial: el examen, la receta y la adaptación de los lentes son responsabilidad del optómetra de la óptica.';
+
+  @override
+  String get termsService3 =>
+      'El probador virtual es referencial. La medida y el ajuste final se confirman en la tienda.';
+
+  @override
+  String get termsAccountTitle => '3. Tu cuenta';
+
+  @override
+  String get termsAccount1 =>
+      'Registra datos reales: tu nombre, correo y teléfono.';
+
+  @override
+  String get termsAccount2 =>
+      'Mantén tu contraseña en privado y cierra sesión en equipos compartidos.';
+
+  @override
+  String get termsAccount3 =>
+      'Las cuentas que se usen para suplantar a otra persona o para reservar citas falsas pueden ser suspendidas.';
+
+  @override
+  String get termsOrdersTitle => '4. Citas, pedidos y pagos';
+
+  @override
+  String get termsOrders1 =>
+      'Las citas dependen de los horarios que publica cada óptica. Si no puedes asistir, cancela desde Mis citas para liberar el horario.';
+
+  @override
+  String get termsOrders2 =>
+      'Los precios se muestran en soles (S/) según tu cotización y el pago se realiza en la óptica.';
+
+  @override
+  String get termsOrders3 =>
+      'Las fechas de entrega son estimadas y pueden cambiar si el taller necesita más tiempo.';
+
+  @override
+  String get termsOrders4 =>
+      'Los puntos OptiFlow no tienen valor en efectivo y solo se usan como beneficio en la óptica.';
+
+  @override
+  String get privacyDataTitle => '5. Datos que recopilamos';
+
+  @override
+  String get privacyData1 =>
+      'Tu nombre, correo, teléfono y fecha de nacimiento.';
+
+  @override
+  String get privacyData2 =>
+      'Las citas, historias clínicas, recetas, cotizaciones y pedidos que la óptica registra a tu nombre.';
+
+  @override
+  String get privacyData3 =>
+      'La cámara solo se usa para el probador virtual y se procesa en tu teléfono; las imágenes no se guardan.';
+
+  @override
+  String get privacyUseTitle => '6. Cómo usamos tus datos';
+
+  @override
+  String get privacyUse1 =>
+      'Para gestionar tus citas, recetas y pedidos y enviarte avisos sobre ellos.';
+
+  @override
+  String get privacyUse2 =>
+      'Solo el personal autorizado de la óptica puede ver tu historia clínica, según su rol.';
+
+  @override
+  String get privacyUse3 =>
+      'No vendemos ni compartimos tus datos con terceros con fines comerciales.';
+
+  @override
+  String get privacyUse4 =>
+      'Tu contraseña se guarda cifrada y la conexión con el servidor usa HTTPS.';
+
+  @override
+  String get privacyRightsTitle => '7. Tus derechos';
+
+  @override
+  String get privacyRights1 =>
+      'Puedes actualizar tu nombre y teléfono desde Mi perfil.';
+
+  @override
+  String get privacyRights2 =>
+      'Puedes pedir a la óptica una copia o la eliminación de tus datos, según la Ley N.° 29733 de Protección de Datos Personales del Perú.';
+
+  @override
+  String get privacyRights3 =>
+      'Las historias clínicas se conservan el tiempo que exige la normativa de salud.';
+
+  @override
+  String get termsChangesTitle => '8. Cambios';
+
+  @override
+  String get termsChanges1 =>
+      'Si cambiamos estos términos te avisaremos en la app. Seguir usándola significa que aceptas la nueva versión.';
+
+  @override
+  String get stageNotStarted => 'Por iniciar';
+
+  @override
+  String get stageQualityControl => 'Control calidad';
+
+  @override
+  String get stageReady => 'Listos';
+
+  @override
+  String get nearMe => 'Cerca de mí';
+
+  @override
+  String get firstAvailable => 'Primera hora';
+
+  @override
+  String get saleClosed => 'Cerrada';
+
+  @override
+  String get noServerConnection =>
+      'No hay conexión con el servidor. Intenta de nuevo en un momento.';
+
+  @override
+  String get sessionExpiredSignInAgain =>
+      'La sesión recibida ya venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get invalidAuthResponseFromServer =>
+      'El servidor devolvió una respuesta de autenticación inválida.';
+
+  @override
+  String get invalidAuthResponse => 'Respuesta de autenticación inválida.';
+
+  @override
+  String get prescriptionDoesNotMatchRecord =>
+      'La receta recibida no corresponde a esta ficha.';
+
+  @override
+  String get incompletePrescriptionFromServer =>
+      'El servidor devolvió una receta incompleta.';
+
+  @override
+  String get paymentLinkFailed => 'No se pudo generar el link de pago.';
+
+  @override
+  String get invalidStaffListFromServer =>
+      'El servidor devolvió una lista del personal inválida.';
+
+  @override
+  String get invalidCommercialIdFromServer =>
+      'El servidor devolvió un identificador comercial inválido.';
+
+  @override
+  String get invalidAmountFromServer =>
+      'El servidor devolvió un importe inválido.';
+
+  @override
+  String get unknownQuotationStatusFromServer =>
+      'El servidor devolvió un estado de cotización desconocido.';
+
+  @override
+  String get quotationWithoutProducts =>
+      'La cotización recibida no tiene productos.';
+
+  @override
+  String get invalidQuantityReceived => 'La cantidad recibida no es válida.';
+
+  @override
+  String get unknownSaleStatusFromServer =>
+      'El servidor devolvió un estado de venta desconocido.';
+
+  @override
+  String get invalidInventoryListFromServer =>
+      'El servidor devolvió una lista de inventario inválida.';
+
+  @override
+  String get invalidNotificationsFromServer =>
+      'El servidor devolvió notificaciones inválidas.';
+
+  @override
+  String get invalidPointsBalanceFromServer =>
+      'El servidor devolvió un saldo de puntos inválido.';
+
+  @override
+  String get invalidWorkOrderFromServer =>
+      'El servidor devolvió una orden de trabajo inválida.';
+
+  @override
+  String get invalidReportFromServer =>
+      'El servidor devolvió un reporte inválido.';
+
+  @override
+  String get rangeTooShortForSlot => 'El rango no alcanza para un turno.';
+
+  @override
+  String get patientDoesNotMatchRecord =>
+      'El paciente recibido no coincide con la ficha solicitada.';
+
+  @override
+  String enterValue(String value1) {
+    return 'Ingresa $value1.';
+  }
+
+  @override
+  String valueMustBeBetween(String value1, String value2) {
+    return '$value1 debe estar entre -$value2 y $value2.';
+  }
+
+  @override
+  String axisMustBeBetween(String value1) {
+    return '$value1 debe estar entre 0 y 180 grados.';
+  }
+
+  @override
+  String get additionMustBeBetween => 'La adición debe estar entre 0 y 4.';
+
+  @override
+  String get treatmentFrameMaxLength =>
+      'El tratamiento y la montura pueden tener hasta 255 caracteres.';
+
+  @override
+  String get maxItemsPerField => 'Ingresa como máximo 20 elementos por campo.';
+
+  @override
+  String get maxCharsPerItem =>
+      'Cada elemento puede tener hasta 100 caracteres.';
+
+  @override
+  String get familyHistoryMaxLength =>
+      'Los antecedentes familiares pueden tener hasta 1000 caracteres.';
+
+  @override
+  String get sphereOd => 'La esfera del OD';
+
+  @override
+  String get cylinderOd => 'El cilindro del OD';
+
+  @override
+  String get axisOd => 'El eje del OD';
+
+  @override
+  String get sphereOs => 'La esfera del OI';
+
+  @override
+  String get cylinderOs => 'El cilindro del OI';
+
+  @override
+  String get axisOs => 'El eje del OI';
+
+  @override
+  String registeredOnDate(String value1) {
+    return 'Registrado el $value1';
+  }
+
+  @override
+  String lensesCountDetail(String value1, String value2) {
+    return '$value1 lentes · $value2';
+  }
+
+  @override
+  String get emailPlaceholder => 'correo@gmail.com';
+
+  @override
+  String get staffEmailPlaceholder => 'camila@correo.com';
+
+  @override
+  String get onePrescription => '1 receta';
+
+  @override
+  String prescriptionsCount(String value1) {
+    return '$value1 recetas';
+  }
+
+  @override
+  String pendingCount(String value1) {
+    return '$value1 pendientes';
+  }
+
+  @override
+  String onePatientCount(String value1) {
+    return '$value1 paciente';
+  }
+
+  @override
+  String patientsCount(String value1) {
+    return '$value1 pacientes';
+  }
+
+  @override
+  String get todayLower => 'hoy';
+
+  @override
+  String timeRange(String value1, String value2) {
+    return '$value1 a $value2';
+  }
+
+  @override
+  String get lensSingleVision156 => 'Monofocal 1.56';
+
+  @override
+  String get lensSingleVision160Thin => 'Monofocal 1.60 delgado';
+
+  @override
+  String get lensBifocal => 'Bifocal';
+
+  @override
+  String get lensProgressive => 'Progresivo';
+
+  @override
+  String get treatmentAntiReflective => 'Antirreflejo';
+
+  @override
+  String get treatmentBlueLightFilter => 'Filtro de luz azul';
+
+  @override
+  String get treatmentPhotochromic => 'Fotocromático';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -3824,10 +4118,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'El paciente todavía no tiene receta. Primero debe pasar por la atención clínica.';
 
   @override
-  String get theVirtualTryOnIsAGuideFrames =>
-      'El probador virtual es una referencia: la montura puede verse un poco distinta en persona.';
-
-  @override
   String get theServerHasNotConfirmedTheClosureYet =>
       'El servidor aún no confirmó el cierre.';
 
@@ -4056,10 +4346,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String team(String value1) {
     return 'Equipo de $value1';
   }
-
-  @override
-  String get youAreResponsibleForKeepingYourPasswordPrivate =>
-      'Eres responsable de no compartir tu contraseña.';
 
   @override
   String get unexpectedErrorTryAgain => 'Error inesperado. Intenta de nuevo.';
@@ -4377,10 +4663,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get left => 'Izquierdo';
-
-  @override
-  String get eyeExaminationsAndPrescriptionsAreTheResponsibilityOf =>
-      'La atención visual y las recetas son responsabilidad del optómetra de cada óptica.';
 
   @override
   String get theAppointmentWasCanceledAndCannotBeAttended =>
@@ -4956,10 +5238,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get youHaveNoNotificationsYet => 'No tienes notificaciones por ahora.';
 
   @override
-  String get weDoNotSellOrShareYourData =>
-      'No vendemos ni compartimos tus datos con terceros. La excepción es Mercado Pago, solo para procesar tus pagos.';
-
-  @override
   String get name => 'Nombre';
 
   @override
@@ -5037,10 +5315,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get operation => 'Operación';
-
-  @override
-  String get optiflowConnectsPatientsWithOpticalStoresToBook =>
-      'OptiFlow conecta a pacientes con ópticas para reservar citas, ver recetas, seguir pedidos y pagar.';
 
   @override
   String optiflowVersion(String value1) {
@@ -5304,10 +5578,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get nextFollowUpRecommendedIn9Months =>
       'Próximo control recomendado en 9 meses';
-
-  @override
-  String get youCanChangeYourNameAndPhoneNumber =>
-      'Puedes cambiar tu nombre y teléfono en Mi Perfil → Editar perfil. Para eliminar tus datos, pídelo en tu óptica.';
 
   @override
   String get bookingSent => 'RESERVA ENVIADA';
@@ -5586,10 +5856,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get thisWillBeTheirTemporaryPassword => 'Será su contraseña temporal';
 
   @override
-  String get ifYouCannotAttendAnAppointmentCancelIt =>
-      'Si no vas a asistir a una cita, cancélala para que el horario quede libre para otro paciente.';
-
-  @override
   String get ifYouShareYourPhoneSignOutFrom =>
       'Si usas un celular compartido, cierra sesión desde Mi Perfil.';
 
@@ -5834,9 +6100,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get yourTimeSlotWasBooked => 'Tu horario fue reservado';
 
   @override
-  String get yourInformation => 'Tu información';
-
-  @override
   String get yourWorkdayAtAGlance => 'Tu jornada, de un vistazo';
 
   @override
@@ -5931,13 +6194,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get useOurArCameraToSeeHowThey =>
       'Usa nuestra cámara AR para ver cómo te quedan';
-
-  @override
-  String get weUseYourNameEmailPhoneNumberAppointments =>
-      'Usamos tu nombre, correo, teléfono, citas, recetas y compras solo para darte el servicio.';
-
-  @override
-  String get usingTheApp => 'Uso de la app';
 
   @override
   String get sale => 'Venta';
@@ -6288,4 +6544,336 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String orderPatientDue(String value1, String value2, String value3) {
     return '$value1 de $value2: $value3.';
   }
+
+  @override
+  String get termsAcceptanceTitle => '1. Aceptación';
+
+  @override
+  String get termsAcceptance1 =>
+      'Al crear tu cuenta aceptas estos Términos de Servicio y la Política de Privacidad de OptiFlow. Si no estás de acuerdo, no uses la app.';
+
+  @override
+  String get termsAcceptance2 => 'Última actualización: noviembre de 2026.';
+
+  @override
+  String get termsServiceTitle => '2. El servicio';
+
+  @override
+  String get termsService1 =>
+      'OptiFlow conecta a pacientes con ópticas para reservar exámenes visuales, consultar sus recetas, ver monturas y seguir sus pedidos.';
+
+  @override
+  String get termsService2 =>
+      'La app no reemplaza la atención presencial: el examen, la receta y la adaptación de los lentes son responsabilidad del optómetra de la óptica.';
+
+  @override
+  String get termsService3 =>
+      'El probador virtual es referencial. La medida y el ajuste final se confirman en la tienda.';
+
+  @override
+  String get termsAccountTitle => '3. Tu cuenta';
+
+  @override
+  String get termsAccount1 =>
+      'Registra datos reales: tu nombre, correo y teléfono.';
+
+  @override
+  String get termsAccount2 =>
+      'Mantén tu contraseña en privado y cierra sesión en equipos compartidos.';
+
+  @override
+  String get termsAccount3 =>
+      'Las cuentas que se usen para suplantar a otra persona o para reservar citas falsas pueden ser suspendidas.';
+
+  @override
+  String get termsOrdersTitle => '4. Citas, pedidos y pagos';
+
+  @override
+  String get termsOrders1 =>
+      'Las citas dependen de los horarios que publica cada óptica. Si no puedes asistir, cancela desde Mis citas para liberar el horario.';
+
+  @override
+  String get termsOrders2 =>
+      'Los precios se muestran en soles (S/) según tu cotización y el pago se realiza en la óptica.';
+
+  @override
+  String get termsOrders3 =>
+      'Las fechas de entrega son estimadas y pueden cambiar si el taller necesita más tiempo.';
+
+  @override
+  String get termsOrders4 =>
+      'Los puntos OptiFlow no tienen valor en efectivo y solo se usan como beneficio en la óptica.';
+
+  @override
+  String get privacyDataTitle => '5. Datos que recopilamos';
+
+  @override
+  String get privacyData1 =>
+      'Tu nombre, correo, teléfono y fecha de nacimiento.';
+
+  @override
+  String get privacyData2 =>
+      'Las citas, historias clínicas, recetas, cotizaciones y pedidos que la óptica registra a tu nombre.';
+
+  @override
+  String get privacyData3 =>
+      'La cámara solo se usa para el probador virtual y se procesa en tu teléfono; las imágenes no se guardan.';
+
+  @override
+  String get privacyUseTitle => '6. Cómo usamos tus datos';
+
+  @override
+  String get privacyUse1 =>
+      'Para gestionar tus citas, recetas y pedidos y enviarte avisos sobre ellos.';
+
+  @override
+  String get privacyUse2 =>
+      'Solo el personal autorizado de la óptica puede ver tu historia clínica, según su rol.';
+
+  @override
+  String get privacyUse3 =>
+      'No vendemos ni compartimos tus datos con terceros con fines comerciales.';
+
+  @override
+  String get privacyUse4 =>
+      'Tu contraseña se guarda cifrada y la conexión con el servidor usa HTTPS.';
+
+  @override
+  String get privacyRightsTitle => '7. Tus derechos';
+
+  @override
+  String get privacyRights1 =>
+      'Puedes actualizar tu nombre y teléfono desde Mi perfil.';
+
+  @override
+  String get privacyRights2 =>
+      'Puedes pedir a la óptica una copia o la eliminación de tus datos, según la Ley N.° 29733 de Protección de Datos Personales del Perú.';
+
+  @override
+  String get privacyRights3 =>
+      'Las historias clínicas se conservan el tiempo que exige la normativa de salud.';
+
+  @override
+  String get termsChangesTitle => '8. Cambios';
+
+  @override
+  String get termsChanges1 =>
+      'Si cambiamos estos términos te avisaremos en la app. Seguir usándola significa que aceptas la nueva versión.';
+
+  @override
+  String get stageNotStarted => 'Por iniciar';
+
+  @override
+  String get stageQualityControl => 'Control calidad';
+
+  @override
+  String get stageReady => 'Listos';
+
+  @override
+  String get nearMe => 'Cerca de mí';
+
+  @override
+  String get firstAvailable => 'Primera hora';
+
+  @override
+  String get saleClosed => 'Cerrada';
+
+  @override
+  String get noServerConnection =>
+      'No hay conexión con el servidor. Intenta de nuevo en un momento.';
+
+  @override
+  String get sessionExpiredSignInAgain =>
+      'La sesión recibida ya venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get invalidAuthResponseFromServer =>
+      'El servidor devolvió una respuesta de autenticación inválida.';
+
+  @override
+  String get invalidAuthResponse => 'Respuesta de autenticación inválida.';
+
+  @override
+  String get prescriptionDoesNotMatchRecord =>
+      'La receta recibida no corresponde a esta ficha.';
+
+  @override
+  String get incompletePrescriptionFromServer =>
+      'El servidor devolvió una receta incompleta.';
+
+  @override
+  String get paymentLinkFailed => 'No se pudo generar el link de pago.';
+
+  @override
+  String get invalidStaffListFromServer =>
+      'El servidor devolvió una lista del personal inválida.';
+
+  @override
+  String get invalidCommercialIdFromServer =>
+      'El servidor devolvió un identificador comercial inválido.';
+
+  @override
+  String get invalidAmountFromServer =>
+      'El servidor devolvió un importe inválido.';
+
+  @override
+  String get unknownQuotationStatusFromServer =>
+      'El servidor devolvió un estado de cotización desconocido.';
+
+  @override
+  String get quotationWithoutProducts =>
+      'La cotización recibida no tiene productos.';
+
+  @override
+  String get invalidQuantityReceived => 'La cantidad recibida no es válida.';
+
+  @override
+  String get unknownSaleStatusFromServer =>
+      'El servidor devolvió un estado de venta desconocido.';
+
+  @override
+  String get invalidInventoryListFromServer =>
+      'El servidor devolvió una lista de inventario inválida.';
+
+  @override
+  String get invalidNotificationsFromServer =>
+      'El servidor devolvió notificaciones inválidas.';
+
+  @override
+  String get invalidPointsBalanceFromServer =>
+      'El servidor devolvió un saldo de puntos inválido.';
+
+  @override
+  String get invalidWorkOrderFromServer =>
+      'El servidor devolvió una orden de trabajo inválida.';
+
+  @override
+  String get invalidReportFromServer =>
+      'El servidor devolvió un reporte inválido.';
+
+  @override
+  String get rangeTooShortForSlot => 'El rango no alcanza para un turno.';
+
+  @override
+  String get patientDoesNotMatchRecord =>
+      'El paciente recibido no coincide con la ficha solicitada.';
+
+  @override
+  String enterValue(String value1) {
+    return 'Ingresa $value1.';
+  }
+
+  @override
+  String valueMustBeBetween(String value1, String value2) {
+    return '$value1 debe estar entre -$value2 y $value2.';
+  }
+
+  @override
+  String axisMustBeBetween(String value1) {
+    return '$value1 debe estar entre 0 y 180 grados.';
+  }
+
+  @override
+  String get additionMustBeBetween => 'La adición debe estar entre 0 y 4.';
+
+  @override
+  String get treatmentFrameMaxLength =>
+      'El tratamiento y la montura pueden tener hasta 255 caracteres.';
+
+  @override
+  String get maxItemsPerField => 'Ingresa como máximo 20 elementos por campo.';
+
+  @override
+  String get maxCharsPerItem =>
+      'Cada elemento puede tener hasta 100 caracteres.';
+
+  @override
+  String get familyHistoryMaxLength =>
+      'Los antecedentes familiares pueden tener hasta 1000 caracteres.';
+
+  @override
+  String get sphereOd => 'La esfera del OD';
+
+  @override
+  String get cylinderOd => 'El cilindro del OD';
+
+  @override
+  String get axisOd => 'El eje del OD';
+
+  @override
+  String get sphereOs => 'La esfera del OI';
+
+  @override
+  String get cylinderOs => 'El cilindro del OI';
+
+  @override
+  String get axisOs => 'El eje del OI';
+
+  @override
+  String registeredOnDate(String value1) {
+    return 'Registrado el $value1';
+  }
+
+  @override
+  String lensesCountDetail(String value1, String value2) {
+    return '$value1 lentes · $value2';
+  }
+
+  @override
+  String get emailPlaceholder => 'correo@gmail.com';
+
+  @override
+  String get staffEmailPlaceholder => 'camila@correo.com';
+
+  @override
+  String get onePrescription => '1 receta';
+
+  @override
+  String prescriptionsCount(String value1) {
+    return '$value1 recetas';
+  }
+
+  @override
+  String pendingCount(String value1) {
+    return '$value1 pendientes';
+  }
+
+  @override
+  String onePatientCount(String value1) {
+    return '$value1 paciente';
+  }
+
+  @override
+  String patientsCount(String value1) {
+    return '$value1 pacientes';
+  }
+
+  @override
+  String get todayLower => 'hoy';
+
+  @override
+  String timeRange(String value1, String value2) {
+    return '$value1 a $value2';
+  }
+
+  @override
+  String get lensSingleVision156 => 'Monofocal 1.56';
+
+  @override
+  String get lensSingleVision160Thin => 'Monofocal 1.60 delgado';
+
+  @override
+  String get lensBifocal => 'Bifocal';
+
+  @override
+  String get lensProgressive => 'Progresivo';
+
+  @override
+  String get treatmentAntiReflective => 'Antirreflejo';
+
+  @override
+  String get treatmentBlueLightFilter => 'Filtro de luz azul';
+
+  @override
+  String get treatmentPhotochromic => 'Fotocromático';
 }

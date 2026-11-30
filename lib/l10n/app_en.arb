@@ -296,7 +296,6 @@
   "thePatientHasNoWorkOrders": "The patient has no work orders.",
   "thePatientCanSignInWithTheirEmail": "The patient can sign in with their email and DNI as their password.",
   "thePatientHasNoPrescriptionYetCompleteThe": "The patient has no prescription yet. Complete the clinical consultation first.",
-  "theVirtualTryOnIsAGuideFrames": "The virtual try-on is a guide: frames may look slightly different in person.",
   "theServerHasNotConfirmedTheClosureYet": "The server has not confirmed the closure yet.",
   "theServerHasNotConfirmedThePaymentYet": "The server has not confirmed the payment yet. Refresh its status before continuing.",
   "theServerReturnedAnInvalidResponse": "The server returned an invalid response.",
@@ -425,7 +424,6 @@
       }
     }
   },
-  "youAreResponsibleForKeepingYourPasswordPrivate": "You are responsible for keeping your password private.",
   "unexpectedErrorTryAgain": "Unexpected error. Try again.",
   "timeToRestYourEyes": "Time to rest your eyes",
   "thisFrameIsOutOfStockAtThis": "This frame is out of stock at this optical store.",
@@ -563,7 +561,6 @@
   "home": "Home",
   "inventory": "Inventory",
   "left": "Left",
-  "eyeExaminationsAndPrescriptionsAreTheResponsibilityOf": "Eye examinations and prescriptions are the responsibility of each optical store's optometrist.",
   "theAppointmentWasCanceledAndCannotBeAttended": "The appointment was canceled and cannot be attended.",
   "thisAppointmentIsAlreadyCompletedViewItsClinical": "This appointment is already completed. View its clinical record.",
   "thePasswordMustContainAtLeastCharacters": "The password must contain at least {value1} characters.",
@@ -801,7 +798,6 @@
   "youHaveNoMoreActiveOrders": "You have no more active orders",
   "youHaveNoMoreDeliveredOrders": "You have no more delivered orders",
   "youHaveNoNotificationsYet": "You have no notifications yet.",
-  "weDoNotSellOrShareYourData": "We do not sell or share your data with third parties. The exception is Mercado Pago, solely to process your payments.",
   "name": "Name",
   "fullName": "Full name",
   "nameOrBusinessName": "Name or business name",
@@ -828,7 +824,6 @@
   "optional0To4": "Optional · 0 to 4",
   "optionalDdMmYyyy": "Optional · dd/mm/yyyy",
   "operation": "Operation",
-  "optiflowConnectsPatientsWithOpticalStoresToBook": "OptiFlow connects patients with optical stores to book appointments, view prescriptions, track orders and pay.",
   "optiflowVersion": "OptiFlow · Version {value1}",
   "@optiflowVersion": {
     "placeholders": {
@@ -995,7 +990,6 @@
   "nextAppointment": "Next appointment",
   "upcoming": "Upcoming",
   "nextFollowUpRecommendedIn9Months": "Next follow-up recommended in 9 months",
-  "youCanChangeYourNameAndPhoneNumber": "You can change your name and phone number in My Profile → Edit profile. To delete your data, contact your optical store.",
   "bookingSent": "BOOKING SENT",
   "pickupAt": "PICKUP AT",
   "prescription": "Prescription",
@@ -1156,7 +1150,6 @@
   "nextWeek": "Next week",
   "separateItemsWithCommasLeaveAnythingThatDoes": "Separate items with commas. Leave anything that does not apply blank.",
   "thisWillBeTheirTemporaryPassword": "This will be their temporary password",
-  "ifYouCannotAttendAnAppointmentCancelIt": "If you cannot attend an appointment, cancel it so another patient can book the time slot.",
   "ifYouShareYourPhoneSignOutFrom": "If you share your phone, sign out from My Profile.",
   "nextAppointments": "Next appointments",
   "noAlertsYet": "No alerts yet",
@@ -1272,7 +1265,6 @@
   "yourAccountHasNoAssignedOpticalStoreAsk": "Your account has no assigned optical store. Ask the administrator to assign one.",
   "onlyYouAndAuthorizedOpticalStoreStaffCan": "Only you and authorized optical store staff can view your clinical history and prescriptions.",
   "yourTimeSlotWasBooked": "Your time slot was booked",
-  "yourInformation": "Your information",
   "yourWorkdayAtAGlance": "Your workday at a glance",
   "yourFirstAndLastName": "Your first and last name",
   "yourOpinionHelpsOtherPatientsChooseAnOptical": "Your opinion helps other patients choose an optical store.",
@@ -1315,8 +1307,6 @@
   "unitsBeingAdded": "Units being added",
   "unitsSold": "Units sold",
   "useOurArCameraToSeeHowThey": "Use our AR camera to see how they look on you",
-  "weUseYourNameEmailPhoneNumberAppointments": "We use your name, email, phone number, appointments, prescriptions and purchases only to provide the service.",
-  "usingTheApp": "Using the app",
   "sale": "Sale",
   "sale2": "Sale #{value1}",
   "@sale2": {
@@ -1630,5 +1620,174 @@
         "type": "String"
       }
     }
-  }
+  },
+  "termsAcceptanceTitle": "1. Acceptance",
+  "termsAcceptance1": "By creating your account you accept these Terms of Service and the OptiFlow Privacy Policy. If you do not agree, please do not use the app.",
+  "termsAcceptance2": "Last updated: November 2026.",
+  "termsServiceTitle": "2. The service",
+  "termsService1": "OptiFlow connects patients with optical stores to book eye examinations, check prescriptions, browse frames and follow their orders.",
+  "termsService2": "The app does not replace in-person care: the examination, the prescription and the lens fitting are the responsibility of the store's optometrist.",
+  "termsService3": "The virtual try-on is only a guide. Size and final fit are confirmed at the store.",
+  "termsAccountTitle": "3. Your account",
+  "termsAccount1": "Register with real information: your name, email and phone number.",
+  "termsAccount2": "Keep your password private and sign out on shared devices.",
+  "termsAccount3": "Accounts used to impersonate someone else or to book fake appointments may be suspended.",
+  "termsOrdersTitle": "4. Appointments, orders and payments",
+  "termsOrders1": "Appointments depend on the time slots each store publishes. If you cannot attend, cancel from My appointments to free the slot.",
+  "termsOrders2": "Prices are shown in soles (S/) as stated in your quotation, and payment is made at the store.",
+  "termsOrders3": "Delivery dates are estimates and may change if the workshop needs more time.",
+  "termsOrders4": "OptiFlow points have no cash value and can only be used as a benefit at the store.",
+  "privacyDataTitle": "5. Data we collect",
+  "privacyData1": "Your name, email, phone number and date of birth.",
+  "privacyData2": "The appointments, clinical records, prescriptions, quotations and orders that the store registers for you.",
+  "privacyData3": "The camera is only used for the virtual try-on and is processed on your phone; the images are not stored.",
+  "privacyUseTitle": "6. How we use your data",
+  "privacyUse1": "To manage your appointments, prescriptions and orders and to send you reminders about them.",
+  "privacyUse2": "Only authorized store staff can see your clinical record, according to their role.",
+  "privacyUse3": "We do not sell or share your data with third parties for commercial purposes.",
+  "privacyUse4": "Your password is stored encrypted and the connection to the server uses HTTPS.",
+  "privacyRightsTitle": "7. Your rights",
+  "privacyRights1": "You can update your name and phone number from My profile.",
+  "privacyRights2": "You can ask the store for a copy or the deletion of your data, under Peru's Personal Data Protection Law (Law No. 29733).",
+  "privacyRights3": "Clinical records are kept for the time required by health regulations.",
+  "termsChangesTitle": "8. Changes",
+  "termsChanges1": "If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.",
+  "stageNotStarted": "Not started",
+  "stageQualityControl": "Quality control",
+  "stageReady": "Ready",
+  "nearMe": "Near me",
+  "firstAvailable": "First available",
+  "saleClosed": "Closed",
+  "noServerConnection": "Could not reach the server. Please try again in a moment.",
+  "sessionExpiredSignInAgain": "Your session has expired. Please sign in again.",
+  "invalidAuthResponseFromServer": "The server returned an invalid authentication response.",
+  "invalidAuthResponse": "Invalid authentication response.",
+  "prescriptionDoesNotMatchRecord": "The prescription received does not belong to this record.",
+  "incompletePrescriptionFromServer": "The server returned an incomplete prescription.",
+  "paymentLinkFailed": "The payment link could not be generated.",
+  "invalidStaffListFromServer": "The server returned an invalid staff list.",
+  "invalidCommercialIdFromServer": "The server returned an invalid commercial identifier.",
+  "invalidAmountFromServer": "The server returned an invalid amount.",
+  "unknownQuotationStatusFromServer": "The server returned an unknown quotation status.",
+  "quotationWithoutProducts": "The quotation received has no products.",
+  "invalidQuantityReceived": "The quantity received is not valid.",
+  "unknownSaleStatusFromServer": "The server returned an unknown sale status.",
+  "invalidInventoryListFromServer": "The server returned an invalid inventory list.",
+  "invalidNotificationsFromServer": "The server returned invalid notifications.",
+  "invalidPointsBalanceFromServer": "The server returned an invalid points balance.",
+  "invalidWorkOrderFromServer": "The server returned an invalid work order.",
+  "invalidReportFromServer": "The server returned an invalid report.",
+  "rangeTooShortForSlot": "The range is too short for a time slot.",
+  "patientDoesNotMatchRecord": "The patient received does not match the requested record.",
+  "enterValue": "Enter {value1}.",
+  "@enterValue": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMustBeBetween": "{value1} must be between -{value2} and {value2}.",
+  "@valueMustBeBetween": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "axisMustBeBetween": "{value1} must be between 0 and 180 degrees.",
+  "@axisMustBeBetween": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "additionMustBeBetween": "The addition must be between 0 and 4.",
+  "treatmentFrameMaxLength": "Treatment and frame can have up to 255 characters.",
+  "maxItemsPerField": "Enter at most 20 items per field.",
+  "maxCharsPerItem": "Each item can have up to 100 characters.",
+  "familyHistoryMaxLength": "Family history can have up to 1000 characters.",
+  "sphereOd": "The OD sphere",
+  "cylinderOd": "The OD cylinder",
+  "axisOd": "The OD axis",
+  "sphereOs": "The OS sphere",
+  "cylinderOs": "The OS cylinder",
+  "axisOs": "The OS axis",
+  "registeredOnDate": "Registered on {value1}",
+  "@registeredOnDate": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "lensesCountDetail": "{value1} lenses · {value2}",
+  "@lensesCountDetail": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "emailPlaceholder": "email@gmail.com",
+  "staffEmailPlaceholder": "camila@email.com",
+  "onePrescription": "1 prescription",
+  "prescriptionsCount": "{value1} prescriptions",
+  "@prescriptionsCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingCount": "{value1} pending",
+  "@pendingCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "onePatientCount": "{value1} patient",
+  "@onePatientCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "patientsCount": "{value1} patients",
+  "@patientsCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLower": "today",
+  "timeRange": "{value1} to {value2}",
+  "@timeRange": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "lensSingleVision156": "Single vision 1.56",
+  "lensSingleVision160Thin": "Single vision 1.60 thin",
+  "lensBifocal": "Bifocal",
+  "lensProgressive": "Progressive",
+  "treatmentAntiReflective": "Anti-reflective",
+  "treatmentBlueLightFilter": "Blue light filter",
+  "treatmentPhotochromic": "Photochromic"
 }

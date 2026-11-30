@@ -2,6 +2,7 @@ import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/clinical/domain/clinical_record.dart';
 import 'package:logix_optiflow/features/clinical/infrastructure/clinical_record_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Historias clínicas y recetas (contexto Clinical & Commercial).
 class ClinicalApi {
@@ -29,10 +30,10 @@ class ClinicalApi {
       'sphereOS': values.sphereOs, 'cylinderOS': values.cylinderOs, 'axisOS': values.axisOs,
       'addition': values.addition, 'treatment': values.treatment, 'recommendedFrameType': values.recommendedFrameType,
     }) as Map);
-    if (json['clinicalRecordId'] != recordId) throw ApiException('La receta recibida no corresponde a esta ficha.');
+    if (json['clinicalRecordId'] != recordId) throw ApiException(AppText.current.prescriptionDoesNotMatchRecord);
     final prescription = ClinicalRecordDto.parsePrescription(json);
     final requiredValues = [prescription.sphereOd, prescription.cylinderOd, prescription.axisOd, prescription.sphereOs, prescription.cylinderOs, prescription.axisOs];
-    if (requiredValues.any((value) => value == null || !value.isFinite)) throw ApiException('El servidor devolvió una receta incompleta.');
+    if (requiredValues.any((value) => value == null || !value.isFinite)) throw ApiException(AppText.current.incompletePrescriptionFromServer);
     return prescription;
   }
   Future<PrescriptionValues> prescription(String recordId) async =>
