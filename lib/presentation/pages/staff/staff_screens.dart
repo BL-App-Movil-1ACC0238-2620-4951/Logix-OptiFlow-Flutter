@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -35,14 +36,14 @@ export 'package:logix_optiflow/presentation/pages/staff/staff_work_order_screen.
 
 String _greeting() {
   final hour = StoreTime.clock(DateTime.now()).hour;
-  if (hour >= 5 && hour <= 11) return 'Buenos días';
-  if (hour >= 12 && hour <= 18) return 'Buenas tardes';
-  return 'Buenas noches';
+  if (hour >= 5 && hour <= 11) return AppText.current.goodMorning;
+  if (hour >= 12 && hour <= 18) return AppText.current.goodAfternoon;
+  return AppText.current.goodEvening;
 }
 
 String _initialsOf(String name) => name.trim().split(RegExp(r'\s+')).where((s) => s.isNotEmpty).take(2).map((s) => s[0].toUpperCase()).join();
 
-String _agendaDateLabel(DateTime date) => DateFormat("EEEE d 'de' MMMM", 'es').format(date).toUpperCase();
+String _agendaDateLabel(DateTime date) => DateFormat.yMMMMEEEEd(AppText.localeName).format(date).toUpperCase();
 
 /// Tarjeta blanca del personal con el borde de Kotlin.
 class _StaffCard extends StatelessWidget {
@@ -55,7 +56,7 @@ class _StaffCard extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(BuildContext context) => AppCard(onTap: onTap, radius: radius, color: color, borderColor: border, padding: padding, child: child);
+  Widget build(BuildContext context) { AppText.watch(context); return AppCard(onTap: onTap, radius: radius, color: color, borderColor: border, padding: padding, child: child); }
 }
 
 class StaffDashboardScreen extends StatefulWidget {
@@ -77,6 +78,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final agendaVm = getIt<AgendaViewModel>();
     final productionVm = getIt<ProductionViewModel>();
     final sessionVm = getIt<SessionViewModel>();
@@ -91,11 +93,11 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
         final canAgenda = sessionVm.canOpen('/s/agenda');
         final canProduction = sessionVm.canOpen('/s/production');
         final actions = [
-          if (sessionVm.canOpen('/s/patients/new')) (LucideIcons.users, 'Nuevo paciente', '/s/patients/new'),
-          if (sessionVm.canOpen('/s/scanner')) (LucideIcons.scan, 'Escanear', '/s/scanner'),
-          if (sessionVm.canOpen('/s/quote')) (LucideIcons.fileText, 'Cotización', '/s/quote'),
-          if (sessionVm.canOpen('/s/sale')) (LucideIcons.creditCard, 'Nueva venta', '/s/quote'),
-          if (canProduction && !sessionVm.canOpen('/s/sale')) (LucideIcons.briefcase, 'Órdenes', '/s/production'),
+          if (sessionVm.canOpen('/s/patients/new')) (LucideIcons.users, AppText.current.newPatient2, '/s/patients/new'),
+          if (sessionVm.canOpen('/s/scanner')) (LucideIcons.scan, AppText.current.scan, '/s/scanner'),
+          if (sessionVm.canOpen('/s/quote')) (LucideIcons.fileText, AppText.current.quotation, '/s/quote'),
+          if (sessionVm.canOpen('/s/sale')) (LucideIcons.creditCard, AppText.current.newSale, '/s/quote'),
+          if (canProduction && !sessionVm.canOpen('/s/sale')) (LucideIcons.briefcase, AppText.current.workOrders, '/s/production'),
         ];
         return StaffScaffold(
           tab: StaffTab.home,
@@ -118,9 +120,9 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                         children: [
                           Text(_agendaDateLabel(agendaVm.state.date), style: AppFonts.inter(fontSize: 11, color: AppColors.slate300, letterSpacing: 1.54)),
                           const SizedBox(height: 10),
-                          Text('Tu jornada, de un vistazo', style: AppFonts.inter(fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.white, letterSpacing: -0.9)),
+                          Text(AppText.current.yourWorkdayAtAGlance, style: AppFonts.inter(fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.white, letterSpacing: -0.9)),
                           const SizedBox(height: 6),
-                          Text('Todo listo para comenzar.', style: AppFonts.inter(fontSize: 13, color: AppColors.slate300)),
+                          Text(AppText.current.everythingIsReadyToGetStarted, style: AppFonts.inter(fontSize: 13, color: AppColors.slate300)),
                         ],
                       ),
                     ),
@@ -145,7 +147,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                         child: _StatCard(
                           icon: LucideIcons.calendar,
                           value: '${agenda.length}',
-                          title: 'Citas de hoy',
+                          title: AppText.current.todaySAppointments,
                           subtitle: '${agenda.where((a) => a.status != AgendaStatus.done).length} pendientes',
                           onTap: () => context.go('/s/agenda'),
                         ),
@@ -156,8 +158,8 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                         child: _StatCard(
                           icon: LucideIcons.briefcase,
                           value: '${orders.where((o) => o.stage != ProductionStage.delivered).length}',
-                          title: 'En producción',
-                          subtitle: '${orders.where((o) => o.stage == ProductionStage.ready).length} por entregar',
+                          title: AppText.current.inProduction,
+                          subtitle: AppText.current.awaitingDelivery((orders.where((o) => o.stage == ProductionStage.ready).length).toString()),
                           onTap: () => context.push('/s/production'),
                         ),
                       ),
@@ -165,12 +167,12 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                 ),
               if (canAgenda) ...[
                 const SizedBox(height: 24),
-                StaffSectionTitle('Próxima atención', action: 'Ver agenda', onAction: () => context.go('/s/agenda')),
+                StaffSectionTitle(AppText.current.nextConsultation, action: AppText.current.viewAgenda, onAction: () => context.go('/s/agenda')),
                 const SizedBox(height: 12),
                 if (agendaVm.state.loading && agenda.isEmpty)
-                  Text('Cargando la agenda...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
+                  Text(AppText.current.loadingTheAgenda, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
                 else if (next == null)
-                  Text('No hay más citas para hoy.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
+                  Text(AppText.current.thereAreNoMoreAppointmentsToday, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
                 else
                   _StaffCard(
                     onTap: () => context.push('/s/patient/${next.patientId}'),
@@ -183,9 +185,9 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               StaffPill(switch (next.status) {
-                                AgendaStatus.waiting => 'En sala de espera',
-                                AgendaStatus.pending => 'Por confirmar',
-                                _ => 'Confirmada',
+                                AgendaStatus.waiting => AppText.current.inTheWaitingRoom2,
+                                AgendaStatus.pending => AppText.current.toBeConfirmed,
+                                _ => AppText.current.confirmed,
                               }),
                               const SizedBox(height: 4),
                               Text(next.name, style: AppFonts.inter(fontSize: 14, color: AppColors.staffInk)),
@@ -201,7 +203,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
               ],
               if (actions.isNotEmpty) ...[
                 const SizedBox(height: 24),
-                const StaffSectionTitle('Acciones frecuentes'),
+                 StaffSectionTitle(AppText.current.frequentActions),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -233,7 +235,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                 const SizedBox(height: 18),
                 _AlertsCard(
                   stock: reportVm.state.lowStock.length,
-                  production: reportVm.alerts.where((a) => a.kind == 'Producción').length,
+                  production: reportVm.alerts.where((a) => a.kind == AppText.current.production).length,
                   onTap: () => context.push('/s/alerts'),
                 ),
               ],
@@ -255,6 +257,7 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return _StaffCard(
       onTap: onTap,
       child: SizedBox(
@@ -289,6 +292,7 @@ class _AlertsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final total = stock + production;
     return _StaffCard(
       radius: 16,
@@ -304,10 +308,10 @@ class _AlertsCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  switch (total) { 0 => 'Sin alertas por ahora', 1 => '1 alerta requiere atención', _ => '$total alertas requieren atención' },
+                  switch (total) { 0 => AppText.current.noAlertsYet, 1 => AppText.current.value1AlertNeedsAttention, _ => AppText.current.alertsNeedAttention((total).toString()) },
                   style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk),
                 ),
-                Text('$stock de stock · $production de producción', style: AppFonts.inter(fontSize: 11, color: AppColors.staffMuted)),
+                Text(AppText.current.stockProduction((stock).toString(), (production).toString()), style: AppFonts.inter(fontSize: 11, color: AppColors.staffMuted)),
               ],
             ),
           ),
@@ -341,13 +345,14 @@ class _WeekNavigator extends StatelessWidget {
   String _label() {
     final first = days.first;
     final last = days.last;
-    String month(DateTime d) => DateFormat('MMM', 'es').format(d).replaceAll('.', '');
+    String month(DateTime d) => DateFormat('MMM', AppText.localeName).format(d).replaceAll('.', '');
     if (first.month == last.month) return '${first.day} – ${last.day} ${month(last)} ${last.year}';
     return '${first.day} ${month(first)} – ${last.day} ${month(last)} ${last.year}';
   }
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     Widget arrow(IconData icon, bool enabled, VoidCallback onTap, String tooltip) => IconButton(
           tooltip: tooltip,
           onPressed: enabled ? onTap : null,
@@ -358,7 +363,7 @@ class _WeekNavigator extends StatelessWidget {
         );
     return Row(
       children: [
-        arrow(LucideIcons.chevronLeft, canGoBack, onBack, 'Semana anterior'),
+        arrow(LucideIcons.chevronLeft, canGoBack, onBack, AppText.current.previousWeek),
         Expanded(
           child: Column(
             children: [
@@ -368,13 +373,13 @@ class _WeekNavigator extends StatelessWidget {
                   onTap: onToday,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text('Volver a hoy', style: AppFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.staffAccent)),
+                    child: Text(AppText.current.backToToday, style: AppFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.staffAccent)),
                   ),
                 ),
             ],
           ),
         ),
-        arrow(LucideIcons.chevronRight, canGoForward, onForward, 'Semana siguiente'),
+        arrow(LucideIcons.chevronRight, canGoForward, onForward, AppText.current.nextWeek),
       ],
     );
   }
@@ -389,12 +394,12 @@ class StaffAgendaScreen extends StatefulWidget {
 
 class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
   int filter = 0;
-  static const _weekDays = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
-  static final _filters = <(String, bool Function(AgendaItem))>[
-    ('Todas', (_) => true),
-    ('En espera', (item) => item.status == AgendaStatus.waiting),
-    ('Confirmadas', (item) => item.status == AgendaStatus.confirmed),
-    ('Retiros', (item) => item.status == AgendaStatus.pickup),
+  static List<String> get _weekDays => List.generate(6, (index) => DateFormat('EEE', AppText.localeName).format(DateTime(2026, 11, 23 + index)).replaceAll('.', '').toUpperCase());
+  static List<(String, bool Function(AgendaItem))> get _filters => <(String, bool Function(AgendaItem))>[
+    (AppText.current.all, (_) => true),
+    (AppText.current.waiting, (item) => item.status == AgendaStatus.waiting),
+    (AppText.current.confirmed2, (item) => item.status == AgendaStatus.confirmed),
+    (AppText.current.pickups, (item) => item.status == AgendaStatus.pickup),
   ];
 
   @override
@@ -405,6 +410,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final agendaVm = getIt<AgendaViewModel>();
     final sessionVm = getIt<SessionViewModel>();
     final storesVm = getIt<StoreSearchViewModel>();
@@ -422,7 +428,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
         return StaffScaffold(
           tab: StaffTab.agenda,
           topBar: StaffTopBar(
-            title: 'Citas y agenda',
+            title: AppText.current.appointmentsAndAgenda,
             eyebrow: storesVm.staffStoreName,
             trailing: sessionVm.canOpen('/s/alerts') ? StaffBell(onTap: () => context.push('/s/alerts')) : null,
           ),
@@ -447,7 +453,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                                 style: AppFonts.inter(fontSize: 20, color: AppColors.white),
                               ),
                               const SizedBox(height: 8),
-                              Text('$done consultas completadas · ${waiting.length} en sala de espera', style: AppFonts.inter(fontSize: 11, color: AppColors.slate300)),
+                              Text(AppText.current.consultationsCompletedInTheWaitingRoom((done).toString(), (waiting.length).toString()), style: AppFonts.inter(fontSize: 11, color: AppColors.slate300)),
                             ],
                           ),
                         ),
@@ -517,22 +523,22 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                       children: [
                         const Icon(LucideIcons.listFilter, size: 14, color: AppColors.staffAccent),
                         const SizedBox(width: 6),
-                        Text('Filtro activo: ${_filters[filter].$1.toLowerCase()}', style: AppFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.staffAccent)),
+                        Text(AppText.current.activeFilter((_filters[filter].$1.toLowerCase()).toString()), style: AppFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.staffAccent)),
                       ],
                     ),
                   ],
                   if (agendaVm.state.loading) ...[
                     const SizedBox(height: 16),
-                    Text('Cargando la agenda...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                    Text(AppText.current.loadingTheAgenda, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                   ],
                   if (agendaVm.state.error != null) ...[
                     const SizedBox(height: 16),
                     ErrorBanner(agendaVm.state.error),
-                    TextButton(onPressed: agendaVm.refreshStaffAgenda, child: const Text('Reintentar')),
+                    TextButton(onPressed: agendaVm.refreshStaffAgenda, child:  Text(AppText.current.retry)),
                   ],
                   if (filter == 0 || filter == 1) ...[
                     const SizedBox(height: 26),
-                    const StaffSectionTitle('En sala de espera', action: 'Sala 1'),
+                     StaffSectionTitle(AppText.current.inTheWaitingRoom2, action: AppText.current.room1),
                     const SizedBox(height: 12),
                     for (final item in waiting)
                       Padding(
@@ -550,7 +556,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          const StaffPill('En sala', icon: LucideIcons.clock),
+                                           StaffPill(AppText.current.inTheWaitingRoom, icon: LucideIcons.clock),
                                           const SizedBox(height: 4),
                                           Text(item.name, style: AppFonts.inter(fontSize: 14, color: AppColors.staffInk)),
                                           const SizedBox(height: 4),
@@ -565,7 +571,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                               if (sessionVm.canOpen('/s/clinical') && item.appointmentId != null) ...[
                                 const SizedBox(height: 14),
                                 StaffButton(
-                                  label: 'Iniciar atención clínica',
+                                  label: AppText.current.startClinicalConsultation,
                                   icon: LucideIcons.eye,
                                   height: 48,
                                   onPressed: () => context.push(Uri(path: '/s/clinical', queryParameters: {'patientId': item.patientId, 'appointmentId': item.appointmentId!}).toString()),
@@ -578,7 +584,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                   ],
                   if (filter != 1) ...[
                     const SizedBox(height: 26),
-                    StaffSectionTitle('Siguientes citas', action: '${next.length} por atender'),
+                    StaffSectionTitle(AppText.current.nextAppointments, action: AppText.current.awaitingConsultation((next.length).toString())),
                     const SizedBox(height: 12),
                     for (final item in next)
                       Padding(padding: const EdgeInsets.only(bottom: 10), child: _AgendaRow(item, onTap: () => context.push('/s/patient/${item.patientId}'))),
@@ -588,7 +594,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
               Positioned(
                 right: 16,
                 bottom: 22,
-                child: StaffFab(text: 'Nueva cita', onTap: () => context.push('/s/appointments/new')),
+                child: StaffFab(text: AppText.current.newAppointment, onTap: () => context.push('/s/appointments/new')),
               ),
             ],
           ),
@@ -605,6 +611,7 @@ class _AgendaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return _StaffCard(
       onTap: onTap,
       child: Row(
@@ -627,10 +634,10 @@ class _AgendaRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 switch (item.status) {
-                  AgendaStatus.confirmed => const StaffPill('Confirmada'),
-                  AgendaStatus.pending => const StaffPill('Por confirmar', icon: LucideIcons.clock),
-                  AgendaStatus.pickup => const StaffPill('Retiro', icon: LucideIcons.package),
-                  _ => const StaffPill('Atendida'),
+                  AgendaStatus.confirmed =>  StaffPill(AppText.current.confirmed),
+                  AgendaStatus.pending =>  StaffPill(AppText.current.toBeConfirmed, icon: LucideIcons.clock),
+                  AgendaStatus.pickup =>  StaffPill(AppText.current.pickup, icon: LucideIcons.package),
+                  _ =>  StaffPill(AppText.current.completed),
                 },
                 const SizedBox(height: 4),
                 Text(item.name, style: AppFonts.inter(fontSize: 14, color: AppColors.staffInk)),
@@ -673,6 +680,7 @@ class _StaffPatientsScreenState extends State<StaffPatientsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final agendaVm = getIt<AgendaViewModel>();
     final patientsVm = getIt<StaffPatientsViewModel>();
     final productionVm = getIt<ProductionViewModel>();
@@ -686,11 +694,11 @@ class _StaffPatientsScreenState extends State<StaffPatientsScreen> {
         }).toList();
         final waitingCount = patientsVm.state.patients.where((p) => agendaVm.waitingPatientIds.contains(p.id)).length;
         final workshopCount = patientsVm.state.patients.where((p) => productionVm.workshopPatientIds.contains(p.id)).length;
-        final chips = ['Todos (${patientsVm.state.patients.length})', 'En atención ($waitingCount)', 'En taller ($workshopCount)'];
+        final chips = [AppText.current.all3((patientsVm.state.patients.length).toString()), AppText.current.inConsultation((waitingCount).toString()), AppText.current.inTheWorkshop((workshopCount).toString())];
         return StaffScaffold(
           tab: StaffTab.patients,
           topBar: StaffTopBar(
-            title: 'Pacientes',
+            title: AppText.current.patients,
             trailing: StaffCircleAction(icon: LucideIcons.plus, onTap: () => context.push('/s/patients/new')),
           ),
           body: Stack(
@@ -703,22 +711,22 @@ class _StaffPatientsScreenState extends State<StaffPatientsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Expedientes de pacientes', style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
+                        Text(AppText.current.patientRecords, style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
                         const SizedBox(height: 8),
-                        Text('Fichas optométricas, recetas y seguimientos al día.', style: AppFonts.inter(fontSize: 11, color: AppColors.slate300)),
+                        Text(AppText.current.upToDateEyeExaminationRecordsPrescriptionsAnd, style: AppFonts.inter(fontSize: 11, color: AppColors.slate300)),
                         const SizedBox(height: 22),
                         Row(
                           children: [
-                            Expanded(child: _StatColumn('${patientsVm.state.patients.length}', 'Total pacientes')),
-                            Expanded(child: _StatColumn('${patientsVm.newPatientsThisMonth}', 'Nuevos este mes', color: const Color(0xFF34D399))),
-                            Expanded(child: _StatColumn(patientsVm.state.patientsWithRecords?.toString() ?? '—', 'Con ficha vigente')),
+                            Expanded(child: _StatColumn('${patientsVm.state.patients.length}', AppText.current.totalPatients)),
+                            Expanded(child: _StatColumn('${patientsVm.newPatientsThisMonth}', AppText.current.newThisMonth, color: const Color(0xFF34D399))),
+                            Expanded(child: _StatColumn(patientsVm.state.patientsWithRecords?.toString() ?? '—', AppText.current.withACurrentClinicalRecord)),
                           ],
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
-                  SearchField(controller: _search, placeholder: 'Buscar por nombre, correo o teléfono', onChanged: (value) => setState(() => query = value)),
+                  SearchField(controller: _search, placeholder: AppText.current.searchByNameEmailOrPhone, onChanged: (value) => setState(() => query = value)),
                   const SizedBox(height: 12),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -732,20 +740,20 @@ class _StaffPatientsScreenState extends State<StaffPatientsScreen> {
                     ),
                   ),
                   const SizedBox(height: 26),
-                  const StaffSectionTitle('Pacientes recientes', action: 'Ordenar por fecha'),
+                   StaffSectionTitle(AppText.current.recentPatients, action: AppText.current.sortByDate),
                   const SizedBox(height: 12),
                   if (patientsVm.state.loading && patientsVm.state.patients.isEmpty)
-                    Text('Cargando pacientes...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                    Text(AppText.current.loadingPatients, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                   if (patientsVm.state.error != null) ...[
                     ErrorBanner(patientsVm.state.error),
-                    TextButton(onPressed: patientsVm.refreshStaffPatients, child: const Text('Reintentar')),
+                    TextButton(onPressed: patientsVm.refreshStaffPatients, child:  Text(AppText.current.retry)),
                   ],
                   if (patientsVm.state.summaryError != null) ...[
                     ErrorBanner(patientsVm.state.summaryError),
                     const SizedBox(height: 12),
                   ],
                   if (!patientsVm.state.loading && patientsVm.state.error == null && patients.isEmpty)
-                    Text('No hay pacientes con esos criterios.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                    Text(AppText.current.noPatientsMatchThoseCriteria, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                   for (var index = 0; index < patients.length; index++)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -777,7 +785,7 @@ class _StaffPatientsScreenState extends State<StaffPatientsScreen> {
               Positioned(
                 right: 16,
                 bottom: 22,
-                child: StaffFab(text: 'Nuevo paciente', onTap: () => context.push('/s/patients/new')),
+                child: StaffFab(text: AppText.current.newPatient2, onTap: () => context.push('/s/patients/new')),
               ),
             ],
           ),
@@ -795,6 +803,7 @@ class _StatColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -840,6 +849,7 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final catalogVm = getIt<CatalogViewModel>();
     final sessionVm = getIt<SessionViewModel>();
     final storesVm = getIt<StoreSearchViewModel>();
@@ -861,14 +871,14 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
         final canProduction = sessionVm.canOpen('/s/production');
         final open = productionVm.productionOrders.where((o) => o.stage != ProductionStage.delivered).toList();
         final actions = [
-          if (sessionVm.canOpen('/s/inventory/new')) (LucideIcons.plus, 'Nueva montura', '/s/inventory/new'),
-          if (sessionVm.canOpen('/s/movement')) (LucideIcons.box, 'Ingresar stock', '/s/movement'),
-          if (sessionVm.canOpen('/s/alerts')) (LucideIcons.bell, 'Alertas', '/s/alerts'),
-          if (canProduction) (LucideIcons.fileText, 'Órdenes', '/s/production'),
+          if (sessionVm.canOpen('/s/inventory/new')) (LucideIcons.plus, AppText.current.newFrame, '/s/inventory/new'),
+          if (sessionVm.canOpen('/s/movement')) (LucideIcons.box, AppText.current.addStock, '/s/movement'),
+          if (sessionVm.canOpen('/s/alerts')) (LucideIcons.bell, AppText.current.alerts, '/s/alerts'),
+          if (canProduction) (LucideIcons.fileText, AppText.current.workOrders, '/s/production'),
         ];
         return StaffScaffold(
           tab: StaffTab.inventory,
-          topBar: StaffTopBar(title: 'Inventario', trailing: StaffCircleAction(icon: LucideIcons.scan, onTap: () => context.push('/s/scanner'))),
+          topBar: StaffTopBar(title: AppText.current.inventory, trailing: StaffCircleAction(icon: LucideIcons.scan, onTap: () => context.push('/s/scanner'))),
           body: RefreshIndicator(
             onRefresh: catalogVm.refreshInventory,
             child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.fromLTRB(16, 16, 16, 28), children: [
@@ -878,12 +888,12 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('CONTROL DE STOCK · ${storesVm.staffStoreName.toUpperCase()}', maxLines: 1, overflow: TextOverflow.ellipsis,
+                      Text(AppText.current.stockControl((storesVm.staffStoreName.toUpperCase()).toString()), maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: AppFonts.inter(fontSize: 8, color: AppColors.slate300, letterSpacing: 1)),
                       const SizedBox(height: 8),
-                      Text('Catálogo y stock', style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
+                      Text(AppText.current.catalogAndStock, style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
                       const SizedBox(height: 6),
-                      Text('${all.length} modelos en el catálogo de la cadena.', style: AppFonts.inter(fontSize: 10, color: AppColors.slate300)),
+                      Text(AppText.current.modelsInTheChainSCatalog((all.length).toString()), style: AppFonts.inter(fontSize: 10, color: AppColors.slate300)),
                     ]),
                   ),
                   const Icon(LucideIcons.layoutGrid, size: 44, color: AppColors.staffSubtle),
@@ -895,8 +905,8 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
                   child: _StatCard(
                     icon: LucideIcons.eye,
                     value: '$total',
-                    title: 'En stock',
-                    subtitle: '$low por reponer',
+                    title: AppText.current.inStock,
+                    subtitle: AppText.current.toReplenish((low).toString()),
                     onTap: sessionVm.canOpen('/s/alerts') ? () => context.push('/s/alerts') : null,
                   ),
                 ),
@@ -906,30 +916,30 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
                       ? _StatCard(
                           icon: LucideIcons.briefcase,
                           value: '${open.length}',
-                          title: 'En taller / lab',
-                          subtitle: '${open.where((o) => o.needsAttention).length} con retraso',
+                          title: AppText.current.workshopLab,
+                          subtitle: AppText.current.delayed2((open.where((o) => o.needsAttention).length).toString()),
                           onTap: () => context.push('/s/production'),
                         )
                       : _StatCard(
                           icon: LucideIcons.briefcase,
                           value: '${all.where((item) => item.available == 0).length}',
-                          title: 'Sin stock',
-                          subtitle: 'modelos agotados aquí',
+                          title: AppText.current.outOfStock,
+                          subtitle: AppText.current.modelsOutOfStockHere,
                         ),
                 ),
               ]),
               const SizedBox(height: 12),
-              SearchField(controller: _search, placeholder: 'Buscar modelo, SKU o color', onChanged: (_) => setState(() {})),
+              SearchField(controller: _search, placeholder: AppText.current.searchModelSkuOrColor, onChanged: (_) => setState(() {})),
               const SizedBox(height: 26),
-              StaffSectionTitle('Catálogo · ${rows.length} ${rows.length == 1 ? 'modelo' : 'modelos'}'),
+              StaffSectionTitle(AppText.current.catalog((rows.length).toString(), (rows.length == 1 ? 'modelo' : 'modelos').toString())),
               const SizedBox(height: 12),
               if (state.inventoryLoading && all.isEmpty)
-                Text('Cargando...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
+                Text(AppText.current.loading, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400))
               else if (state.inventoryError != null) ...[
                 Text(state.inventoryError!, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
-                TextButton(onPressed: catalogVm.refreshInventory, child: const Text('Reintentar')),
+                TextButton(onPressed: catalogVm.refreshInventory, child:  Text(AppText.current.retry)),
               ] else if (rows.isEmpty)
-                Text('No hay monturas que coincidan.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                Text(AppText.current.noFramesMatchYourSearch, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
               for (var i = 0; i < rows.length; i += 2) ...[
                 IntrinsicHeight(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -944,7 +954,7 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
               ],
               if (actions.isNotEmpty) ...[
                 const SizedBox(height: 14),
-                const StaffSectionTitle('Acciones rápidas'),
+                 StaffSectionTitle(AppText.current.quickActions),
                 const SizedBox(height: 12),
                 Row(children: [
                   for (final (index, (icon, label, path)) in actions.indexed) ...[
@@ -977,10 +987,10 @@ class _StaffInventoryScreenState extends State<StaffInventoryScreen> {
 
 /// Etiqueta del stock de una montura en la óptica.
 String _stockTag(ProductItem item) => item.available == 0
-    ? 'Sin stock'
+    ? AppText.current.outOfStock
     : item.minimumStock != null && item.available <= item.minimumStock!
-        ? 'Stock bajo'
-        : 'Disponible';
+        ? AppText.current.lowStock
+        : AppText.current.available;
 
 class _ProductCard extends StatelessWidget {
   const _ProductCard(this.item, this.frame, {required this.onTap});
@@ -990,6 +1000,7 @@ class _ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final tag = _stockTag(item);
     final detail = [frame?.color, frame?.material].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
     return _StaffCard(
@@ -1001,7 +1012,7 @@ class _ProductCard extends StatelessWidget {
           child: Image.asset(framePhotoFor(item.sku), height: 92, width: double.infinity, fit: BoxFit.cover),
         ),
         const SizedBox(height: 10),
-        StaffPill(tag, icon: tag == 'Disponible' ? LucideIcons.check : LucideIcons.bell),
+        StaffPill(tag, icon: tag == AppText.current.available ? LucideIcons.check : LucideIcons.bell),
         const SizedBox(height: 8),
         Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.inter(fontSize: 13, color: AppColors.staffInk)),
         const SizedBox(height: 4),
@@ -1021,6 +1032,7 @@ class StaffMoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final sessionVm = getIt<SessionViewModel>();
     final productionVm = getIt<ProductionViewModel>();
     return ListenableBuilder(
@@ -1029,38 +1041,38 @@ class StaffMoreScreen extends StatelessWidget {
         final openOrders = productionVm.state.orders.where((o) => o.status != 'DELIVERED').length;
         return StaffScaffold(
           tab: StaffTab.more,
-          topBar: const StaffTopBar(title: 'Más herramientas'),
+          topBar:  StaffTopBar(title: AppText.current.moreTools),
           body: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Text('Operación', style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+              Text(AppText.current.operation, style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
               const SizedBox(height: 8),
               AppCard(
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
-                    if (sessionVm.canOpen('/s/sale')) _Tool(Icons.credit_card, 'Ventas y pagos', 'Historial y nueva venta', () => context.push('/s/sale')),
-                    if (sessionVm.canOpen('/s/quote')) _Tool(Icons.description_outlined, 'Cotizaciones', 'Pendientes y enviadas', () => context.push('/s/quote')),
-                    if (sessionVm.canOpen('/s/production')) _Tool(Icons.work_outline, 'Órdenes de trabajo', 'Producción y entregas', () => context.push('/s/production'), badge: openOrders > 0 ? '$openOrders' : null),
-                    if (sessionVm.canOpen('/s/clinical')) _Tool(Icons.visibility_outlined, 'Atención clínica', 'Evaluación y receta', () => context.push('/s/clinical')),
+                    if (sessionVm.canOpen('/s/sale')) _Tool(Icons.credit_card, AppText.current.salesAndPayments, AppText.current.historyAndNewSale, () => context.push('/s/sale')),
+                    if (sessionVm.canOpen('/s/quote')) _Tool(Icons.description_outlined, AppText.current.quotations, AppText.current.pendingAndSent, () => context.push('/s/quote')),
+                    if (sessionVm.canOpen('/s/production')) _Tool(Icons.work_outline, AppText.current.workOrders2, AppText.current.productionAndDeliveries, () => context.push('/s/production'), badge: openOrders > 0 ? '$openOrders' : null),
+                    if (sessionVm.canOpen('/s/clinical')) _Tool(Icons.visibility_outlined, AppText.current.clinicalCare, AppText.current.examinationAndPrescription, () => context.push('/s/clinical')),
                   ],
                 ),
               ),
               const SizedBox(height: 18),
-              Text('Gestión', style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
+              Text(AppText.current.management, style: AppFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.staffInk)),
               const SizedBox(height: 8),
               AppCard(
                 padding: EdgeInsets.zero,
                 child: Column(
                   children: [
-                    if (sessionVm.canOpen('/s/alerts')) _Tool(Icons.notifications_none, 'Alertas', 'Stock crítico y órdenes', () => context.push('/s/alerts')),
-                    if (sessionVm.canOpen('/s/reports')) _Tool(Icons.bar_chart, 'Reportes', 'Ventas, producción e inventario del mes', () => context.push('/s/reports')),
-                    if (sessionVm.canOpen('/s/admin/staff')) _Tool(Icons.person_outline, 'Personal', 'Altas, roles y accesos', () => context.push('/s/admin/staff')),
-                    if (sessionVm.canOpen('/s/admin/suppliers')) _Tool(Icons.inventory_2_outlined, 'Proveedores', null, () => context.push('/s/admin/suppliers')),
-                    if (sessionVm.canOpen('/s/admin/schedule')) _Tool(Icons.calendar_today_outlined, 'Horarios de atención', 'Abrir turnos para reservar', () => context.push('/s/admin/schedule')),
-                    _Tool(Icons.settings_outlined, 'Configuración y permisos', sessionVm.session?.role.label, () => context.push('/s/settings')),
-                    _Tool(Icons.help_outline, 'Ayuda y documentación', null, () => context.push('/s/info/help')),
-                    _Tool(Icons.logout, 'Cerrar sesión', sessionVm.session?.email, () async { await sessionVm.logout(); }),
+                    if (sessionVm.canOpen('/s/alerts')) _Tool(Icons.notifications_none, AppText.current.alerts, AppText.current.criticalStockAndOrders, () => context.push('/s/alerts')),
+                    if (sessionVm.canOpen('/s/reports')) _Tool(Icons.bar_chart, AppText.current.reports, AppText.current.thisMonthSSalesProductionAndInventory, () => context.push('/s/reports')),
+                    if (sessionVm.canOpen('/s/admin/staff')) _Tool(Icons.person_outline, AppText.current.staff, AppText.current.accountsRolesAndAccess, () => context.push('/s/admin/staff')),
+                    if (sessionVm.canOpen('/s/admin/suppliers')) _Tool(Icons.inventory_2_outlined, AppText.current.suppliers, null, () => context.push('/s/admin/suppliers')),
+                    if (sessionVm.canOpen('/s/admin/schedule')) _Tool(Icons.calendar_today_outlined, AppText.current.openingHours, AppText.current.openTimeSlotsForBooking, () => context.push('/s/admin/schedule')),
+                    _Tool(Icons.settings_outlined, AppText.current.settingsAndPermissions, sessionVm.session?.role.localizedLabel, () => context.push('/s/settings')),
+                    _Tool(Icons.help_outline, AppText.current.helpAndDocumentation, null, () => context.push('/s/info/help')),
+                    _Tool(Icons.logout, AppText.current.signOut, sessionVm.session?.email, () async { await sessionVm.logout(); }),
                   ],
                 ),
               ),
@@ -1082,6 +1094,7 @@ class _Tool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListTile(
       onTap: onTap,
       leading: IconTile(icon: icon, background: const Color(0xFFEEF2FF), color: AppColors.staffAccent),

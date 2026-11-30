@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -168,6 +169,7 @@ class _FaceCameraState extends State<FaceCamera> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final controller = _controller;
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -194,8 +196,7 @@ class _FaceCameraState extends State<FaceCamera> with WidgetsBindingObserver {
                 padding: const EdgeInsets.all(8),
                 color: const Color(0xCC000000),
                 child: Text(
-                  'cuadros: $_frames · rostros: $_lastFaces · fallos seguidos: $_failures\n$_imageInfo\n'
-                  'error: ${_lastError.isEmpty ? '-' : _lastError}',
+                  '${AppText.current.framesFacesConsecutiveFailures((_frames).toString(), (_lastFaces).toString(), (_failures).toString(), (_imageInfo).toString())}error: ${_lastError.isEmpty ? '-' : _lastError}',
                   style: const TextStyle(color: Colors.white, fontSize: 11),
                 ),
               ),

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +29,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void _onSaved() {
     if (!_vm.state.saved || !mounted) return;
     _vm.removeListener(_onSaved);
-    showAppMessage(context, 'Perfil actualizado.');
+    showAppMessage(context, AppText.current.profileUpdated);
     context.pop();
   }
 
@@ -41,29 +42,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
         return PatientScaffold(
           tab: PatientTab.profile,
-          topBar: LightTopBar(title: 'Editar perfil', onBack: () => context.pop()),
+          topBar: LightTopBar(title: AppText.current.editProfile, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             children: state.loading
-                ? [Text('Cargando tus datos...', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500))]
+                ? [Text(AppText.current.loadingYourDetails, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500))]
                 : [
                     AppCard(
                       borderColor: AppColors.lavender,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _ProfileField(label: 'Nombre completo', initial: state.name, hint: 'Tu nombre y apellido', onChanged: _vm.onName),
+                          _ProfileField(label: AppText.current.fullName, initial: state.name, hint: AppText.current.yourFirstAndLastName, onChanged: _vm.onName),
                           const SizedBox(height: 14),
-                          _ProfileField(label: 'Teléfono', initial: state.phone, hint: '999 888 777', keyboard: TextInputType.phone, onChanged: _vm.onPhone),
+                          _ProfileField(label: AppText.current.phone2, initial: state.phone, hint: '999 888 777', keyboard: TextInputType.phone, onChanged: _vm.onPhone),
                           const SizedBox(height: 14),
                           _ProfileField(
-                            label: 'Fecha de nacimiento (opcional)',
+                            label: AppText.current.dateOfBirthOptional,
                             initial: state.birthDate,
                             hint: '24/05/1990',
                             keyboard: TextInputType.datetime,
@@ -71,17 +73,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             onChanged: _vm.onBirthDate,
                           ),
                           const SizedBox(height: 14),
-                          const _FieldLabel('Correo'),
+                           _FieldLabel(AppText.current.email),
                           const SizedBox(height: 6),
                           Text(state.email, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
-                          Text('El correo es tu usuario para ingresar y no se puede cambiar.', style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500)),
+                          Text(AppText.current.yourEmailIsYourSignInUsernameAnd, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 14),
                     ErrorBanner(state.error),
                     const SizedBox(height: 10),
-                    SolidButton(label: state.saving ? 'Guardando...' : 'Guardar cambios', height: 48, onPressed: _vm.save),
+                    SolidButton(label: state.saving ? AppText.current.saving : AppText.current.saveChanges, height: 48, onPressed: _vm.save),
                   ],
           ),
         );
@@ -96,6 +98,7 @@ class _FieldLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Text(text, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy));
   }
 }
@@ -111,6 +114,7 @@ class _ProfileField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final border = OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.skyTint));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,6 +165,7 @@ class InfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final sections = switch (topic) {
       InfoTopic.privacy => _privacy,
       InfoTopic.help => staff ? _staffHelp : _patientHelp,
@@ -188,7 +193,7 @@ class InfoScreen extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 12),
-          Text('OptiFlow · Versión $appVersion', textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate300)),
+          Text(AppText.current.optiflowVersion((appVersion).toString()), textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate300)),
         ],
     );
     if (staff) return StaffScaffold(tab: null, showBottomBar: false, topBar: topBar, body: body);
@@ -199,81 +204,81 @@ class InfoScreen extends StatelessWidget {
 /// Versión que se muestra en Configuración y en las pantallas de información.
 const appVersion = '1.1.0';
 
-const _privacy = [
+final _privacy = [
   (
-    'Tu cuenta',
+    AppText.current.yourAccount,
     [
-      'Tu contraseña se guarda cifrada. Nadie del equipo de OptiFlow ni de la óptica puede verla.',
-      'Tu sesión vence a las 24 horas. Después tendrás que volver a ingresar.',
-      'Si usas un celular compartido, cierra sesión desde Mi Perfil.',
+      AppText.current.yourPasswordIsStoredEncryptedNeitherTheOptiflow,
+      AppText.current.yourSessionExpiresAfter24HoursYouWill,
+      AppText.current.ifYouShareYourPhoneSignOutFrom,
     ],
   ),
   (
-    'Tus datos de salud',
+    AppText.current.yourHealthData,
     [
-      'Tu historial clínico y tus recetas solo los ven tú y el personal autorizado de la óptica.',
-      'Ningún otro paciente puede consultar tu información.',
+      AppText.current.onlyYouAndAuthorizedOpticalStoreStaffCan,
+      AppText.current.noOtherPatientCanViewYourInformation,
     ],
   ),
   (
-    'Permisos del celular',
+    AppText.current.phonePermissions,
     [
-      'Ubicación: para mostrarte las ópticas cercanas en el mapa. Puedes negarla y buscar las ópticas igual.',
-      'Cámara: para el probador virtual de monturas. La imagen se procesa en tu celular y no se envía a ningún servidor.',
-      'Notificaciones: para avisarte de tus citas y del avance de tu pedido.',
+      AppText.current.locationToShowNearbyOpticalStoresOnThe,
+      AppText.current.cameraForTheVirtualFrameTryOnImages,
+      AppText.current.notificationsToTellYouAboutYourAppointmentsAnd,
     ],
   ),
-  ('Pagos', ['Los pagos con tarjeta o Yape se hacen en la página de Mercado Pago. OptiFlow no ve ni guarda los datos de tu tarjeta.']),
+  (AppText.current.payments, [AppText.current.cardAndYapePaymentsTakePlaceOnMercado]),
 ];
 
-const _staffHelp = [
+final _staffHelp = [
   (
-    'Agenda',
+    AppText.current.agenda,
     [
-      'En Citas ves las citas de tu óptica por día. Toca un día de la semana para cambiar de fecha y usa las flechas para pasar a otras semanas.',
-      'Con Nueva cita eliges al paciente y un turno libre. La agenda pasa al día de la cita agendada.',
+      AppText.current.inAppointmentsViewYourOpticalStoreSAppointments,
+      AppText.current.useNewAppointmentToSelectAPatientAnd,
     ],
   ),
-  ('Pacientes', ['En Pacientes buscas a un paciente y abres su ficha. Con Nuevo paciente lo registras en la óptica.']),
-  ('Cotizaciones y ventas', ['En Más → Cotizaciones preparas la cotización del paciente. En Ventas y pagos registras la venta y su pago.']),
-  ('Inventario', ['En Inventario ves el catálogo y el stock de tu óptica. Con Escanear buscas una montura por su código.']),
-  ('Horarios de atención', ['El administrador abre los turnos en Más → Horarios de atención. Sin turnos abiertos no se pueden reservar citas.']),
-  ('Tu acceso', ['Lo que ves en el menú depende de tu rol. Si te falta una opción, pídesela al administrador de tu óptica.']),
+  (AppText.current.patients, [AppText.current.inPatientsSearchForAPatientAndOpen]),
+  (AppText.current.quotationsAndSales, [AppText.current.inMoreQuotationsPrepareThePatientSQuotation]),
+  (AppText.current.inventory, [AppText.current.inInventoryViewYourOpticalStoreSCatalog]),
+  (AppText.current.openingHours, [AppText.current.theAdministratorOpensTimeSlotsInMoreOpening]),
+  (AppText.current.yourAccess, [AppText.current.theMenuDependsOnYourRoleIfAn]),
 ];
 
-const _patientHelp = [
-  ('¿Cómo reservo una cita?', ['En Citas, toca Reservar cita. Elige la óptica, el día y el horario, y confirma. También puedes empezar desde una óptica en Buscar.']),
-  ('¿Cómo cancelo o cambio una cita?', ['En Citas, abre la cita y toca Cancelar cita o Reprogramar cita.']),
-  ('¿Dónde veo mi receta?', ['En Mi Perfil → Mis recetas. El optómetra la registra después de tu evaluación en la óptica.']),
-  ('¿Cómo sé cuándo están listos mis lentes?', ['En Pedidos ves en qué etapa está tu pedido: taller, control de calidad y listo para recoger. Además te llega una notificación.']),
-  ('¿Cómo pago?', ['En Mi Perfil → Mis compras, toca Pagar con tarjeta o Yape. También puedes pagar en efectivo en la óptica.']),
-  ('¿Qué son los puntos OptiFlow?', ['Recibes 100 puntos en tu cumpleaños. Tu saldo aparece en Mi Perfil.']),
-  ('¿Cómo cambio mis datos?', ['En Mi Perfil, toca Editar perfil para cambiar tu nombre, teléfono o fecha de nacimiento.']),
-  ('¿Necesitas más ayuda?', ['Acércate a tu óptica y el personal te ayudará.']),
+final _patientHelp = [
+  (AppText.current.howDoIBookAnAppointment, [AppText.current.inAppointmentsTapBookAppointmentChooseTheOptical]),
+  (AppText.current.howDoICancelOrRescheduleAnAppointment, [AppText.current.inAppointmentsOpenTheAppointmentAndTapCancel]),
+  (AppText.current.whereCanIFindMyPrescription, [AppText.current.inMyProfileMyPrescriptionsTheOptometristRecords]),
+  (AppText.current.howDoIKnowWhenMyGlassesAre, [AppText.current.inOrdersTrackYourOrderThroughTheWorkshop]),
+  (AppText.current.howDoIPay, [AppText.current.inMyProfileMyPurchasesTapPayBy]),
+  (AppText.current.whatAreOptiflowPoints, [AppText.current.youReceive100PointsOnYourBirthdayYour]),
+  (AppText.current.howDoIChangeMyDetails, [AppText.current.inMyProfileTapEditProfileToChange]),
+  (AppText.current.needMoreHelp, [AppText.current.visitYourOpticalStoreAndTheStaffWill]),
 ];
 
-const _terms = [
+final _terms = [
   (
-    'Uso de la app',
+    AppText.current.usingTheApp,
     [
-      'OptiFlow conecta a pacientes con ópticas para reservar citas, ver recetas, seguir pedidos y pagar.',
-      'La atención visual y las recetas son responsabilidad del optómetra de cada óptica.',
-      'El probador virtual es una referencia: la montura puede verse un poco distinta en persona.',
+      AppText.current.optiflowConnectsPatientsWithOpticalStoresToBook,
+      AppText.current.eyeExaminationsAndPrescriptionsAreTheResponsibilityOf,
+      AppText.current.theVirtualTryOnIsAGuideFrames,
     ],
   ),
   (
-    'Tu información',
+    AppText.current.yourInformation,
     [
-      'Usamos tu nombre, correo, teléfono, citas, recetas y compras solo para darte el servicio.',
-      'No vendemos ni compartimos tus datos con terceros. La excepción es Mercado Pago, solo para procesar tus pagos.',
-      'Puedes cambiar tu nombre y teléfono en Mi Perfil → Editar perfil. Para eliminar tus datos, pídelo en tu óptica.',
+      AppText.current.weUseYourNameEmailPhoneNumberAppointments,
+      AppText.current.weDoNotSellOrShareYourData,
+      AppText.current.youCanChangeYourNameAndPhoneNumber,
     ],
   ),
   (
-    'Tu cuenta',
+    AppText.current.yourAccount,
     [
-      'Eres responsable de no compartir tu contraseña.',
-      'Si no vas a asistir a una cita, cancélala para que el horario quede libre para otro paciente.',
+      AppText.current.youAreResponsibleForKeepingYourPasswordPrivate,
+      AppText.current.ifYouCannotAttendAnAppointmentCancelIt,
     ],
   ),
 ];

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -116,7 +117,7 @@ class CatalogViewModel extends ChangeNotifier {
       if (!active()) return;
       _state = _state.copyWith(frames: loaded, framesBySku: {..._state.framesBySku, for (final frame in loaded) frame.id: frame});
     } catch (e) {
-      if (active()) _state = _state.copyWith(catalogError: () => _message(e, 'No se pudo cargar el catálogo.'));
+      if (active()) _state = _state.copyWith(catalogError: () => _message(e, AppText.current.theCatalogCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(catalogLoading: false));
     }
@@ -157,7 +158,7 @@ class CatalogViewModel extends ChangeNotifier {
     final current = _current;
     final storeId = forInventory ? current?.opticalStoreId : null;
     if (forInventory && (storeId == null || storeId.isEmpty)) {
-      _emit(_state.copyWith(frameErrors: {..._state.frameErrors, sku: 'Tu cuenta no tiene una óptica asignada.'}));
+      _emit(_state.copyWith(frameErrors: {..._state.frameErrors, sku: AppText.current.yourAccountHasNoAssignedOpticalStore}));
       return null;
     }
     final request = (_frameRequests[sku] ?? 0) + 1;
@@ -175,7 +176,7 @@ class CatalogViewModel extends ChangeNotifier {
       return frame;
     } catch (e) {
       if (active()) {
-        _state = _state.copyWith(frameErrors: {..._state.frameErrors, sku: _message(e, 'No se encontró la montura o no se pudo cargar.')});
+        _state = _state.copyWith(frameErrors: {..._state.frameErrors, sku: _message(e, AppText.current.theFrameWasNotFoundOrCouldNot)});
       }
       return null;
     } finally {
@@ -188,7 +189,7 @@ class CatalogViewModel extends ChangeNotifier {
     if (!session.canOpen('/s/inventory')) return;
     final storeId = current?.opticalStoreId;
     if (storeId == null || storeId.isEmpty) {
-      _emit(_state.copyWith(inventoryError: () => 'Tu cuenta no tiene una óptica asignada. Solicita la asignación al administrador.'));
+      _emit(_state.copyWith(inventoryError: () => AppText.current.yourAccountHasNoAssignedOpticalStoreAsk));
       return;
     }
     final request = ++_inventoryRequest;
@@ -199,14 +200,14 @@ class CatalogViewModel extends ChangeNotifier {
       if (!active()) return;
       final catalog = results[0] as List<FrameItem>;
       final inventory = results[1] as StoreInventory;
-      if (inventory.opticalStoreId != storeId) throw ApiException('El stock recibido pertenece a otra óptica.');
+      if (inventory.opticalStoreId != storeId) throw ApiException(AppText.current.theReceivedStockBelongsToAnotherOpticalStore);
       final stocks = {for (final stock in inventory.stocks) stock.sku: stock};
       final products = [for (final frame in catalog) _product(frame, stock: stocks[frame.sku], storeStockLoaded: true)];
       var next = _state.copyWith(products: products, productsBySku: {for (final product in products) product.id: product});
       for (final frame in catalog) { next = _withFrame(next, frame); }
       _state = next;
     } catch (e) {
-      if (active()) _state = _state.copyWith(inventoryError: () => _message(e, 'No se pudo cargar el inventario de tu óptica.'));
+      if (active()) _state = _state.copyWith(inventoryError: () => _message(e, AppText.current.yourOpticalStoreSInventoryCouldNotBe));
     } finally {
       if (active()) _emit(_state.copyWith(inventoryLoading: false));
     }
@@ -222,7 +223,7 @@ class CatalogViewModel extends ChangeNotifier {
       final loaded = await getSuppliersUseCase.execute();
       if (active()) _state = _state.copyWith(suppliers: loaded);
     } catch (e) {
-      if (active()) _state = _state.copyWith(suppliersError: () => _message(e, 'No se pudieron cargar los proveedores.'));
+      if (active()) _state = _state.copyWith(suppliersError: () => _message(e, AppText.current.suppliersCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(suppliersLoading: false));
     }
@@ -233,7 +234,7 @@ class CatalogViewModel extends ChangeNotifier {
     final current = _current;
     final storeId = current?.opticalStoreId;
     if (storeId == null || storeId.isEmpty) {
-      _emit(_state.copyWith(movementsError: () => 'Tu cuenta no tiene una óptica asignada.'));
+      _emit(_state.copyWith(movementsError: () => AppText.current.yourAccountHasNoAssignedOpticalStore));
       return;
     }
     final request = ++_movementsRequest;
@@ -244,7 +245,7 @@ class CatalogViewModel extends ChangeNotifier {
       final loaded = await getStockMovementsUseCase.execute(opticalStoreId: storeId, from: from ?? end.subtract(const Duration(days: 30)), to: end, sku: sku);
       if (active()) _state = _state.copyWith(movements: loaded);
     } catch (e) {
-      if (active()) _state = _state.copyWith(movementsError: () => _message(e, 'No se pudieron cargar los movimientos.'));
+      if (active()) _state = _state.copyWith(movementsError: () => _message(e, AppText.current.movementsCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(movementsLoading: false));
     }
@@ -256,9 +257,9 @@ class CatalogViewModel extends ChangeNotifier {
     final storeId = current?.opticalStoreId;
     String? error;
     if (!session.canOpen('/s/movement') || storeId == null || storeId.isEmpty) {
-      error = 'Solo el administrador con óptica asignada puede registrar ingresos.';
+      error = AppText.current.onlyTheAdministratorWithAnAssignedOpticalStore;
     } else if (sku.trim().isEmpty || supplierId.isEmpty || quantity < 1 || quantity > 1000 || (minimumStock != null && minimumStock < 0)) {
-      error = 'Elige montura y proveedor, cantidad de 1 a 1000 y mínimo mayor o igual a cero.';
+      error = AppText.current.chooseAFrameAndSupplierAQuantityFrom;
     }
     if (error != null) {
       _emit(_state.copyWith(mutationError: () => error));
@@ -277,7 +278,7 @@ class CatalogViewModel extends ChangeNotifier {
       return identical(current, _current);
     } catch (e) {
       if (identical(current, _current)) {
-        _state = _state.copyWith(mutationError: () => _message(e, 'No se pudo verificar el ingreso. Consulta los movimientos antes de reintentar.'));
+        _state = _state.copyWith(mutationError: () => _message(e, AppText.current.theStockEntryCouldNotBeVerifiedCheck));
       }
       return false;
     } finally {
@@ -289,7 +290,7 @@ class CatalogViewModel extends ChangeNotifier {
     if (_state.mutationBusy) return false;
     final current = _current;
     if (!canUseCatalog || current!.isPatient || !current.role.can(StaffFeature.catalog) || !price.isFinite || price <= 0 || price > 99999999.99 || (price * 100 - (price * 100).round()).abs() > 0.000001) {
-      _emit(_state.copyWith(mutationError: () => 'Ingresa un precio válido, mayor a cero, con máximo dos decimales.'));
+      _emit(_state.copyWith(mutationError: () => AppText.current.enterAValidPriceGreaterThanZeroWith));
       return false;
     }
     _emit(_state.copyWith(mutationBusy: true, mutationError: () => null));
@@ -310,7 +311,7 @@ class CatalogViewModel extends ChangeNotifier {
       );
       return true;
     } catch (e) {
-      if (identical(current, _current)) _state = _state.copyWith(mutationError: () => _message(e, 'No se pudo actualizar el precio.'));
+      if (identical(current, _current)) _state = _state.copyWith(mutationError: () => _message(e, AppText.current.thePriceCouldNotBeUpdated));
       return false;
     } finally {
       if (identical(current, _current)) _emit(_state.copyWith(mutationBusy: false));

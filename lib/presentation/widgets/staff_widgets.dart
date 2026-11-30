@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -18,6 +19,7 @@ class StaffHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: double.infinity,
       padding: padding,
@@ -37,6 +39,7 @@ class StaffPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Pill(
       text,
       background: background,
@@ -57,6 +60,7 @@ class StaffSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Row(
       children: [
         Expanded(child: Text(title, style: AppFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.staffInk, letterSpacing: -0.16))),
@@ -95,6 +99,7 @@ class StaffButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return SolidButton(
       label: label,
       onPressed: onPressed,
@@ -119,6 +124,7 @@ class StaffInitials extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: size,
       height: size,
@@ -138,7 +144,7 @@ class StaffIconTile extends StatelessWidget {
   final double radius;
 
   @override
-  Widget build(BuildContext context) => IconTile(icon: icon, size: size, background: background, color: color, radius: radius);
+  Widget build(BuildContext context) { AppText.watch(context); return IconTile(icon: icon, size: size, background: background, color: color, radius: radius); }
 }
 
 /// Etiqueta de un campo de formulario, con un texto opcional a la derecha.
@@ -149,6 +155,7 @@ class StaffLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -190,6 +197,7 @@ class StaffInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final single = maxLines == 1;
     final border = OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.slate200));
     return TextField(
@@ -229,6 +237,7 @@ class StaffSelect extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -260,6 +269,7 @@ class StaffFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -292,6 +302,7 @@ class StaffChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -319,6 +330,7 @@ class KeyValueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(

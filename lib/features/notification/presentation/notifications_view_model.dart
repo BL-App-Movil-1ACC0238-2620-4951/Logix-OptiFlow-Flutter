@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/time/store_time.dart';
@@ -47,7 +48,7 @@ class NotificationsViewModel extends ChangeNotifier {
     final groups = {'Hoy': <PatientNotification>[], 'Ayer': <PatientNotification>[], 'Anteriores': <PatientNotification>[]};
     for (final item in _state.items) {
       final day = StoreTime.day(item.occurredAt);
-      groups[day == today ? 'Hoy' : day == yesterday ? 'Ayer' : 'Anteriores']!.add(item);
+      groups[day == today ? AppText.current.today : day == yesterday ? AppText.current.yesterday : AppText.current.past]!.add(item);
     }
     return [
       for (final entry in groups.entries)
@@ -59,7 +60,7 @@ class NotificationsViewModel extends ChangeNotifier {
     final current = session.session;
     final request = ++_request;
     if (current?.isAuthenticated != true || !current!.isPatient) {
-      _emit(_state.copyWith(loading: false, error: () => 'Inicia sesión para ver tus notificaciones.'));
+      _emit(_state.copyWith(loading: false, error: () => AppText.current.signInToViewYourNotifications));
       return;
     }
     _emit(_state.copyWith(loading: true, error: () => null));
@@ -70,7 +71,7 @@ class NotificationsViewModel extends ChangeNotifier {
       _emit(_state.copyWith(items: items, loading: false));
     } catch (e) {
       if (request != _request) return;
-      _emit(_state.copyWith(loading: false, error: () => _message(e, 'No se pudieron cargar tus notificaciones.')));
+      _emit(_state.copyWith(loading: false, error: () => _message(e, AppText.current.yourNotificationsCouldNotBeLoaded)));
     }
   }
 
@@ -97,7 +98,7 @@ class NotificationsViewModel extends ChangeNotifier {
       await refresh();
       return null;
     } catch (e) {
-      return _message(e, 'No se pudo enviar tu respuesta.');
+      return _message(e, AppText.current.yourResponseCouldNotBeSent);
     }
   }
 

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -34,6 +35,7 @@ class _StoreMapScreenState extends State<StoreMapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -42,7 +44,7 @@ class _StoreMapScreenState extends State<StoreMapScreen> {
         final selected = stores.where((s) => s.id == _selectedId).firstOrNull;
         return PatientScaffold(
           tab: PatientTab.search,
-          topBar: LightTopBar(title: 'Mapa de ópticas', onBack: () => context.canPop() ? context.pop() : context.go('/p/search')),
+          topBar: LightTopBar(title: AppText.current.opticalStoreMap, onBack: () => context.canPop() ? context.pop() : context.go('/p/search')),
           body: Stack(
             children: [
               Positioned.fill(
@@ -82,13 +84,13 @@ class _StoreMapScreenState extends State<StoreMapScreen> {
                             Text(
                               [
                                 if (state.distanceKm(selected) != null) distanceLabel(state.distanceKm(selected)!),
-                                state.firstSlots[selected.id] == null ? 'Sin turnos libres' : 'Primer turno: ${firstSlotLabel(state.firstSlots[selected.id]!)}',
+                                state.firstSlots[selected.id] == null ? AppText.current.noAvailableTimeSlots : AppText.current.firstTimeSlot((firstSlotLabel(state.firstSlots[selected.id]!)).toString()),
                               ].join(' · '),
                               style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500),
                             ),
                             const SizedBox(height: 12),
                             SolidButton(
-                              label: 'Reservar cita',
+                              label: AppText.current.bookAppointment,
                               leadingIcon: LucideIcons.calendarPlus,
                               height: 44,
                               textStyle: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700),
@@ -105,7 +107,7 @@ class _StoreMapScreenState extends State<StoreMapScreen> {
                           borderRadius: BorderRadius.circular(10),
                           boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 3, offset: Offset(0, 1))],
                         ),
-                        child: Text('Toca un pin para ver la óptica', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                        child: Text(AppText.current.tapAPinToViewTheOpticalStore, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                       ),
                   ],
                 ),

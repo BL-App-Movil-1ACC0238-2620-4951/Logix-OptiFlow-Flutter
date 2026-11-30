@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +29,7 @@ class CommerceNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
@@ -44,6 +46,7 @@ class CommercePatientCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: commerceSoft, borderRadius: BorderRadius.circular(16)),
@@ -52,8 +55,8 @@ class CommercePatientCard extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Paciente', style: AppFonts.inter(fontSize: 9, color: AppColors.staffInk)),
-            Text(patient?.fullName ?? 'Paciente', style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
+            Text(AppText.current.patient, style: AppFonts.inter(fontSize: 9, color: AppColors.staffInk)),
+            Text(patient?.fullName ?? AppText.current.patient, style: AppFonts.inter(fontSize: 12, color: AppColors.staffInk)),
             if (caption?.isNotEmpty == true) Text(caption!, style: AppFonts.inter(fontSize: 9, color: AppColors.staffAccent)),
           ]),
         ),
@@ -68,7 +71,7 @@ class CommerceHeading extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(text, style: AppFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.staffInk));
+  Widget build(BuildContext context) { AppText.watch(context); return Text(text, style: AppFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.staffInk)); }
 }
 
 /// Fila del total, más grande que las de los productos.
@@ -80,6 +83,7 @@ class CommerceTotal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(children: [
@@ -99,7 +103,7 @@ class CommerceCard extends StatelessWidget {
   final double radius;
 
   @override
-  Widget build(BuildContext context) => AppCard(onTap: onTap, radius: radius, borderColor: border, padding: padding, child: child);
+  Widget build(BuildContext context) { AppText.watch(context); return AppCard(onTap: onTap, radius: radius, borderColor: border, padding: padding, child: child); }
 }
 
 /// Productos de la cotización con subtotal, descuento y total.
@@ -110,23 +114,24 @@ class CommerceSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final quote = quotation;
     final discount = quote?.discount;
     final subtotal = quote?.subtotal ?? items.fold<num>(0, (sum, item) => sum + item.subtotal);
     return CommerceCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        if (items.isEmpty) const KeyValueRow('Sin productos', '—'),
+        if (items.isEmpty)  KeyValueRow(AppText.current.noProducts, '—'),
         for (final item in items) KeyValueRow('${item.description}${item.quantity > 1 ? ' ×${item.quantity}' : ''}', soles(item.subtotal)),
         const Divider(color: AppColors.lavender, thickness: 2, height: 2),
         if (quote == null)
-          CommerceTotal('Subtotal', soles(subtotal), size: 15)
+          CommerceTotal(AppText.current.subtotal, soles(subtotal), size: 15)
         else ...[
-          KeyValueRow('Subtotal', soles(subtotal)),
+          KeyValueRow(AppText.current.subtotal, soles(subtotal)),
           if (discount != null) ...[
-            KeyValueRow('Descuento (${discount.type == 'PERCENTAGE' ? '${_plain(discount.value)} %' : 'monto fijo'})', '-${soles(discount.amount)}'),
+            KeyValueRow(AppText.current.discount2((discount.type == 'PERCENTAGE' ? '${_plain(discount.value)} %' : AppText.current.fixedAmount).toString()), '-${soles(discount.amount)}'),
             if (discount.reason != null) Text(discount.reason!, style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
           ],
-          CommerceTotal('Total', soles(quote.total)),
+          CommerceTotal(AppText.current.total, soles(quote.total)),
         ],
       ]),
     );
@@ -156,6 +161,7 @@ class CommerceField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final border = OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.slate200));
     return TextFormField(
       initialValue: initialValue,
@@ -207,6 +213,7 @@ class _CommercePatientPickerState extends State<CommercePatientPicker> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientsVm = getIt<StaffPatientsViewModel>();
     return ListenableBuilder(
       listenable: patientsVm,
@@ -216,28 +223,28 @@ class _CommercePatientPickerState extends State<CommercePatientPicker> {
         return StaffScaffold(
           tab: null,
           showBottomBar: false,
-          topBar: StaffTopBar(title: widget.sales ? 'Ventas y pagos' : 'Nueva cotización', onBack: () => commerceBack(context)),
+          topBar: StaffTopBar(title: widget.sales ? AppText.current.salesAndPayments : AppText.current.newQuotation, onBack: () => commerceBack(context)),
           body: RefreshIndicator(
             onRefresh: patientsVm.refreshStaffPatients,
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               children: [
-                CommerceHeading(widget.sales ? 'Elige al paciente para consultar sus ventas.' : '¿Para qué paciente es la cotización?'),
+                CommerceHeading(widget.sales ? AppText.current.chooseAPatientToViewTheirSales : AppText.current.whichPatientIsThisQuotationFor),
                 if (!widget.sales) ...[
                   const SizedBox(height: 4),
-                  Text('Se usa su última receta.', style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
+                  Text(AppText.current.theLatestPrescriptionIsUsed, style: AppFonts.inter(fontSize: 11, color: AppColors.slate400)),
                 ],
                 const SizedBox(height: 14),
-                SearchField(controller: _search, placeholder: 'Buscar por nombre, correo o teléfono', onChanged: (v) => setState(() => query = v)),
+                SearchField(controller: _search, placeholder: AppText.current.searchByNameEmailOrPhone, onChanged: (v) => setState(() => query = v)),
                 const SizedBox(height: 14),
                 if (patientsVm.state.loading && patientsVm.state.patients.isEmpty)
-                  Text('Cargando pacientes...', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                  Text(AppText.current.loadingPatients, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                 if (patientsVm.state.error != null) ...[
                   CommerceNotice(patientsVm.state.error!),
-                  TextButton(onPressed: patientsVm.refreshStaffPatients, child: const Text('Reintentar')),
+                  TextButton(onPressed: patientsVm.refreshStaffPatients, child:  Text(AppText.current.retry)),
                 ] else if (!patientsVm.state.loading && patients.isEmpty)
-                  Text('No hay pacientes que coincidan.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+                  Text(AppText.current.noPatientsMatchYourSearch, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
                 for (final patient in patients)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),

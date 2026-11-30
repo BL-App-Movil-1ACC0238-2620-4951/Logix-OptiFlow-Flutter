@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 
 import 'package:logix_optiflow/core/theme/app_fonts.dart';
@@ -10,6 +11,7 @@ class AuthModeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       height: 46,
       padding: const EdgeInsets.all(4),
@@ -20,8 +22,8 @@ class AuthModeSwitch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _chip('Iniciar sesión', !register, () => onChanged(false)),
-          _chip('Registrarme', register, () => onChanged(true)),
+          _chip(AppText.current.signIn, !register, () => onChanged(false)),
+          _chip(AppText.current.signUp, register, () => onChanged(true)),
         ],
       ),
     );
@@ -55,6 +57,7 @@ class AuthRoleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -16,6 +17,7 @@ class BookingConfirmStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     final sessionVm = getIt<SessionViewModel>();
     return ListenableBuilder(
@@ -24,8 +26,8 @@ class BookingConfirmStep extends StatelessWidget {
         final state = bookingVm.state;
         final store = state.selectedStore;
         final slot = state.selectedSlot;
-        if (store == null || slot == null) return const Text('Selecciona una óptica y un horario.');
-        final date = DateFormat("EEEE, d 'de' MMMM", 'es').format(slot.date);
+        if (store == null || slot == null) return  Text(AppText.current.selectAnOpticalStoreAndATimeSlot);
+        final date = DateFormat("EEEE, d 'de' MMMM", AppText.localeName).format(slot.date);
         final finishingReschedule = state.appointment != null && state.reschedulingId != null;
         final name = sessionVm.displayName.trim();
         return Column(
@@ -51,9 +53,9 @@ class BookingConfirmStep extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Pill('Horario disponible', background: AppColors.white, color: AppColors.electric, icon: LucideIcons.check, border: AppColors.skyTint),
+                         Pill(AppText.current.availableTime, background: AppColors.white, color: AppColors.electric, icon: LucideIcons.check, border: AppColors.skyTint),
                         const SizedBox(height: 4),
-                        Text('Reserva de cita', style: AppFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.deepNavy)),
+                        Text(AppText.current.appointmentBooking, style: AppFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.deepNavy)),
                         const SizedBox(height: 4),
                         Text('${date[0].toUpperCase()}${date.substring(1)} · ${slot.label}', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate600)),
                       ],
@@ -80,9 +82,9 @@ class BookingConfirmStep extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('La óptica asignará el tipo de atención', style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
+                        Text(AppText.current.theOpticalStoreWillAssignTheTypeOf, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
                         Text(
-                          'Reservas el horario; la óptica revisará tu necesidad y confirmará el servicio correspondiente.',
+                          AppText.current.youBookTheTimeSlotTheOpticalStore,
                           style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate600, height: 18 / 12),
                         ),
                       ],
@@ -92,18 +94,18 @@ class BookingConfirmStep extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            Text('Detalle', style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+            Text(AppText.current.details, style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
             const SizedBox(height: 10),
             AppCard(
               borderColor: AppColors.lavender,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Column(
                 children: [
-                  _ConfirmRow(icon: LucideIcons.mapPin, label: 'Sucursal', value: store.name),
+                  _ConfirmRow(icon: LucideIcons.mapPin, label: AppText.current.branch, value: store.name),
                   const Divider(height: 1, color: AppColors.lavender),
-                  _ConfirmRow(icon: LucideIcons.userRound, label: 'Paciente', value: name.isEmpty ? 'Paciente' : name),
+                  _ConfirmRow(icon: LucideIcons.userRound, label: AppText.current.patient, value: name.isEmpty ? AppText.current.patient : name),
                   const Divider(height: 1, color: AppColors.lavender),
-                  _ConfirmRow(icon: LucideIcons.chartPie, label: 'Duración', value: slot.durationMinutes == null ? '—' : '${slot.durationMinutes} minutos'),
+                  _ConfirmRow(icon: LucideIcons.chartPie, label: AppText.current.duration, value: slot.durationMinutes == null ? '—' : '${slot.durationMinutes} minutos'),
                 ],
               ),
             ),
@@ -112,10 +114,10 @@ class BookingConfirmStep extends StatelessWidget {
             const SizedBox(height: 10),
             SolidButton(
               label: finishingReschedule
-                  ? 'Completar reprogramación'
+                  ? AppText.current.completeRescheduling
                   : state.reschedulingId == null
-                      ? 'Reservar cita'
-                      : 'Confirmar reprogramación',
+                      ? AppText.current.bookAppointment
+                      : AppText.current.confirmRescheduling,
               loading: state.loading,
               onPressed: () async {
                 await bookingVm.confirmBooking();
@@ -136,6 +138,7 @@ class _ConfirmRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(

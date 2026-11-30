@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -26,13 +27,7 @@ class _FramePhoto extends StatelessWidget {
   final FrameItem frame;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-        framePhotoFor(frame.sku),
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-        errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.skyTint),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return Image.asset(framePhotoFor(frame.sku), fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.skyTint)); }
 }
 
 class CatalogScreen extends StatefulWidget {
@@ -64,11 +59,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
-        final filters = ['Todos', 'Favoritos', ...state.shapes];
+        final filters = [AppText.current.all2, AppText.current.favorites, ...state.shapes];
         final q = _query.text.trim().toLowerCase();
         final frames = state.frames
             .where((f) => switch (_filter) {
@@ -81,7 +77,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
         return PatientScaffold(
           tab: PatientTab.search,
           topBar: LightTopBar(
-            title: 'Explorar Monturas',
+            title: AppText.current.exploreFrames,
             onBack: () => context.canPop() ? context.pop() : context.go('/p/home'),
             trailing: BellButton(onTap: () => context.push('/p/notifications')),
           ),
@@ -91,7 +87,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
               children: [
-                SearchField(controller: _query, placeholder: 'Buscar armazón, estilo...', onChanged: (_) => setState(() {})),
+                SearchField(controller: _query, placeholder: AppText.current.searchFramesStyle, onChanged: (_) => setState(() {})),
                 const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -130,9 +126,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Encuentra tu estilo', style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                            Text(AppText.current.findYourStyle, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                             Text(
-                              'Selecciona una montura y te mostraremos qué ópticas cercanas la tienen.',
+                              AppText.current.selectAFrameToSeeWhichNearbyOptical,
                               style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500, height: 15 / 11),
                             ),
                           ],
@@ -147,11 +143,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Text(
                       state.catalogLoading
-                          ? 'Cargando monturas...'
+                          ? AppText.current.loadingFrames
                           : state.catalogError ??
                               (_filter == 1
-                                  ? 'Aún no tienes monturas favoritas. Toca el corazón en una montura para guardarla.'
-                                  : 'No hay monturas en esta categoría por ahora.'),
+                                  ? AppText.current.youHaveNoFavoriteFramesYetTapThe
+                                  : AppText.current.thereAreNoFramesInThisCategoryYet),
                       style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500),
                     ),
                   ),
@@ -187,6 +183,7 @@ class _CatalogCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       onTap: onTap,
       radius: 16,
@@ -234,6 +231,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -245,7 +243,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
         return PatientScaffold(
           tab: PatientTab.search,
           topBar: LightTopBar(
-            title: 'Detalles de montura',
+            title: AppText.current.frameDetails,
             onBack: _back,
             trailing: GestureDetector(
               onTap: () => _vm.toggleFavorite(widget.id),
@@ -264,7 +262,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                     if (state.frameLoading.contains(widget.id)) const LinearProgressIndicator(),
                     ErrorBanner(state.frameErrors[widget.id]),
                     if (state.frameErrors[widget.id] != null)
-                      TextButton(onPressed: () => _vm.loadFrame(widget.id), child: const Text('Reintentar')),
+                      TextButton(onPressed: () => _vm.loadFrame(widget.id), child:  Text(AppText.current.retry)),
                   ],
                 )
               : ListView(
@@ -278,10 +276,10 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                         children: [
                           Positioned.fill(child: _FramePhoto(frame: frame)),
                           if (units > 0)
-                            const Padding(
+                             Padding(
                               padding: EdgeInsets.all(14),
                               child: Pill(
-                                'DISPONIBLE HOY',
+                                AppText.current.availableToday,
                                 background: AppColors.mint100,
                                 color: AppColors.emerald700,
                                 icon: LucideIcons.circleCheck,
@@ -321,13 +319,13 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                                   children: [
                                     Text(
                                       stock == null
-                                          ? 'Consultando stock...'
+                                          ? AppText.current.checkingStock
                                           : units > 0
-                                              ? 'En stock · $units unidades'
-                                              : 'Sin stock por ahora',
+                                              ? AppText.current.inStockUnits((units).toString())
+                                              : AppText.current.currentlyOutOfStock,
                                       style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.emerald700),
                                     ),
-                                    Text('Disponible para prueba y reserva inmediata', style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500)),
+                                    Text(AppText.current.availableForTryOnAndImmediateBooking, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500)),
                                   ],
                                 ),
                               ),
@@ -336,7 +334,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                           const SizedBox(height: 12),
                           const Divider(height: 1, color: AppColors.skyTint),
                           const SizedBox(height: 12),
-                          Text('Características principales', style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
+                          Text(AppText.current.keyFeatures, style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: _ink)),
                           const SizedBox(height: 10),
                           Wrap(
                             spacing: 8,
@@ -374,14 +372,14 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                                   children: [
                                     Text(
                                       switch ((stock ?? const []).length) {
-                                        0 => 'Consulta la disponibilidad en tu óptica',
-                                        1 => 'Disponible en 1 óptica',
-                                        final n => 'Disponible en $n ópticas',
+                                        0 => AppText.current.checkAvailabilityAtYourOpticalStore,
+                                        1 => AppText.current.availableAt1OpticalStore,
+                                        final n => AppText.current.availableAtOpticalStores((n).toString()),
                                       },
                                       style: AppFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.deepNavy),
                                     ),
                                     Text(
-                                      stock != null && stock.isNotEmpty ? 'Por ejemplo, en ${stock.first.store.name}.' : 'Toca para ver las ópticas.',
+                                      stock != null && stock.isNotEmpty ? AppText.current.forExampleAt((stock.first.store.name).toString()) : AppText.current.tapToViewOpticalStores,
                                       style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500),
                                     ),
                                   ],
@@ -395,7 +393,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                     const SizedBox(height: 52),
                     if (tryOnStyleOf(frame) != null) ...[
                       SolidButton(
-                        label: 'Probar virtualmente',
+                        label: AppText.current.tryOnVirtually,
                         onPressed: () => context.push('/p/tryon/${Uri.encodeComponent(frame.sku)}'),
                         background: AppColors.white,
                         foreground: AppColors.electric,
@@ -406,7 +404,7 @@ class _FrameDetailScreenState extends State<FrameDetailScreen> {
                       const SizedBox(height: 12),
                     ],
                     SolidButton(
-                      label: 'Ver ópticas con disponibilidad',
+                      label: AppText.current.viewOpticalStoresWithAvailability,
                       onPressed: () => context.push('/p/book'),
                       leadingIcon: LucideIcons.mapPin,
                       textStyle: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600),

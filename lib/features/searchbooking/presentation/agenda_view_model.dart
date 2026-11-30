@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -107,7 +108,7 @@ class AgendaViewModel extends ChangeNotifier {
     final current = _current;
     final storeId = current?.opticalStoreId;
     if (storeId == null || storeId.isEmpty) {
-      _emit(_state.copyWith(error: () => 'Tu cuenta no tiene una óptica asignada.'));
+      _emit(_state.copyWith(error: () => AppText.current.yourAccountHasNoAssignedOpticalStore));
       return;
     }
     final requestedDate = date ?? _state.date;
@@ -120,12 +121,12 @@ class AgendaViewModel extends ChangeNotifier {
         var patient = patients.staffPatient(appointment.patientId);
         if (patient == null) { try { patient = await getStaffPatientUseCase.execute(appointment.patientId); } catch (_) {} }
         if (identical(current, _current) && patient != null) patients.cachePatient(patient);
-        return StaffViewMapper.agenda(appointment, patient?.fullName ?? 'Paciente');
+        return StaffViewMapper.agenda(appointment, patient?.fullName ?? AppText.current.patient);
       }));
       if (!active()) return;
       _state = _state.copyWith(agenda: items..sort((a, b) => a.startsAt!.compareTo(b.startsAt!)));
     } catch (e) {
-      if (active()) _state = _state.copyWith(error: () => _message(e, 'No se pudo cargar la agenda.'));
+      if (active()) _state = _state.copyWith(error: () => _message(e, AppText.current.theAgendaCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(loading: false));
     }
@@ -142,7 +143,7 @@ class AgendaViewModel extends ChangeNotifier {
     final current = _current;
     final storeId = current?.opticalStoreId;
     if (storeId == null || storeId.isEmpty) {
-      _emit(_state.copyWith(bookingError: () => 'Tu cuenta no tiene una óptica asignada.'));
+      _emit(_state.copyWith(bookingError: () => AppText.current.yourAccountHasNoAssignedOpticalStore));
       return;
     }
     final request = ++_bookingRequest;
@@ -155,7 +156,7 @@ class AgendaViewModel extends ChangeNotifier {
         ..sort((a, b) => a.start.compareTo(b.start));
       _state = _state.copyWith(bookingSlots: slots, bookingDay: () => slots.isEmpty ? null : StoreTime.day(slots.first.start));
     } catch (e) {
-      if (active()) _state = _state.copyWith(bookingError: () => _message(e, 'No se pudieron cargar los horarios.'));
+      if (active()) _state = _state.copyWith(bookingError: () => _message(e, AppText.current.availableTimesCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(bookingLoading: false));
     }
@@ -177,7 +178,7 @@ class AgendaViewModel extends ChangeNotifier {
     final patientId = _state.bookingPatientId;
     final slot = _state.bookingSlots.where((s) => s.id == _state.bookingSlotId).firstOrNull;
     if (storeId == null || patientId == null || patients.staffPatient(patientId) == null || slot == null || !slot.start.isAfter(DateTime.now())) {
-      _emit(_state.copyWith(bookingError: () => 'Elige un paciente registrado y un horario disponible.'));
+      _emit(_state.copyWith(bookingError: () => AppText.current.chooseARegisteredPatientAndAnAvailableTime));
       return false;
     }
     _emit(_state.copyWith(bookingSaving: true, bookingError: () => null));
@@ -189,7 +190,7 @@ class AgendaViewModel extends ChangeNotifier {
       return identical(current, _current);
     } catch (e) {
       if (!identical(current, _current)) return false;
-      final message = _message(e, 'No se pudo agendar la cita.');
+      final message = _message(e, AppText.current.theAppointmentCouldNotBeBooked);
       await reloadStaffBookingSlots();
       if (identical(current, _current)) _state = _state.copyWith(bookingError: () => message);
       return false;

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -9,7 +10,6 @@ import 'package:logix_optiflow/core/theme/app_fonts.dart';
 import 'package:logix_optiflow/features/auth/presentation/session_view_model.dart';
 import 'package:logix_optiflow/features/inventory/domain/frame.dart';
 import 'package:logix_optiflow/features/inventory/presentation/catalog_view_model.dart';
-import 'package:logix_optiflow/features/searchbooking/domain/appointment.dart';
 import 'package:logix_optiflow/features/searchbooking/presentation/patient_view_model.dart';
 import 'package:logix_optiflow/presentation/models/ui_models.dart';
 import 'package:logix_optiflow/presentation/widgets/chrome.dart';
@@ -36,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientVm = getIt<PatientViewModel>();
     final sessionVm = getIt<SessionViewModel>();
     final catalogVm = getIt<CatalogViewModel>();
@@ -61,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Hola, ${sessionVm.firstName}',
+                          AppText.current.hello((sessionVm.firstName).toString()),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.headerTitle, letterSpacing: -0.6),
@@ -82,14 +83,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 context.push(frame == null ? '/p/catalog' : '/p/tryon/${Uri.encodeComponent(frame.id)}');
               }),
               const SizedBox(height: 24),
-              SectionHeader('Próxima cita', action: 'Ver todas', onAction: () => context.go('/p/appointments')),
+              SectionHeader(AppText.current.nextAppointment, action: AppText.current.viewAll, onAction: () => context.go('/p/appointments')),
               const SizedBox(height: 12),
               if (next != null)
                 _NextAppointmentCard(appointment: next, onTap: () => context.push('/p/appointment/${next.id}'))
               else
                 _EmptyAppointmentCard(onTap: () => context.push('/p/book')),
               const SizedBox(height: 24),
-              const SectionHeader('Accesos rápidos'),
+               SectionHeader(AppText.current.quickAccess),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -97,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     flex: 10,
                     child: _QuickAccess(
                       icon: LucideIcons.fileText,
-                      title: 'Mis recetas',
+                      title: AppText.current.myPrescriptions,
                       onTap: () => context.push('/p/prescription'),
                       footer: Row(
                         children: [
@@ -105,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
-                              switch (prescriptions) { 0 => 'Sin recetas', 1 => '1 receta', _ => '$prescriptions recetas' },
+                              switch (prescriptions) { 0 => AppText.current.noPrescriptions, 1 => '1 receta', _ => '$prescriptions recetas' },
                               style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.slate500),
                             ),
                           ),
@@ -118,12 +119,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     flex: 11,
                     child: _QuickAccess(
                       icon: LucideIcons.package,
-                      title: 'Mis pedidos',
+                      title: AppText.current.myOrders2,
                       onTap: () => context.go('/p/orders'),
                       footer: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(color: AppColors.emerald50, borderRadius: BorderRadius.circular(4)),
-                        child: Text('$activeOrders en camino', style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.emerald600)),
+                        child: Text(AppText.current.onTheWay((activeOrders).toString()), style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.emerald600)),
                       ),
                     ),
                   ),
@@ -132,9 +133,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     flex: 11,
                     child: _QuickAccess(
                       icon: LucideIcons.heart,
-                      title: 'Historial',
+                      title: AppText.current.history,
                       onTap: () => context.push('/p/history'),
-                      footer: Text('Último control', style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.slate500)),
+                      footer: Text(AppText.current.lastCheckUp, style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.slate500)),
                     ),
                   ),
                 ],
@@ -144,10 +145,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: Row(
                   children: [
-                    Expanded(child: Text('Armazones Destacados', style: AppFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.deepNavy))),
+                    Expanded(child: Text(AppText.current.featuredFrames, style: AppFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.deepNavy))),
                     GestureDetector(
                       onTap: () => context.push('/p/catalog'),
-                      child: Text('Ver todos', style: AppFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.electric)),
+                      child: Text(AppText.current.viewAll2, style: AppFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.electric)),
                     ),
                   ],
                 ),
@@ -182,6 +183,7 @@ class _TryOnBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
@@ -201,18 +203,18 @@ class _TryOnBanner extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(color: AppColors.teal700, borderRadius: BorderRadius.circular(100)),
-                      child: Text('PRUEBA VIRTUAL', style: AppFonts.geist(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.white)),
+                      child: Text(AppText.current.virtualTryOn, style: AppFonts.geist(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.white)),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Prueba tus lentes desde casa',
+                      AppText.current.tryYourGlassesOnFromHome,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppFonts.poppins(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.white),
                     ),
                     const SizedBox(height: 26),
                     Text(
-                      'Usa nuestra cámara AR para ver cómo te quedan',
+                      AppText.current.useOurArCameraToSeeHowThey,
                       style: AppFonts.openSansCondensed(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.white.withValues(alpha: 0.9)),
                     ),
                   ],
@@ -233,7 +235,7 @@ class _TryOnBanner extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('Pruebalo ahora', style: AppFonts.openSansCondensed(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                      Text(AppText.current.tryNow, style: AppFonts.openSansCondensed(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.electric)),
                       const SizedBox(width: 8),
                       const Icon(LucideIcons.chevronRight, size: 12, color: AppColors.electric),
                     ],
@@ -255,6 +257,7 @@ class _NextAppointmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       radius: 24,
       padding: const EdgeInsets.all(17),
@@ -271,10 +274,10 @@ class _NextAppointmentCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  StatusCapsule(appointment.status.label),
+                  StatusCapsule(appointment.status.localizedLabel),
                   const SizedBox(height: 4),
                   Text(
-                    appointment.fromApi ? appointment.title : 'Evaluación visual integral',
+                    appointment.fromApi ? appointment.title : AppText.current.comprehensiveEyeExamination,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy),
@@ -313,6 +316,7 @@ class _EmptyAppointmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       radius: 24,
       padding: const EdgeInsets.all(17),
@@ -328,8 +332,8 @@ class _EmptyAppointmentCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('No tienes citas próximas', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                  Text('Reserva tu evaluación visual', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.slate500)),
+                  Text(AppText.current.youHaveNoUpcomingAppointments, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                  Text(AppText.current.bookYourEyeExamination, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.slate500)),
                 ],
               ),
             ),
@@ -350,6 +354,7 @@ class _QuickAccess extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(15),
@@ -383,6 +388,7 @@ class _FeaturedFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final shape = frame.shape?.toUpperCase() ?? 'MONTURA';
     return AppCard(
       onTap: onTap,
@@ -420,6 +426,7 @@ class _WellnessWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Container(
       padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
@@ -435,15 +442,15 @@ class _WellnessWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Es hora de descansar la vista', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+                Text(AppText.current.timeToRestYourEyes, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
                 const SizedBox(height: 2),
                 Text.rich(
                   TextSpan(
                     style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate600, height: 1.375),
                     children: [
-                      const TextSpan(text: 'Aplica la regla '),
+                       TextSpan(text: AppText.current.followTheRule),
                       TextSpan(text: '20-20-20', style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.navyBlue)),
-                      const TextSpan(text: ': cada 20 minutos\nmira a 6 metros por 20 segundos.'),
+                       TextSpan(text: AppText.current.every20MinutesLook6MetersAwayFor),
                     ],
                   ),
                 ),

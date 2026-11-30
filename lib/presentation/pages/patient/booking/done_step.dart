@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -18,16 +19,17 @@ class BookingDoneStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
       listenable: bookingVm,
       builder: (context, _) {
         final appointment = bookingVm.state.appointment;
-        if (appointment == null) return const Text('No hay una reserva confirmada.');
+        if (appointment == null) return  Text(AppText.current.thereIsNoConfirmedBooking);
         final confirmed = AppointmentStatusLabel.fromApi(appointment.status) == AppointmentStatus.confirmed;
         final rescheduled = bookingVm.state.reschedulingId != null;
         final start = StoreTime.clock(appointment.start);
-        String upper(String pattern) => DateFormat(pattern, 'es').format(start).replaceAll('.', '').toUpperCase();
+        String upper(String pattern) => DateFormat(pattern, AppText.localeName).format(start).replaceAll('.', '').toUpperCase();
         return Column(
           children: [
             const SizedBox(height: 40),
@@ -54,18 +56,18 @@ class BookingDoneStep extends StatelessWidget {
             ),
             const SizedBox(height: 36),
             Text(
-              rescheduled ? 'CITA REPROGRAMADA' : 'RESERVA ENVIADA',
+              rescheduled ? AppText.current.appointmentRescheduled : AppText.current.bookingSent,
               style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.electric, letterSpacing: 1),
             ),
             const SizedBox(height: 10),
-            Text('Tu horario fue reservado', textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.w700, color: _ink)),
+            Text(AppText.current.yourTimeSlotWasBooked, textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.w700, color: _ink)),
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
                 confirmed
-                    ? 'Te esperamos en la óptica. Llega 10 minutos antes de tu cita.'
-                    : 'La óptica revisará la solicitud y te notificará el tipo de atención.',
+                    ? AppText.current.weLookForwardToSeeingYouArrive10
+                    : AppText.current.theOpticalStoreWillReviewYourRequestAnd,
                 textAlign: TextAlign.center,
                 style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500, height: 22 / 14),
               ),
@@ -100,14 +102,14 @@ class BookingDoneStep extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Pill(
-                            confirmed ? 'Confirmada' : 'Pendiente de confirmación',
+                            confirmed ? AppText.current.confirmed : AppText.current.awaitingConfirmation,
                             background: const Color(0xFFEEF2FF),
                             color: AppColors.electric,
                             icon: confirmed ? LucideIcons.check : LucideIcons.clock,
                             style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w500),
                           ),
                           const SizedBox(height: 4),
-                          Text('${DateFormat('HH:mm').format(start)} · Cita en óptica', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: _ink)),
+                          Text(AppText.current.appointmentAtTheOpticalStore((DateFormat('HH:mm').format(start)).toString()), style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: _ink)),
                           const SizedBox(height: 4),
                           Text(bookingVm.state.selectedStore?.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.slate500)),
                         ],
@@ -121,7 +123,7 @@ class BookingDoneStep extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: SolidButton(
-                label: 'Ver mis citas',
+                label: AppText.current.viewMyAppointments,
                 textStyle: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700),
                 onPressed: () => context.go('/p/appointments'),
               ),
@@ -129,7 +131,7 @@ class BookingDoneStep extends StatelessWidget {
             const SizedBox(height: 18),
             GestureDetector(
               onTap: () => context.go('/p/home'),
-              child: Text('Volver al inicio', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
+              child: Text(AppText.current.backToHome, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
             ),
           ],
         );

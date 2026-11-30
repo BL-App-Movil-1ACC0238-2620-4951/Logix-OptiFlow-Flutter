@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path;
@@ -33,6 +34,7 @@ class StoreMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final located = stores.where((s) => s.hasLocation).toList();
     final user = userLocation;
     final center = user != null
@@ -94,7 +96,7 @@ class StoreMap extends StatelessWidget {
           child: Container(
             color: AppColors.white.withValues(alpha: 0.8),
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-            child: Text('© OpenStreetMap contributors', style: AppFonts.inter(fontSize: 9, color: AppColors.slate600)),
+            child: Text(AppText.current.openstreetmapContributors, style: AppFonts.inter(fontSize: 9, color: AppColors.slate600)),
           ),
         ),
       ],

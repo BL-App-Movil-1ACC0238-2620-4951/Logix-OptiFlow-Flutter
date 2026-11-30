@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/features/clinical/domain/commerce.dart';
 import 'package:logix_optiflow/features/searchbooking/domain/staff_patient.dart';
@@ -23,9 +24,9 @@ class SaleFlow {
   bool get canSave => active && _loaded && !loading && !saving && loadError == null && sale != null && sale!.status != SaleStatus.closed;
   void _emit() { if (active) onChanged?.call(); }
   void dispose() { _disposed = true; onChanged = null; }
-  String _message(Object e) => e is ApiException ? e.message : 'No se pudo completar la venta. Intenta nuevamente.';
+  String _message(Object e) => e is ApiException ? e.message : AppText.current.theSaleCouldNotBeCompletedTryAgain;
   void _checkSale(Sale value) {
-    if (value.id != saleId || value.patientId != patientId || (sale != null && value.quotationId != sale!.quotationId)) throw ApiException('La venta recibida no corresponde al paciente o cotización solicitados.');
+    if (value.id != saleId || value.patientId != patientId || (sale != null && value.quotationId != sale!.quotationId)) throw ApiException(AppText.current.theReceivedSaleDoesNotMatchTheRequested);
   }
   Future<void> refresh() async {
     if (!active || loading || saving) return;
@@ -33,12 +34,12 @@ class SaleFlow {
     try {
       final profile = await repository.patient(patientId);
       if (!active) return;
-      if (profile.id != patientId) throw ApiException('No se encontró al paciente solicitado.');
+      if (profile.id != patientId) throw ApiException(AppText.current.theRequestedPatientWasNotFound);
       patient = profile;
       if (saleId == null) {
         final values = await repository.sales(patientId);
         if (!active) return;
-        if (values.any((s) => s.patientId != patientId)) throw ApiException('Las ventas recibidas no corresponden al paciente.');
+        if (values.any((s) => s.patientId != patientId)) throw ApiException(AppText.current.theReceivedSalesDoNotBelongToThis);
         sales = [...values]..sort((a, b) => a.status.index.compareTo(b.status.index));
       } else {
         await _readSale();
@@ -53,7 +54,7 @@ class SaleFlow {
     _checkSale(fresh); sale = fresh;
     final quote = await repository.quotation(fresh.quotationId);
     if (!active) return;
-    if (quote.id != fresh.quotationId || quote.currency != 'PEN' || quote.status != QuotationStatus.approved) throw ApiException('La cotización recibida no coincide con esta venta aprobada.');
+    if (quote.id != fresh.quotationId || quote.currency != 'PEN' || quote.status != QuotationStatus.approved) throw ApiException(AppText.current.theReceivedQuotationDoesNotMatchThisApproved);
     quotation = quote;
   }
   Future<void> payCashAndClose() => _finish(allowCash: true);
@@ -66,20 +67,20 @@ class SaleFlow {
       await _readSale();
       if (!active) return;
       if (sale!.status == SaleStatus.pendingPayment) {
-        if (!allowCash) throw ApiException('La venta todavía está pendiente de pago.');
+        if (!allowCash) throw ApiException(AppText.current.theSaleIsStillAwaitingPayment);
         final amount = quotation!.total;
-        if (!amount.isFinite || amount <= 0 || amount > 99999999.99) throw ApiException('El total no es válido para registrar un pago en efectivo.');
+        if (!amount.isFinite || amount <= 0 || amount > 99999999.99) throw ApiException(AppText.current.theTotalIsNotValidForACash);
         final paid = await repository.payCash(saleId!, amount);
         if (!active) return;
         _checkSale(paid);
-        if (paid.status != SaleStatus.paid && paid.status != SaleStatus.closed) throw ApiException('El servidor aún no confirmó el pago. Actualiza el estado antes de continuar.');
+        if (paid.status != SaleStatus.paid && paid.status != SaleStatus.closed) throw ApiException(AppText.current.theServerHasNotConfirmedThePaymentYet);
         sale = paid; _emit();
       }
       if (sale!.status == SaleStatus.paid) {
         final closed = await repository.close(saleId!);
         if (!active) return;
         _checkSale(closed);
-        if (closed.status != SaleStatus.closed) throw ApiException('El servidor aún no confirmó el cierre.');
+        if (closed.status != SaleStatus.closed) throw ApiException(AppText.current.theServerHasNotConfirmedTheClosureYet);
         sale = closed;
       }
       if (active && sale!.status == SaleStatus.closed) {

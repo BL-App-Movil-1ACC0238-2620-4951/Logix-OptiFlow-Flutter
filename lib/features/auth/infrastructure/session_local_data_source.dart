@@ -20,6 +20,7 @@ class SessionLocalDataSource {
   static const expiresAtKey = 'session_expires_at';
   static const opticalStoreIdKey = 'session_optical_store_id';
   static const controlRemindersKey = 'settings_control_reminders';
+  static const languageKey = 'settings_language';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -91,11 +92,12 @@ class SessionLocalDataSource {
 
   Future<AppSettings> readSettings() async {
     final prefs = await _prefs;
-    return AppSettings(controlReminders: prefs.getBool(controlRemindersKey) ?? false);
+    return AppSettings(controlReminders: prefs.getBool(controlRemindersKey) ?? false, languageTag: prefs.getString(languageKey) == 'es_419' ? 'es_419' : 'en_US');
   }
 
   Future<void> saveSettings(AppSettings settings) async {
     final prefs = await _prefs;
     await prefs.setBool(controlRemindersKey, settings.controlReminders);
+    await prefs.setString(languageKey, settings.languageTag);
   }
 }

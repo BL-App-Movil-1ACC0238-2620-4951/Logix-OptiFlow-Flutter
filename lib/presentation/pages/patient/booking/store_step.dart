@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -12,6 +13,7 @@ class BookingStoreStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bookingVm = getIt<BookingViewModel>();
     return ListenableBuilder(
       listenable: bookingVm,
@@ -21,7 +23,7 @@ class BookingStoreStep extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 10),
-              child: Text('Selecciona dónde quieres atenderte.', style: AppFonts.inter(fontSize: 14, color: AppColors.slate500)),
+              child: Text(AppText.current.chooseWhereYouWouldLikeToBeSeen, style: AppFonts.inter(fontSize: 14, color: AppColors.slate500)),
             ),
             const SizedBox(height: 20),
             if (bookingVm.state.loading && bookingVm.state.stores.isEmpty)
@@ -34,11 +36,11 @@ class BookingStoreStep extends StatelessWidget {
               const SizedBox(height: 4),
               Text(bookingVm.state.error!, style: AppFonts.inter(fontSize: 13, color: AppColors.errorRed)),
               if (bookingVm.state.stores.isEmpty)
-                TextButton(onPressed: bookingVm.state.loading ? null : () => bookingVm.prepareBooking(null, rescheduleId: bookingVm.state.reschedulingId), child: const Text('Reintentar')),
+                TextButton(onPressed: bookingVm.state.loading ? null : () => bookingVm.prepareBooking(null, rescheduleId: bookingVm.state.reschedulingId), child:  Text(AppText.current.retry)),
             ],
             const SizedBox(height: 8),
             SolidButton(
-              label: 'Continuar',
+              label: AppText.current.continueLabel,
               loading: bookingVm.state.loading,
               onPressed: bookingVm.state.stores.isEmpty ? null : bookingVm.continueFromStore,
             ),
@@ -56,6 +58,7 @@ class _StoreChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final store = getIt<BookingViewModel>().state.stores[index];
     return AppCard(
       onTap: () => getIt<BookingViewModel>().selectStore(index),

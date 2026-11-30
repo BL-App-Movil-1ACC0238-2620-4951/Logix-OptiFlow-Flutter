@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/features/clinical/domain/clinical_record.dart';
 import 'package:logix_optiflow/features/clinical/domain/commerce.dart';
@@ -35,13 +36,13 @@ class QuoteFlow {
   void _emit() { if (active) onChanged?.call(); }
   void changed() { if (!saving) { error = null; _emit(); } }
   void dispose() { _disposed = true; onChanged = null; }
-  String _message(Object e) => e is ApiException ? e.message : e is FormatException ? e.message.toString() : 'No se pudo completar la cotización. Intenta nuevamente.';
+  String _message(Object e) => e is ApiException ? e.message : e is FormatException ? e.message.toString() : AppText.current.theQuotationCouldNotBeCompletedTryAgain;
 
   void _checkQuote(Quotation value, {String? id}) {
-    if (value.recordId != record?.id || (id != null && value.id != id) || value.currency != 'PEN') throw ApiException('La cotización recibida no corresponde a esta receta o moneda.');
+    if (value.recordId != record?.id || (id != null && value.id != id) || value.currency != 'PEN') throw ApiException(AppText.current.theReceivedQuotationDoesNotMatchThisPrescription);
   }
   void _checkSale(Sale value, String quotationId) {
-    if (value.patientId != patientId || value.quotationId != quotationId) throw ApiException('La venta recibida no corresponde a este paciente y cotización.');
+    if (value.patientId != patientId || value.quotationId != quotationId) throw ApiException(AppText.current.theReceivedSaleDoesNotMatchThisPatient);
   }
   Quotation? _current(List<Quotation> values) {
     for (final value in values) { _checkQuote(value); }
@@ -53,14 +54,14 @@ class QuoteFlow {
     try {
       final profile = await repository.patient(patientId);
       if (!active) return;
-      if (profile.id != patientId) throw ApiException('No se encontró al paciente solicitado.');
+      if (profile.id != patientId) throw ApiException(AppText.current.theRequestedPatientWasNotFound);
       patient = profile;
       final records = await repository.records(patientId);
       if (!active) return;
-      if (records.any((r) => r.patientId != patientId)) throw ApiException('Las fichas recibidas no corresponden al paciente.');
+      if (records.any((r) => r.patientId != patientId)) throw ApiException(AppText.current.theReceivedRecordsDoNotBelongToThis);
       final prescribed = records.where((r) => r.prescription != null && r.id?.isNotEmpty == true).toList()..sort((a, b) => (b.examinationDate ?? DateTime.utc(1970)).compareTo(a.examinationDate ?? DateTime.utc(1970)));
       record = prescribed.firstOrNull;
-      if (record == null) throw ApiException('El paciente todavía no tiene receta. Primero debe pasar por la atención clínica.');
+      if (record == null) throw ApiException(AppText.current.thePatientHasNoPrescriptionYetCompleteThe);
       final values = await repository.quotations(record!.id!);
       if (!active) return;
       quotation = _current(values);
@@ -69,7 +70,7 @@ class QuoteFlow {
       if (quotation != null) {
         final sales = await repository.sales(patientId);
         if (!active) return;
-        if (sales.any((s) => s.patientId != patientId)) throw ApiException('Las ventas recibidas no corresponden al paciente.');
+        if (sales.any((s) => s.patientId != patientId)) throw ApiException(AppText.current.theReceivedSalesDoNotBelongToThis);
         sale = sales.where((s) => s.quotationId == quotation!.id).firstOrNull;
       }
       try {
@@ -82,10 +83,10 @@ class QuoteFlow {
         try {
           final inventory = await repository.stock(storeId!);
           if (!active) return;
-          if (inventory.opticalStoreId != storeId) throw ApiException('El stock no corresponde a tu óptica.');
+          if (inventory.opticalStoreId != storeId) throw ApiException(AppText.current.thisStockDoesNotBelongToYourOptical);
           stock = {for (final level in inventory.stocks) level.sku: level.quantity};
         } catch (e) { if (!active) return; stockWarning = _message(e); }
-      } else { stockWarning = 'Tu cuenta no tiene una óptica asignada para consultar stock.'; }
+      } else { stockWarning = AppText.current.yourAccountHasNoAssignedOpticalStoreFor; }
       final suggested = record!.prescription?.treatment?.toLowerCase() ?? '';
       treatments = treatmentOptions.where((o) => suggested.contains(o.name.toLowerCase())).map((o) => o.name).toSet();
       _loaded = true;
@@ -96,7 +97,7 @@ class QuoteFlow {
   void selectFrame(String sku) {
     if (!editable) return;
     if (!frames.any((f) => f.sku == sku)) return;
-    if (stock[sku] == 0) { error = 'Esa montura no tiene stock en esta óptica.'; _emit(); return; }
+    if (stock[sku] == 0) { error = AppText.current.thisFrameIsOutOfStockAtThis; _emit(); return; }
     frameSku = frameSku == sku ? null : sku; changed();
   }
   void selectLens(int index) {
@@ -109,17 +110,17 @@ class QuoteFlow {
     treatments.contains(name) ? treatments.remove(name) : treatments.add(name); changed();
   }
   List<QuotationItem> get draftItems => [
-    if (selectedFrame case final frame?) QuotationItem(type: 'FRAME', sku: frame.sku, description: 'Montura ${frame.name}', unitPrice: frame.price),
-    if (lensIndex != null && commerceAmount(lensPrice) != null) QuotationItem(type: 'LENS', description: 'Lentes ${lensOptions[lensIndex!].name}', unitPrice: commerceAmount(lensPrice)!),
+    if (selectedFrame case final frame?) QuotationItem(type: 'FRAME', sku: frame.sku, description: AppText.current.frame2((frame.name).toString()), unitPrice: frame.price),
+    if (lensIndex != null && commerceAmount(lensPrice) != null) QuotationItem(type: 'LENS', description: AppText.current.lenses2((lensOptions[lensIndex!].name).toString()), unitPrice: commerceAmount(lensPrice)!),
     for (final option in treatmentOptions.where((o) => treatments.contains(o.name))) QuotationItem(type: 'TREATMENT', description: option.name, unitPrice: option.price),
   ];
 
   Future<void> generate() async {
     if (!editable) return;
-    if (lensIndex != null && commerceAmount(lensPrice) == null) { error = 'Escribe un precio válido para los lentes, con hasta dos decimales.'; _emit(); return; }
+    if (lensIndex != null && commerceAmount(lensPrice) == null) { error = AppText.current.enterAValidLensPriceWithUpTo; _emit(); return; }
     final items = draftItems;
-    if (items.isEmpty) { error = 'Elige al menos una montura, un lente o un tratamiento.'; _emit(); return; }
-    if (items.any((i) => !i.unitPrice.isFinite || i.unitPrice < 0 || i.unitPrice > 99999999.99 || i.description.length > 255)) { error = 'Revisa los precios y descripciones de los productos.'; _emit(); return; }
+    if (items.isEmpty) { error = AppText.current.chooseAtLeastOneFrameLensOrTreatment; _emit(); return; }
+    if (items.any((i) => !i.unitPrice.isFinite || i.unitPrice < 0 || i.unitPrice > 99999999.99 || i.description.length > 255)) { error = AppText.current.checkTheProductPricesAndDescriptions; _emit(); return; }
     await _save(() async {
       // Re-read before POST: a lost acknowledgement must not create another draft.
       final existing = await repository.quotations(record!.id!);
@@ -131,8 +132,8 @@ class QuoteFlow {
     final quote = quotation;
     if (!canSave || quote?.status != QuotationStatus.draft) return;
     final value = commerceAmount(discountValue);
-    if (value == null || value <= 0 || (discountIsPercentage ? value > 100 : value > quote!.subtotal)) { error = discountIsPercentage ? 'Escribe un descuento mayor que cero y de hasta 100 %.' : 'El descuento debe ser mayor que cero y no superar el subtotal.'; _emit(); return; }
-    if (discountReason.trim().length > 255) { error = 'El motivo admite hasta 255 caracteres.'; _emit(); return; }
+    if (value == null || value <= 0 || (discountIsPercentage ? value > 100 : value > quote!.subtotal)) { error = discountIsPercentage ? AppText.current.enterADiscountGreaterThanZeroAndUp : AppText.current.theDiscountMustBeGreaterThanZeroAnd; _emit(); return; }
+    if (discountReason.trim().length > 255) { error = AppText.current.theReasonCanContainUpTo255Characters; _emit(); return; }
     await _save(() => repository.discount(quote.id, discountIsPercentage ? 'PERCENTAGE' : 'FIXED_AMOUNT', value, discountReason.trim().isEmpty ? null : discountReason.trim()), expectedId: quote!.id);
   }
   Future<void> approve() async {
@@ -144,7 +145,7 @@ class QuoteFlow {
     final quote = quotation;
     if (!canSave || quote?.status != QuotationStatus.draft) return;
     final reason = rejectReason.trim();
-    if (reason.isEmpty || reason.length > 255) { error = 'Escribe un motivo del rechazo de hasta 255 caracteres.'; _emit(); return; }
+    if (reason.isEmpty || reason.length > 255) { error = AppText.current.enterARejectionReasonOfUpTo255; _emit(); return; }
     await _save(() => repository.updateQuotation(quote.id, QuotationStatus.rejected, reason: reason), expectedId: quote!.id);
   }
   Future<void> _save(Future<Quotation?> Function() call, {String? expectedId}) async {
@@ -175,7 +176,7 @@ class QuoteFlow {
     try {
       final existing = await repository.sales(patientId);
       if (!active) return null;
-      if (existing.any((s) => s.patientId != patientId)) throw ApiException('Las ventas no corresponden al paciente.');
+      if (existing.any((s) => s.patientId != patientId)) throw ApiException(AppText.current.theSalesDoNotBelongToThisPatient);
       var result = existing.where((s) => s.quotationId == quote!.id).firstOrNull;
       if (result == null) {
         try { result = await repository.register(quote!.id); }

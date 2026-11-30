@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -64,14 +65,14 @@ class SuppliersViewModel extends ChangeNotifier {
       final list = await getSuppliersUseCase.execute();
       _emit(_state.copyWith(loading: false, suppliers: list));
     } catch (e) {
-      _emit(_state.copyWith(loading: false, error: () => _message(e, 'No se pudieron cargar los proveedores.')));
+      _emit(_state.copyWith(loading: false, error: () => _message(e, AppText.current.suppliersCouldNotBeLoaded)));
     }
   }
 
   /// Registra el proveedor; devuelve true si se guardó, para que la pantalla limpie el formulario.
   Future<bool> register(String name, String contact) async {
     if (name.trim().isEmpty) {
-      _emit(_state.copyWith(error: () => 'Escribe el nombre del proveedor.'));
+      _emit(_state.copyWith(error: () => AppText.current.enterTheSupplierSName));
       return false;
     }
     if (_state.saving) return false;
@@ -79,10 +80,10 @@ class SuppliersViewModel extends ChangeNotifier {
     try {
       final added = await registerSupplierUseCase.execute(name.trim(), contact.trim().isEmpty ? null : contact.trim());
       final suppliers = [..._state.suppliers, added]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-      _emit(_state.copyWith(saving: false, suppliers: suppliers, message: () => 'Proveedor ${added.name} registrado.'));
+      _emit(_state.copyWith(saving: false, suppliers: suppliers, message: () => AppText.current.supplierRegistered((added.name).toString())));
       return true;
     } catch (e) {
-      _emit(_state.copyWith(saving: false, error: () => _message(e, 'No se pudo registrar el proveedor.')));
+      _emit(_state.copyWith(saving: false, error: () => _message(e, AppText.current.theSupplierCouldNotBeRegistered)));
       return false;
     }
   }

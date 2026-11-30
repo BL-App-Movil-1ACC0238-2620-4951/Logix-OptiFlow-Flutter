@@ -7,7 +7,8 @@ import 'package:logix_optiflow/core/push/push_messaging.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('es');
+  await initializeDateFormatting('en_US');
+  await initializeDateFormatting('es_419');
   await setupDependencies();
   await getIt<PushMessaging>().init();
   runApp(const OptiFlowApp());

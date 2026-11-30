@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +36,7 @@ class _NewPatientScreenState extends State<NewPatientScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final patientsVm = getIt<StaffPatientsViewModel>();
     return ListenableBuilder(
       listenable: patientsVm,
@@ -43,7 +45,7 @@ class _NewPatientScreenState extends State<NewPatientScreen> {
         void back() { if (!busy) { context.canPop() ? context.pop() : context.go('/s/patients'); } }
         return StaffScaffold(
           tab: null, showBottomBar: false,
-          topBar: StaffTopBar(title: 'Nuevo Cliente', onBack: back),
+          topBar: StaffTopBar(title: AppText.current.newPatient, onBack: back),
           body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
             StaffHero(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
@@ -51,32 +53,32 @@ class _NewPatientScreenState extends State<NewPatientScreen> {
                 const StaffIconTile(LucideIcons.fileText, size: 36, background: AppColors.white, radius: 10),
                 const SizedBox(width: 14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('FICHA DIGITAL', style: AppFonts.inter(fontSize: 9, color: _accentLight, letterSpacing: 1)),
+                  Text(AppText.current.digitalRecord, style: AppFonts.inter(fontSize: 9, color: _accentLight, letterSpacing: 1)),
                   const SizedBox(height: 6),
-                  Text('Registro rápido de paciente', style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
+                  Text(AppText.current.quickPatientRegistration, style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
                   const SizedBox(height: 6),
-                  Text('El paciente podrá entrar a la app con su correo y su DNI como contraseña.', style: AppFonts.inter(fontSize: 9, color: AppColors.white.withValues(alpha: 0.85))),
+                  Text(AppText.current.thePatientCanSignInWithTheirEmail, style: AppFonts.inter(fontSize: 9, color: AppColors.white.withValues(alpha: 0.85))),
                 ])),
               ]),
             ),
             const SizedBox(height: 18),
-            const StaffLabel('Nombre completo'),
+             StaffLabel(AppText.current.fullName),
             const SizedBox(height: 10),
-            StaffInput(controller: name, enabled: !busy, placeholder: 'Camila Paz Morales', icon: LucideIcons.user, inputFormatters: [LengthLimitingTextInputFormatter(80)]),
+            StaffInput(controller: name, enabled: !busy, placeholder: AppText.current.camilaPazMorales, icon: LucideIcons.user, inputFormatters: [LengthLimitingTextInputFormatter(80)]),
             const SizedBox(height: 20),
-            const StaffLabel('Correo electrónico'),
+             StaffLabel(AppText.current.emailAddress),
             const SizedBox(height: 10),
             StaffInput(controller: email, enabled: !busy, placeholder: 'camila@correo.com', icon: LucideIcons.mail, keyboardType: TextInputType.emailAddress, inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))]),
             const SizedBox(height: 20),
-            const StaffLabel('Teléfono móvil'),
+             StaffLabel(AppText.current.mobilePhone),
             const SizedBox(height: 10),
             StaffInput(controller: phone, enabled: !busy, placeholder: '987 654 321', icon: LucideIcons.phone, keyboardType: TextInputType.phone, inputFormatters: [LengthLimitingTextInputFormatter(20)]),
             const SizedBox(height: 20),
-            const StaffLabel('DNI', trailing: 'Será su contraseña temporal'),
+             StaffLabel('DNI', trailing: AppText.current.thisWillBeTheirTemporaryPassword),
             const SizedBox(height: 10),
             StaffInput(controller: dni, enabled: !busy, placeholder: '45879632', icon: LucideIcons.creditCard, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)]),
             const SizedBox(height: 20),
-            const StaffLabel('Fecha de nacimiento', trailing: 'Opcional · dd/mm/aaaa'),
+             StaffLabel(AppText.current.dateOfBirth, trailing: AppText.current.optionalDdMmYyyy),
             const SizedBox(height: 10),
             StaffInput(controller: birth, enabled: !busy, placeholder: '24/05/1990', icon: LucideIcons.calendar, keyboardType: TextInputType.datetime, inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')), LengthLimitingTextInputFormatter(10)]),
             if (patientsVm.state.saveError != null) ...[
@@ -84,17 +86,17 @@ class _NewPatientScreenState extends State<NewPatientScreen> {
               ErrorBanner(patientsVm.state.saveError),
             ],
             const SizedBox(height: 28),
-            StaffButton(label: busy ? 'Guardando...' : 'Guardar paciente', icon: LucideIcons.check, onPressed: busy ? null : () async {
+            StaffButton(label: busy ? AppText.current.saving : AppText.current.savePatient, icon: LucideIcons.check, onPressed: busy ? null : () async {
               final id = await patientsVm.registerStaffPatient(name: name.text, email: email.text, phone: phone.text, dni: dni.text, birthDate: birth.text);
               if (!context.mounted || id == null) return;
-              showAppMessage(context, 'Paciente registrado');
+              showAppMessage(context, AppText.current.registeredPatient);
               context.replace('/s/patient/${Uri.encodeComponent(id)}');
             }),
             const SizedBox(height: 14),
             Center(
               child: GestureDetector(
                 onTap: back,
-                child: Text('Cancelar', style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffAccent)),
+                child: Text(AppText.current.cancel, style: AppFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.staffAccent)),
               ),
             ),
           ]),
@@ -123,6 +125,7 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final agendaVm = getIt<AgendaViewModel>();
     final patientsVm = getIt<StaffPatientsViewModel>();
     return ListenableBuilder(
@@ -134,7 +137,7 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
         final busy = agendaVm.state.bookingSaving;
         return StaffScaffold(
           tab: null, showBottomBar: false,
-          topBar: StaffTopBar(title: 'Nueva cita', onBack: () { if (!busy) { context.canPop() ? context.pop() : context.go('/s/agenda'); } }),
+          topBar: StaffTopBar(title: AppText.current.newAppointment, onBack: () { if (!busy) { context.canPop() ? context.pop() : context.go('/s/agenda'); } }),
           body: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
             StaffHero(
               radius: 20,
@@ -143,17 +146,17 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                 const StaffIconTile(LucideIcons.calendar, size: 36, background: AppColors.white, radius: 10),
                 const SizedBox(width: 14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('AGENDAMIENTO · PASO ÚNICO', style: AppFonts.inter(fontSize: 9, color: _accentLight, letterSpacing: 1)),
+                  Text(AppText.current.bookingSingleStep, style: AppFonts.inter(fontSize: 9, color: _accentLight, letterSpacing: 1)),
                   const SizedBox(height: 4),
-                  Text('Datos de la cita', style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
+                  Text(AppText.current.appointmentDetails, style: AppFonts.inter(fontSize: 18, color: AppColors.white)),
                 ])),
               ]),
             ),
             const SizedBox(height: 18),
-            const StaffLabel('Paciente', trailing: 'Registrado en OptiFlow'),
+             StaffLabel(AppText.current.patient, trailing: AppText.current.registeredInOptiflow),
             const SizedBox(height: 8),
             StaffSelect(
-              text: patient?.fullName ?? 'Elegir paciente',
+              text: patient?.fullName ?? AppText.current.choosePatient,
               icon: patient == null ? LucideIcons.user : null,
               leading: patient == null ? null : StaffInitials(patient.initials, size: 28, fontSize: 9),
               onTap: () { if (!busy) setState(() => choosingPatient = !choosingPatient); },
@@ -162,11 +165,11 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
               const SizedBox(height: 8),
               if (patientsVm.state.error != null) ...[
                 ErrorBanner(patientsVm.state.error),
-                TextButton(onPressed: patientsVm.refreshStaffPatients, child: const Text('Reintentar')),
+                TextButton(onPressed: patientsVm.refreshStaffPatients, child:  Text(AppText.current.retry)),
               ] else if (patientsVm.state.loading && patientsVm.state.patients.isEmpty)
-                const _EmptyCard('Cargando pacientes...')
+                 _EmptyCard(AppText.current.loadingPatients)
               else if (patientsVm.state.patients.isEmpty)
-                const _EmptyCard('Todavía no hay pacientes registrados.')
+                 _EmptyCard(AppText.current.noPatientsHaveBeenRegisteredYet)
               else
                 AppCard(
                   radius: 18,
@@ -192,20 +195,20 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                 ),
             ],
             const SizedBox(height: 22),
-            const StaffSectionTitle('Fecha', action: 'Turnos libres de tu óptica'),
+             StaffSectionTitle(AppText.current.date, action: AppText.current.availableSlotsAtYourOpticalStore),
             const SizedBox(height: 12),
             if (agendaVm.state.bookingLoading)
-              const _EmptyCard('Cargando horarios...')
+               _EmptyCard(AppText.current.loadingAvailableTimes)
             else if (days.isEmpty)
-              const _EmptyCard('No hay turnos libres. El administrador puede abrirlos en Más > Horarios de atención.')
+               _EmptyCard(AppText.current.thereAreNoAvailableSlotsTheAdministratorCan)
             else ...[
               _ChoiceGrid(
-                labels: [for (final day in days) DateFormat('EEE d MMM', 'es').format(day)],
+                labels: [for (final day in days) DateFormat('EEE d MMM', AppText.localeName).format(day)],
                 selected: days.indexWhere((day) => day == agendaVm.state.bookingDay),
                 onSelect: (i) { if (!busy) agendaVm.selectStaffBooking(day: days[i]); },
               ),
               const SizedBox(height: 12),
-              const StaffSectionTitle('Hora', action: 'Selecciona horario'),
+               StaffSectionTitle(AppText.current.time, action: AppText.current.selectTime),
               const SizedBox(height: 12),
               _ChoiceGrid(
                 labels: [for (final slot in slots) DateFormat('HH:mm').format(StoreTime.clock(slot.start))],
@@ -216,13 +219,13 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
             if (agendaVm.state.bookingError != null) ...[
               const SizedBox(height: 8),
               Text(agendaVm.state.bookingError!, style: AppFonts.inter(fontSize: 12, color: const Color(0xFFDC2626))),
-              TextButton(onPressed: busy ? null : agendaVm.reloadStaffBookingSlots, child: const Text('Actualizar horarios')),
+              TextButton(onPressed: busy ? null : agendaVm.reloadStaffBookingSlots, child:  Text(AppText.current.refreshAvailability)),
             ],
             const SizedBox(height: 14),
-            StaffButton(label: busy ? 'Agendando...' : 'Confirmar cita', icon: LucideIcons.check, onPressed: busy || agendaVm.state.bookingLoading ? null : () async {
+            StaffButton(label: busy ? AppText.current.booking : AppText.current.confirmAppointment, icon: LucideIcons.check, onPressed: busy || agendaVm.state.bookingLoading ? null : () async {
               final booked = await agendaVm.confirmStaffBooking();
               if (!context.mounted || !booked) return;
-              showAppMessage(context, 'Cita agendada.');
+              showAppMessage(context, AppText.current.appointmentBooked);
               if (context.canPop()) { context.pop(); } else { context.go('/s/agenda'); }
             }),
           ]),
@@ -241,6 +244,7 @@ class _ChoiceGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Column(children: [
       for (var row = 0; row < labels.length; row += 3)
         Padding(
@@ -278,6 +282,7 @@ class _EmptyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(radius: 18, borderColor: AppColors.staffBorder, child: Text(text, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)));
   }
 }
@@ -307,6 +312,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final productionVm = getIt<ProductionViewModel>();
     return ListenableBuilder(
       listenable: productionVm,
@@ -316,7 +322,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
         return StaffScaffold(
           tab: null,
           showBottomBar: false,
-          topBar: StaffTopBar(title: 'Producción', onBack: () => context.canPop() ? context.pop() : context.go('/s/home')),
+          topBar: StaffTopBar(title: AppText.current.production, onBack: () => context.canPop() ? context.pop() : context.go('/s/home')),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
             children: [
@@ -345,9 +351,9 @@ class _ProductionScreenState extends State<ProductionScreen> {
               else if (productionVm.state.error != null && orders.isEmpty)
                 Column(children: [
                   Text(productionVm.state.error!, style: AppFonts.inter(fontSize: 13, color: AppColors.slate400)),
-                  TextButton(onPressed: productionVm.refreshStaffOrders, child: const Text('Reintentar')),
+                  TextButton(onPressed: productionVm.refreshStaffOrders, child:  Text(AppText.current.retry)),
                 ])
-              else if (visible.isEmpty) Text('No hay órdenes en esta etapa.', style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
+              else if (visible.isEmpty) Text(AppText.current.thereAreNoOrdersAtThisStage, style: AppFonts.inter(fontSize: 12, color: AppColors.slate400)),
               for (final order in visible) ...[
                 _OrderCard(order, stage.label, onTap: () async {
                   await context.push('/s/work-order/${order.id}');
@@ -357,7 +363,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
               ],
               if (orders.isNotEmpty || (!productionVm.state.loading && productionVm.state.error == null)) ...[
                 const SizedBox(height: 6),
-                Text('Órdenes sincronizadas con el backend.', style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
+                Text(AppText.current.ordersSynchronizedWithTheBackend, style: AppFonts.inter(fontSize: 10, color: AppColors.slate400)),
               ],
             ],
           ),
@@ -377,6 +383,7 @@ class _StageChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final bg = selected ? const Color(0xFF1E3D79) : (muted ? const Color(0xFFAAB6DD) : AppColors.white);
     final fg = selected ? AppColors.white : AppColors.staffHeader;
     return GestureDetector(
@@ -411,6 +418,7 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       onTap: onTap,
       radius: 18,
@@ -421,7 +429,7 @@ class _OrderCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              order.needsAttention ? const StaffPill('Requiere atención', icon: LucideIcons.bell) : StaffPill(stageLabel, icon: LucideIcons.clock),
+              order.needsAttention ?  StaffPill(AppText.current.needsAttention, icon: LucideIcons.bell) : StaffPill(stageLabel, icon: LucideIcons.clock),
               const Spacer(),
               Text(order.code, style: AppFonts.inter(fontSize: 9, color: AppColors.staffInk)),
             ],

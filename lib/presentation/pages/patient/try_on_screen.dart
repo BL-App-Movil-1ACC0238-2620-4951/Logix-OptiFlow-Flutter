@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -57,6 +58,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -110,8 +112,8 @@ class _TryOnScreenState extends State<TryOnScreen> {
                                   padding: const EdgeInsets.all(32),
                                   child: Text(
                                     _noCamera
-                                        ? 'Este dispositivo no tiene cámara, así que el probador virtual no está disponible.'
-                                        : 'Toca aquí para permitir la cámara (o actívala en Ajustes).',
+                                        ? AppText.current.thisDeviceHasNoCameraSoVirtualTry
+                                        : AppText.current.tapHereToAllowCameraAccessOrEnable,
                                     textAlign: TextAlign.center,
                                     style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.white),
                                   ),
@@ -131,9 +133,9 @@ class _TryOnScreenState extends State<TryOnScreen> {
                                         child: Column(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            Text('Prueba virtual', style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.white)),
+                                            Text(AppText.current.virtualTryOn2, style: AppFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.white)),
                                             Text(
-                                              '${frame.name} · Cámara AR',
+                                              AppText.current.arCamera((frame.name).toString()),
                                               style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.white.withValues(alpha: 0.7)),
                                             ),
                                           ],
@@ -159,10 +161,10 @@ class _TryOnScreenState extends State<TryOnScreen> {
                                         const SizedBox(width: 7),
                                         Text(
                                           eyes != null
-                                              ? 'Rostro detectado'
+                                              ? AppText.current.faceDetected
                                               : _detectorFailed
-                                                  ? 'No se pudo activar la detección de rostro'
-                                                  : 'Buscando tu rostro…',
+                                                  ? AppText.current.faceDetectionCouldNotBeEnabled
+                                                  : AppText.current.lookingForYourFace,
                                           style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.white),
                                         ),
                                       ],
@@ -184,7 +186,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                                     const Icon(LucideIcons.eye, size: 14, color: AppColors.white),
                                     const SizedBox(width: 8),
                                     Text(
-                                      'Mira de frente y mantén el rostro dentro de la guía',
+                                      AppText.current.lookStraightAheadAndKeepYourFaceInside,
                                       style: AppFonts.plusJakartaSans(fontSize: 11, color: AppColors.white),
                                     ),
                                   ],
@@ -223,7 +225,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('PROBANDO AHORA', style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                                  Text(AppText.current.tryingOnNow, style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.electric)),
                                   Text(
                                     frame.name,
                                     maxLines: 1,
@@ -242,7 +244,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                                 decoration: BoxDecoration(color: AppColors.skyTint, borderRadius: BorderRadius.circular(10)),
-                                child: Text('Ver stock', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                                child: Text(AppText.current.viewStock, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
                               ),
                             ),
                           ],
@@ -269,19 +271,7 @@ class _CameraButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: const Color(0x33000000),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0x33FFFFFF)),
-          ),
-          child: Icon(icon, size: 20, color: AppColors.white),
-        ),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return GestureDetector(onTap: onTap, child: Container(width: 40, height: 40, decoration: BoxDecoration(color: const Color(0x33000000), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0x33FFFFFF))), child: Icon(icon, size: 20, color: AppColors.white))); }
 }
 
 /// Píldora oscura semitransparente sobre la cámara.
@@ -292,15 +282,7 @@ class _GlassPill extends StatelessWidget {
   final double vertical;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
-        decoration: BoxDecoration(
-          color: const Color(0x40000000),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: const Color(0x33FFFFFF)),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: children),
-      );
+  Widget build(BuildContext context) { AppText.watch(context); return Container(padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical), decoration: BoxDecoration(color: const Color(0x40000000), borderRadius: BorderRadius.circular(999), border: Border.all(color: const Color(0x33FFFFFF))), child: Row(mainAxisSize: MainAxisSize.min, children: children)); }
 }
 
 /// Guía de rostro (rejilla y óvalo punteado) mientras no se detecta una cara.

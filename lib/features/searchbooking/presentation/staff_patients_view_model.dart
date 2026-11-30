@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
@@ -101,10 +102,10 @@ class StaffPatientsViewModel extends ChangeNotifier {
         final count = await getPatientsWithRecordsUseCase.execute();
         if (active()) _state = _state.copyWith(patientsWithRecords: () => count);
       } catch (e) {
-        if (active()) _state = _state.copyWith(summaryError: () => _message(e, 'No se pudo cargar el resumen clínico.'));
+        if (active()) _state = _state.copyWith(summaryError: () => _message(e, AppText.current.theClinicalSummaryCouldNotBeLoaded));
       }
     } catch (e) {
-      if (active()) _state = _state.copyWith(error: () => _message(e, 'No se pudieron cargar los pacientes.'));
+      if (active()) _state = _state.copyWith(error: () => _message(e, AppText.current.patientsCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(loading: false));
     }
@@ -115,12 +116,12 @@ class StaffPatientsViewModel extends ChangeNotifier {
     final current = _current;
     final birth = birthDate.trim().isEmpty ? null : StoreTime.parseBirthDate(birthDate);
     String? error;
-    if (!session.canOpen('/s/patients/new')) { error = 'Tu cuenta no puede registrar pacientes.'; }
-    else if (name.trim().length < 2 || name.trim().length > 80) { error = 'Ingresa el nombre del paciente (2 a 80 caracteres).'; }
-    else if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email.trim())) { error = 'Ingresa un correo válido.'; }
-    else if (phone.trim().isEmpty) { error = 'Ingresa el teléfono del paciente.'; }
-    else if (!RegExp(r'^\d{8}$').hasMatch(dni)) { error = 'El DNI debe tener 8 dígitos.'; }
-    else if (birthDate.trim().isNotEmpty && birth == null) { error = 'La fecha de nacimiento no es válida.'; }
+    if (!session.canOpen('/s/patients/new')) { error = AppText.current.yourAccountCannotRegisterPatients; }
+    else if (name.trim().length < 2 || name.trim().length > 80) { error = AppText.current.enterThePatientSName2To80; }
+    else if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email.trim())) { error = AppText.current.enterAValidEmailAddress2; }
+    else if (phone.trim().isEmpty) { error = AppText.current.enterThePatientSPhoneNumber; }
+    else if (!RegExp(r'^\d{8}$').hasMatch(dni)) { error = AppText.current.theDniMustContain8Digits; }
+    else if (birthDate.trim().isNotEmpty && birth == null) { error = AppText.current.theDateOfBirthIsInvalid; }
     if (error != null) {
       _emit(_state.copyWith(saveError: () => error));
       return null;
@@ -137,7 +138,7 @@ class StaffPatientsViewModel extends ChangeNotifier {
       );
       return patient.id;
     } catch (e) {
-      if (identical(current, _current)) _state = _state.copyWith(saveError: () => _message(e, 'No se pudo registrar al paciente.'));
+      if (identical(current, _current)) _state = _state.copyWith(saveError: () => _message(e, AppText.current.thePatientCouldNotBeRegistered));
       return null;
     } finally {
       if (identical(current, _current)) _emit(_state.copyWith(saving: false));
@@ -167,15 +168,15 @@ class StaffPatientsViewModel extends ChangeNotifier {
       final errors = <String, String>{};
       var next = _state.copyWith(patientsById: {..._state.patientsById, id: patient});
       if (responses[1] is List<ClinicalRecord>) { next = next.copyWith(recordClinical: {...next.recordClinical, id: responses[1] as List<ClinicalRecord>}); }
-      else { errors['clinical'] = _message(responses[1], 'No se pudo cargar la receta.'); }
+      else { errors['clinical'] = _message(responses[1], AppText.current.thePrescriptionCouldNotBeLoaded); }
       if (responses[2] is List<Appointment>) { next = next.copyWith(recordAppointments: {...next.recordAppointments, id: responses[2] as List<Appointment>}); }
-      else { errors['appointments'] = _message(responses[2], 'No se pudieron cargar las citas.'); }
+      else { errors['appointments'] = _message(responses[2], AppText.current.appointmentsCouldNotBeLoaded); }
       if (responses[3] is List<StaffOrder>) {
         next = next.copyWith(recordOrders: {...next.recordOrders, id: (responses[3] as List<StaffOrder>).where((o) => o.patientId == id).toList()});
-      } else { errors['orders'] = _message(responses[3], 'No se pudieron cargar las órdenes.'); }
+      } else { errors['orders'] = _message(responses[3], AppText.current.ordersCouldNotBeLoaded); }
       _state = next.copyWith(recordSectionErrors: {...next.recordSectionErrors, id: errors});
     } catch (e) {
-      if (active()) _state = _state.copyWith(recordErrors: {..._state.recordErrors, id: _message(e, 'No se encontró al paciente.')});
+      if (active()) _state = _state.copyWith(recordErrors: {..._state.recordErrors, id: _message(e, AppText.current.thePatientWasNotFound)});
     } finally {
       if (active()) _emit(_state.copyWith(recordLoading: {..._state.recordLoading}..remove(id)));
     }
@@ -191,7 +192,7 @@ class StaffPatientsViewModel extends ChangeNotifier {
       if (identical(current, _current)) await loadStaffRecord(patientId);
       return null;
     } catch (e) {
-      return _message(e, 'No se pudo cancelar la cita.');
+      return _message(e, AppText.current.theAppointmentCouldNotBeCanceled);
     } finally {
       if (identical(current, _current)) _emit(_state.copyWith(cancelling: false));
     }
@@ -217,7 +218,7 @@ class StaffPatientsViewModel extends ChangeNotifier {
         for (var i = 0; i < sales.length; i++)
           StaffOpenSale(
             id: sales[i].id,
-            statusLabel: sales[i].status == SaleStatus.paid ? 'Pagada · por cerrar' : 'Pendiente de pago',
+            statusLabel: sales[i].status == SaleStatus.paid ? AppText.current.paidAwaitingClosure : AppText.current.awaitingPayment,
             detail: _saleDetail(sales[i], totals[i]),
           ),
       ];
@@ -230,9 +231,9 @@ class StaffPatientsViewModel extends ChangeNotifier {
   String _saleDetail(Sale sale, num? total) {
     final date = sale.paidAt ?? sale.closedAt ?? sale.issuedAt;
     final parts = [
-      if (date != null) DateFormat('d MMM yyyy', 'es').format(StoreTime.clock(date)),
+      if (date != null) DateFormat('d MMM yyyy', AppText.localeName).format(StoreTime.clock(date)),
       if (total != null) soles(total),
     ];
-    return parts.isEmpty ? 'Venta registrada' : parts.join(' · ');
+    return parts.isEmpty ? AppText.current.saleRecorded : parts.join(' · ');
   }
 }

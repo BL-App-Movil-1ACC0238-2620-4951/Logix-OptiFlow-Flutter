@@ -110,7 +110,7 @@ void main() {
             phone: '',
             password: 'password123',
             terms: true),
-        contains('administrador'));
+        contains('administrator'));
     app.dispose();
   });
 }

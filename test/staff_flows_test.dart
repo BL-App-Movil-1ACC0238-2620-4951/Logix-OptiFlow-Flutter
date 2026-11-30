@@ -101,7 +101,7 @@ void main() {
     expect(calls, 0);
   });
 
-  test('agenda sin óptica asignada no realiza solicitudes', () async {
+  test('agenda sin assigned optical store no realiza solicitudes', () async {
     var calls = 0;
     final app = await staffController((_) async {
       calls++;
@@ -110,7 +110,7 @@ void main() {
     await app.agendaVm.refreshStaffAgenda();
     expect(calls, 0);
     expect(app.agendaVm.state.agenda, isEmpty);
-    expect(app.agendaVm.state.error, contains('óptica asignada'));
+    expect(app.agendaVm.state.error, contains('assigned optical store'));
   });
 
   test('agenda descarta respuestas antiguas y excluye citas canceladas',

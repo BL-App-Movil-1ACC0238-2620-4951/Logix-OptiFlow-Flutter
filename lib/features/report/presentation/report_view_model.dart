@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:logix_optiflow/core/errors/api_exception.dart';
@@ -65,15 +66,15 @@ class ReportViewModel extends ChangeNotifier {
     return [
       for (final item in _state.lowStock)
         StaffAlert(
-          kind: 'Inventario', title: item.quantity == 0 ? 'Sin stock' : 'Stock bajo', action: 'Reponer', route: '/s/stock/${Uri.encodeComponent(item.sku)}',
-          message: '${item.name} tiene ${item.quantity} ${item.quantity == 1 ? 'unidad' : 'unidades'} (mínimo ${item.minimumStock}).',
+          kind: AppText.current.inventory, title: item.quantity == 0 ? AppText.current.outOfStock : AppText.current.lowStock, action: AppText.current.replenish, route: '/s/stock/${Uri.encodeComponent(item.sku)}',
+          message: AppText.current.hasMinimum((item.name).toString(), (item.quantity).toString(), (item.quantity == 1 ? AppText.current.singleUnit : AppText.current.units).toString(), (item.minimumStock).toString()),
         ),
       for (final order in open.where((o) => o.needsAttention))
-        StaffAlert(kind: 'Producción', title: 'Orden con retraso', action: 'Ver orden', route: '/s/work-order/${order.id}',
-            message: '${order.code} de ${order.patient}: ${order.due}.'),
+        StaffAlert(kind: AppText.current.production, title: AppText.current.delayedOrder, action: AppText.current.viewWorkOrder, route: '/s/work-order/${order.id}',
+            message: AppText.current.orderPatientDue(order.code, order.patient, order.due)),
       if (ready > 0)
-        StaffAlert(kind: 'Producción', title: 'Pedidos listos', action: 'Ver pedidos', route: '/s/production/READY_FOR_DELIVERY',
-            message: ready == 1 ? '1 pedido espera ser entregado.' : '$ready pedidos esperan ser entregados.'),
+        StaffAlert(kind: AppText.current.production, title: AppText.current.readyOrders, action: AppText.current.viewOrders, route: '/s/production/READY_FOR_DELIVERY',
+            message: ready == 1 ? AppText.current.value1OrderIsWaitingForPickup : AppText.current.ordersAreWaitingForPickup((ready).toString())),
     ];
   }
 
@@ -86,11 +87,11 @@ class ReportViewModel extends ChangeNotifier {
     _emit(_state.copyWith(alertsLoading: true, alertsError: () => null));
     final orders = production.refreshStaffOrders();
     try {
-      if (storeId == null) throw ApiException('Tu cuenta no tiene una óptica asignada.');
+      if (storeId == null) throw ApiException(AppText.current.yourAccountHasNoAssignedOpticalStore);
       final loaded = await getLowStockAlertsUseCase.execute(storeId);
       if (active()) _state = _state.copyWith(lowStock: loaded);
     } catch (e) {
-      if (active()) _state = _state.copyWith(alertsError: () => _message(e, 'No se pudieron cargar las alertas de stock.'));
+      if (active()) _state = _state.copyWith(alertsError: () => _message(e, AppText.current.stockAlertsCouldNotBeLoaded));
     }
     await orders;
     if (active()) _emit(_state.copyWith(alertsLoading: false));
@@ -115,7 +116,7 @@ class ReportViewModel extends ChangeNotifier {
       final report = await getMonthlyReportUseCase.execute(month, _storeId);
       if (active()) _state = _state.copyWith(report: () => report);
     } catch (e) {
-      if (active()) _state = _state.copyWith(reportError: () => _message(e, 'No se pudo cargar el reporte.'));
+      if (active()) _state = _state.copyWith(reportError: () => _message(e, AppText.current.theReportCouldNotBeLoaded));
     } finally {
       if (active()) _emit(_state.copyWith(reportLoading: false));
     }
@@ -132,7 +133,7 @@ class ReportViewModel extends ChangeNotifier {
       return csv;
     } catch (e) {
       if (identical(current, session.session)) {
-        _emit(_state.copyWith(exporting: () => null, exportError: () => _message(e, 'No se pudo exportar el reporte.')));
+        _emit(_state.copyWith(exporting: () => null, exportError: () => _message(e, AppText.current.theReportCouldNotBeExported)));
       }
       return null;
     }
@@ -142,8 +143,8 @@ class ReportViewModel extends ChangeNotifier {
   void saved(bool? ok) {
     if (ok == null) return;
     _emit(_state.copyWith(
-      exportMessage: () => ok ? 'Reporte guardado.' : null,
-      exportError: () => ok ? null : 'No se pudo guardar el archivo.',
+      exportMessage: () => ok ? AppText.current.reportSaved : null,
+      exportError: () => ok ? null : AppText.current.theFileCouldNotBeSaved,
     ));
   }
 }

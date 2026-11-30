@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -59,6 +60,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
@@ -66,7 +68,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
         final sections = _vm.sections;
         return PatientScaffold(
           tab: null,
-          topBar: DarkTopBar(title: 'Notificaciones', onBack: () => context.canPop() ? context.pop() : context.go('/p/home')),
+          topBar: DarkTopBar(title: AppText.current.notifications, onBack: () => context.canPop() ? context.pop() : context.go('/p/home')),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
             children: [
@@ -74,7 +76,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
                 alignment: Alignment.centerRight,
                 child: GestureDetector(
                   onTap: _vm.markAllRead,
-                  child: Text('Marcar leídas', style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                  child: Text(AppText.current.markAsRead, style: AppFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.electric)),
                 ),
               ),
               if (state.loading && sections.isEmpty)
@@ -95,7 +97,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> with WidgetsB
               if (!state.loading && state.error == null && sections.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 60),
-                  child: Text('No tienes notificaciones por ahora.', textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
+                  child: Text(AppText.current.youHaveNoNotificationsYet, textAlign: TextAlign.center, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
                 ),
             ],
           ),
@@ -112,6 +114,7 @@ class _NotificationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     final icon = switch (item.kind) {
       NotificationKind.appointment => LucideIcons.calendar,
       NotificationKind.order => LucideIcons.package,
@@ -142,7 +145,7 @@ class _NotificationRow extends StatelessWidget {
                       if (survey) ...[
                         const SizedBox(height: 3),
                         Text(
-                          item.surveyRating != null ? 'Respondiste con ${item.surveyRating} de 5 estrellas' : 'Toca para responder',
+                          item.surveyRating != null ? AppText.current.youRatedOutOf5Stars((item.surveyRating).toString()) : AppText.current.tapToRespond,
                           style: AppFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.electric),
                         ),
                       ],
@@ -166,10 +169,10 @@ class _NotificationRow extends StatelessWidget {
 
   String _ago(DateTime time) {
     final diff = DateTime.now().difference(time);
-    if (diff.inHours < 1) return 'Hace un momento';
-    if (diff.inHours < 24) return 'Hace ${diff.inHours} h';
-    if (diff.inHours < 48) return 'Ayer';
-    return 'Hace ${diff.inDays} días';
+    if (diff.inHours < 1) return AppText.current.justNow;
+    if (diff.inHours < 24) return AppText.current.hAgo((diff.inHours).toString());
+    if (diff.inHours < 48) return AppText.current.yesterday;
+    return AppText.current.daysAgo((diff.inDays).toString());
   }
 }
 
@@ -194,7 +197,7 @@ class _SurveyDialogState extends State<_SurveyDialog> {
 
   Future<void> _send() async {
     if (_rating == 0) {
-      showAppMessage(context, 'Elige de 1 a 5 estrellas');
+      showAppMessage(context, AppText.current.choose1To5Stars);
       return;
     }
     if (_sending) return;
@@ -211,6 +214,7 @@ class _SurveyDialogState extends State<_SurveyDialog> {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return Dialog(
       backgroundColor: AppColors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -220,7 +224,7 @@ class _SurveyDialogState extends State<_SurveyDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Encuesta de satisfacción', style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
+            Text(AppText.current.satisfactionSurvey, style: AppFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
             const SizedBox(height: 6),
             Text(widget.item.message, style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
             const SizedBox(height: 14),
@@ -245,7 +249,7 @@ class _SurveyDialogState extends State<_SurveyDialog> {
               decoration: InputDecoration(
                 isDense: true,
                 counterText: '',
-                hintText: 'Cuéntanos más (opcional)',
+                hintText: AppText.current.tellUsMoreOptional,
                 hintStyle: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate400),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.skyTint)),
@@ -254,7 +258,7 @@ class _SurveyDialogState extends State<_SurveyDialog> {
             ),
             const SizedBox(height: 16),
             SolidButton(
-              label: _sending ? 'Enviando...' : 'Enviar respuesta',
+              label: _sending ? AppText.current.sending : AppText.current.submitResponse,
               onPressed: _send,
               height: 46,
               textStyle: AppFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700),

@@ -1,3 +1,4 @@
+import 'package:logix_optiflow/core/localization/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -39,29 +40,30 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
     final url = await _vm.paymentLink(saleId);
     if (url == null) return;
     final opened = await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
-    if (!opened) _vm.showPaymentError('No se pudo abrir Mercado Pago.');
+    if (!opened) _vm.showPaymentError(AppText.current.mercadoPagoCouldNotBeOpened);
   }
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
         final state = _vm.state;
         return PatientScaffold(
           tab: null,
-          topBar: DarkTopBar(title: 'Mis compras', onBack: () => context.pop()),
+          topBar: DarkTopBar(title: AppText.current.myPurchases, onBack: () => context.pop()),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
             children: [
               if (state.loading && state.purchases.isEmpty)
-                Text('Cargando tus compras...', style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500))
+                Text(AppText.current.loadingYourPurchases, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500))
               else if (state.error != null) ...[
                 Text(state.error!, style: AppFonts.plusJakartaSans(fontSize: 14, color: AppColors.slate500)),
                 const SizedBox(height: 10),
                 GestureDetector(
                   onTap: _vm.load,
-                  child: Text('Reintentar', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
+                  child: Text(AppText.current.retry, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.electric)),
                 ),
               ] else if (state.purchases.isEmpty)
                 Padding(
@@ -70,10 +72,10 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
                     children: [
                       const IconTile(icon: LucideIcons.receipt, background: AppColors.white, color: AppColors.navyBlue, size: 56, iconSize: 22, radius: 16),
                       const SizedBox(height: 14),
-                      Text('Aún no tienes compras', style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                      Text(AppText.current.youHaveNoPurchasesYet, style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                       const SizedBox(height: 4),
                       Text(
-                        'Cuando compres tus lentes en una óptica, aquí verás tu boleta.',
+                        AppText.current.whenYouBuyGlassesAtAnOpticalStore,
                         textAlign: TextAlign.center,
                         style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate400),
                       ),
@@ -107,6 +109,7 @@ class _PurchaseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppText.watch(context);
     return AppCard(
       borderColor: AppColors.lavender,
       child: Column(
@@ -121,7 +124,7 @@ class _PurchaseCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      purchase.receiptNumber == null ? 'Compra sin boleta' : 'Boleta ${purchase.receiptNumber}',
+                      purchase.receiptNumber == null ? AppText.current.purchaseWithoutReceipt : AppText.current.receipt2((purchase.receiptNumber).toString()),
                       style: AppFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.deepNavy),
                     ),
                     Text('${purchase.date} · ${purchase.paymentMethod}', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.slate500)),
@@ -139,12 +142,12 @@ class _PurchaseCard extends StatelessWidget {
           ),
           if (purchase.paymentRejected) ...[
             const SizedBox(height: 10),
-            Text('Tu último pago fue rechazado. Puedes intentarlo de nuevo.', style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.errorRed)),
+            Text(AppText.current.yourLastPaymentWasDeclinedYouCanTry, style: AppFonts.plusJakartaSans(fontSize: 12, color: AppColors.errorRed)),
           ],
           if (purchase.payable) ...[
             const SizedBox(height: 12),
             SolidButton(
-              label: paying ? 'Abriendo Mercado Pago…' : 'Pagar con tarjeta o Yape',
+              label: paying ? AppText.current.openingMercadoPago : AppText.current.payByCardOrYape,
               height: 44,
               onPressed: paying ? null : onPay,
             ),
