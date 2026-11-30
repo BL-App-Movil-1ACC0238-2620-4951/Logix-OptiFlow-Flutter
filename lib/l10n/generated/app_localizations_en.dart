@@ -684,10 +684,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The patient has no prescription yet. Complete the clinical consultation first.';
 
   @override
-  String get theVirtualTryOnIsAGuideFrames =>
-      'The virtual try-on is a guide: frames may look slightly different in person.';
-
-  @override
   String get theServerHasNotConfirmedTheClosureYet =>
       'The server has not confirmed the closure yet.';
 
@@ -916,10 +912,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String team(String value1) {
     return '$value1 team';
   }
-
-  @override
-  String get youAreResponsibleForKeepingYourPasswordPrivate =>
-      'You are responsible for keeping your password private.';
 
   @override
   String get unexpectedErrorTryAgain => 'Unexpected error. Try again.';
@@ -1237,10 +1229,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get left => 'Left';
-
-  @override
-  String get eyeExaminationsAndPrescriptionsAreTheResponsibilityOf =>
-      'Eye examinations and prescriptions are the responsibility of each optical store\'s optometrist.';
 
   @override
   String get theAppointmentWasCanceledAndCannotBeAttended =>
@@ -1828,10 +1816,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youHaveNoNotificationsYet => 'You have no notifications yet.';
 
   @override
-  String get weDoNotSellOrShareYourData =>
-      'We do not sell or share your data with third parties. The exception is Mercado Pago, solely to process your payments.';
-
-  @override
   String get name => 'Name';
 
   @override
@@ -1909,10 +1893,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get operation => 'Operation';
-
-  @override
-  String get optiflowConnectsPatientsWithOpticalStoresToBook =>
-      'OptiFlow connects patients with optical stores to book appointments, view prescriptions, track orders and pay.';
 
   @override
   String optiflowVersion(String value1) {
@@ -2177,10 +2157,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nextFollowUpRecommendedIn9Months =>
       'Next follow-up recommended in 9 months';
-
-  @override
-  String get youCanChangeYourNameAndPhoneNumber =>
-      'You can change your name and phone number in My Profile → Edit profile. To delete your data, contact your optical store.';
 
   @override
   String get bookingSent => 'BOOKING SENT';
@@ -2460,10 +2436,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This will be their temporary password';
 
   @override
-  String get ifYouCannotAttendAnAppointmentCancelIt =>
-      'If you cannot attend an appointment, cancel it so another patient can book the time slot.';
-
-  @override
   String get ifYouShareYourPhoneSignOutFrom =>
       'If you share your phone, sign out from My Profile.';
 
@@ -2714,9 +2686,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourTimeSlotWasBooked => 'Your time slot was booked';
 
   @override
-  String get yourInformation => 'Your information';
-
-  @override
   String get yourWorkdayAtAGlance => 'Your workday at a glance';
 
   @override
@@ -2812,13 +2781,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get useOurArCameraToSeeHowThey =>
       'Use our AR camera to see how they look on you';
-
-  @override
-  String get weUseYourNameEmailPhoneNumberAppointments =>
-      'We use your name, email, phone number, appointments, prescriptions and purchases only to provide the service.';
-
-  @override
-  String get usingTheApp => 'Using the app';
 
   @override
   String get sale => 'Sale';
@@ -3169,4 +3131,119 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderPatientDue(String value1, String value2, String value3) {
     return '$value1 for $value2: $value3.';
   }
+
+  @override
+  String get termsAcceptanceTitle => '1. Acceptance';
+
+  @override
+  String get termsAcceptance1 =>
+      'By creating your account you accept these Terms of Service and the OptiFlow Privacy Policy. If you do not agree, please do not use the app.';
+
+  @override
+  String get termsAcceptance2 => 'Last updated: November 2026.';
+
+  @override
+  String get termsServiceTitle => '2. The service';
+
+  @override
+  String get termsService1 =>
+      'OptiFlow connects patients with optical stores to book eye examinations, check prescriptions, browse frames and follow their orders.';
+
+  @override
+  String get termsService2 =>
+      'The app does not replace in-person care: the examination, the prescription and the lens fitting are the responsibility of the store\'s optometrist.';
+
+  @override
+  String get termsService3 =>
+      'The virtual try-on is only a guide. Size and final fit are confirmed at the store.';
+
+  @override
+  String get termsAccountTitle => '3. Your account';
+
+  @override
+  String get termsAccount1 =>
+      'Register with real information: your name, email and phone number.';
+
+  @override
+  String get termsAccount2 =>
+      'Keep your password private and sign out on shared devices.';
+
+  @override
+  String get termsAccount3 =>
+      'Accounts used to impersonate someone else or to book fake appointments may be suspended.';
+
+  @override
+  String get termsOrdersTitle => '4. Appointments, orders and payments';
+
+  @override
+  String get termsOrders1 =>
+      'Appointments depend on the time slots each store publishes. If you cannot attend, cancel from My appointments to free the slot.';
+
+  @override
+  String get termsOrders2 =>
+      'Prices are shown in soles (S/) as stated in your quotation, and payment is made at the store.';
+
+  @override
+  String get termsOrders3 =>
+      'Delivery dates are estimates and may change if the workshop needs more time.';
+
+  @override
+  String get termsOrders4 =>
+      'OptiFlow points have no cash value and can only be used as a benefit at the store.';
+
+  @override
+  String get privacyDataTitle => '5. Data we collect';
+
+  @override
+  String get privacyData1 =>
+      'Your name, email, phone number and date of birth.';
+
+  @override
+  String get privacyData2 =>
+      'The appointments, clinical records, prescriptions, quotations and orders that the store registers for you.';
+
+  @override
+  String get privacyData3 =>
+      'The camera is only used for the virtual try-on and is processed on your phone; the images are not stored.';
+
+  @override
+  String get privacyUseTitle => '6. How we use your data';
+
+  @override
+  String get privacyUse1 =>
+      'To manage your appointments, prescriptions and orders and to send you reminders about them.';
+
+  @override
+  String get privacyUse2 =>
+      'Only authorized store staff can see your clinical record, according to their role.';
+
+  @override
+  String get privacyUse3 =>
+      'We do not sell or share your data with third parties for commercial purposes.';
+
+  @override
+  String get privacyUse4 =>
+      'Your password is stored encrypted and the connection to the server uses HTTPS.';
+
+  @override
+  String get privacyRightsTitle => '7. Your rights';
+
+  @override
+  String get privacyRights1 =>
+      'You can update your name and phone number from My profile.';
+
+  @override
+  String get privacyRights2 =>
+      'You can ask the store for a copy or the deletion of your data, under Peru\'s Personal Data Protection Law (Law No. 29733).';
+
+  @override
+  String get privacyRights3 =>
+      'Clinical records are kept for the time required by health regulations.';
+
+  @override
+  String get termsChangesTitle => '8. Changes';
+
+  @override
+  String get termsChanges1 =>
+      'If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.';
 }

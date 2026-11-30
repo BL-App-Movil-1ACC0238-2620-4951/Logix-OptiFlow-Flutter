@@ -1335,12 +1335,6 @@ abstract class AppLocalizations {
   /// **'The patient has no prescription yet. Complete the clinical consultation first.'**
   String get thePatientHasNoPrescriptionYetCompleteThe;
 
-  /// No description provided for @theVirtualTryOnIsAGuideFrames.
-  ///
-  /// In en, this message translates to:
-  /// **'The virtual try-on is a guide: frames may look slightly different in person.'**
-  String get theVirtualTryOnIsAGuideFrames;
-
   /// No description provided for @theServerHasNotConfirmedTheClosureYet.
   ///
   /// In en, this message translates to:
@@ -1712,12 +1706,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value1} team'**
   String team(String value1);
-
-  /// No description provided for @youAreResponsibleForKeepingYourPasswordPrivate.
-  ///
-  /// In en, this message translates to:
-  /// **'You are responsible for keeping your password private.'**
-  String get youAreResponsibleForKeepingYourPasswordPrivate;
 
   /// No description provided for @unexpectedErrorTryAgain.
   ///
@@ -2288,12 +2276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Left'**
   String get left;
-
-  /// No description provided for @eyeExaminationsAndPrescriptionsAreTheResponsibilityOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Eye examinations and prescriptions are the responsibility of each optical store\'s optometrist.'**
-  String get eyeExaminationsAndPrescriptionsAreTheResponsibilityOf;
 
   /// No description provided for @theAppointmentWasCanceledAndCannotBeAttended.
   ///
@@ -3255,12 +3237,6 @@ abstract class AppLocalizations {
   /// **'You have no notifications yet.'**
   String get youHaveNoNotificationsYet;
 
-  /// No description provided for @weDoNotSellOrShareYourData.
-  ///
-  /// In en, this message translates to:
-  /// **'We do not sell or share your data with third parties. The exception is Mercado Pago, solely to process your payments.'**
-  String get weDoNotSellOrShareYourData;
-
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
@@ -3416,12 +3392,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Operation'**
   String get operation;
-
-  /// No description provided for @optiflowConnectsPatientsWithOpticalStoresToBook.
-  ///
-  /// In en, this message translates to:
-  /// **'OptiFlow connects patients with optical stores to book appointments, view prescriptions, track orders and pay.'**
-  String get optiflowConnectsPatientsWithOpticalStoresToBook;
 
   /// No description provided for @optiflowVersion.
   ///
@@ -3896,12 +3866,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next follow-up recommended in 9 months'**
   String get nextFollowUpRecommendedIn9Months;
-
-  /// No description provided for @youCanChangeYourNameAndPhoneNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'You can change your name and phone number in My Profile → Edit profile. To delete your data, contact your optical store.'**
-  String get youCanChangeYourNameAndPhoneNumber;
 
   /// No description provided for @bookingSent.
   ///
@@ -4383,12 +4347,6 @@ abstract class AppLocalizations {
   /// **'This will be their temporary password'**
   String get thisWillBeTheirTemporaryPassword;
 
-  /// No description provided for @ifYouCannotAttendAnAppointmentCancelIt.
-  ///
-  /// In en, this message translates to:
-  /// **'If you cannot attend an appointment, cancel it so another patient can book the time slot.'**
-  String get ifYouCannotAttendAnAppointmentCancelIt;
-
   /// No description provided for @ifYouShareYourPhoneSignOutFrom.
   ///
   /// In en, this message translates to:
@@ -4827,12 +4785,6 @@ abstract class AppLocalizations {
   /// **'Your time slot was booked'**
   String get yourTimeSlotWasBooked;
 
-  /// No description provided for @yourInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Your information'**
-  String get yourInformation;
-
   /// No description provided for @yourWorkdayAtAGlance.
   ///
   /// In en, this message translates to:
@@ -5000,18 +4952,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use our AR camera to see how they look on you'**
   String get useOurArCameraToSeeHowThey;
-
-  /// No description provided for @weUseYourNameEmailPhoneNumberAppointments.
-  ///
-  /// In en, this message translates to:
-  /// **'We use your name, email, phone number, appointments, prescriptions and purchases only to provide the service.'**
-  String get weUseYourNameEmailPhoneNumberAppointments;
-
-  /// No description provided for @usingTheApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Using the app'**
-  String get usingTheApp;
 
   /// No description provided for @sale.
   ///
@@ -5589,6 +5529,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value1} for {value2}: {value3}.'**
   String orderPatientDue(String value1, String value2, String value3);
+
+  /// No description provided for @termsAcceptanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Acceptance'**
+  String get termsAcceptanceTitle;
+
+  /// No description provided for @termsAcceptance1.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating your account you accept these Terms of Service and the OptiFlow Privacy Policy. If you do not agree, please do not use the app.'**
+  String get termsAcceptance1;
+
+  /// No description provided for @termsAcceptance2.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: November 2026.'**
+  String get termsAcceptance2;
+
+  /// No description provided for @termsServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2. The service'**
+  String get termsServiceTitle;
+
+  /// No description provided for @termsService1.
+  ///
+  /// In en, this message translates to:
+  /// **'OptiFlow connects patients with optical stores to book eye examinations, check prescriptions, browse frames and follow their orders.'**
+  String get termsService1;
+
+  /// No description provided for @termsService2.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not replace in-person care: the examination, the prescription and the lens fitting are the responsibility of the store\'s optometrist.'**
+  String get termsService2;
+
+  /// No description provided for @termsService3.
+  ///
+  /// In en, this message translates to:
+  /// **'The virtual try-on is only a guide. Size and final fit are confirmed at the store.'**
+  String get termsService3;
+
+  /// No description provided for @termsAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Your account'**
+  String get termsAccountTitle;
+
+  /// No description provided for @termsAccount1.
+  ///
+  /// In en, this message translates to:
+  /// **'Register with real information: your name, email and phone number.'**
+  String get termsAccount1;
+
+  /// No description provided for @termsAccount2.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your password private and sign out on shared devices.'**
+  String get termsAccount2;
+
+  /// No description provided for @termsAccount3.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts used to impersonate someone else or to book fake appointments may be suspended.'**
+  String get termsAccount3;
+
+  /// No description provided for @termsOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Appointments, orders and payments'**
+  String get termsOrdersTitle;
+
+  /// No description provided for @termsOrders1.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments depend on the time slots each store publishes. If you cannot attend, cancel from My appointments to free the slot.'**
+  String get termsOrders1;
+
+  /// No description provided for @termsOrders2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are shown in soles (S/) as stated in your quotation, and payment is made at the store.'**
+  String get termsOrders2;
+
+  /// No description provided for @termsOrders3.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery dates are estimates and may change if the workshop needs more time.'**
+  String get termsOrders3;
+
+  /// No description provided for @termsOrders4.
+  ///
+  /// In en, this message translates to:
+  /// **'OptiFlow points have no cash value and can only be used as a benefit at the store.'**
+  String get termsOrders4;
+
+  /// No description provided for @privacyDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Data we collect'**
+  String get privacyDataTitle;
+
+  /// No description provided for @privacyData1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, email, phone number and date of birth.'**
+  String get privacyData1;
+
+  /// No description provided for @privacyData2.
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments, clinical records, prescriptions, quotations and orders that the store registers for you.'**
+  String get privacyData2;
+
+  /// No description provided for @privacyData3.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is only used for the virtual try-on and is processed on your phone; the images are not stored.'**
+  String get privacyData3;
+
+  /// No description provided for @privacyUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'6. How we use your data'**
+  String get privacyUseTitle;
+
+  /// No description provided for @privacyUse1.
+  ///
+  /// In en, this message translates to:
+  /// **'To manage your appointments, prescriptions and orders and to send you reminders about them.'**
+  String get privacyUse1;
+
+  /// No description provided for @privacyUse2.
+  ///
+  /// In en, this message translates to:
+  /// **'Only authorized store staff can see your clinical record, according to their role.'**
+  String get privacyUse2;
+
+  /// No description provided for @privacyUse3.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell or share your data with third parties for commercial purposes.'**
+  String get privacyUse3;
+
+  /// No description provided for @privacyUse4.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password is stored encrypted and the connection to the server uses HTTPS.'**
+  String get privacyUse4;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7. Your rights'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRights1.
+  ///
+  /// In en, this message translates to:
+  /// **'You can update your name and phone number from My profile.'**
+  String get privacyRights1;
+
+  /// No description provided for @privacyRights2.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask the store for a copy or the deletion of your data, under Peru\'s Personal Data Protection Law (Law No. 29733).'**
+  String get privacyRights2;
+
+  /// No description provided for @privacyRights3.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical records are kept for the time required by health regulations.'**
+  String get privacyRights3;
+
+  /// No description provided for @termsChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'8. Changes'**
+  String get termsChangesTitle;
+
+  /// No description provided for @termsChanges1.
+  ///
+  /// In en, this message translates to:
+  /// **'If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.'**
+  String get termsChanges1;
 }
 
 class _AppLocalizationsDelegate

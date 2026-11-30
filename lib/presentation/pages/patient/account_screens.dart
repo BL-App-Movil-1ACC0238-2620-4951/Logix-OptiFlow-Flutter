@@ -147,12 +147,15 @@ class _ProfileField extends StatelessWidget {
 
 /// Pantallas de texto de Configuración.
 enum InfoTopic {
-  privacy('Privacidad y seguridad'),
-  help('Ayuda y documentación'),
-  terms('Términos y privacidad');
+  privacy,
+  help,
+  terms;
 
-  const InfoTopic(this.title);
-  final String title;
+  String get title => switch (this) {
+        InfoTopic.privacy => AppText.current.privacyAndSecurity,
+        InfoTopic.help => AppText.current.helpAndDocumentation,
+        InfoTopic.terms => AppText.current.termsAndPrivacy,
+      };
 
   static InfoTopic from(String? value) => values.firstWhere((t) => t.name == value?.toLowerCase(), orElse: () => help);
 }
@@ -257,28 +260,69 @@ final _patientHelp = [
   (AppText.current.needMoreHelp, [AppText.current.visitYourOpticalStoreAndTheStaffWill]),
 ];
 
-final _terms = [
+/// Términos de Servicio y Política de Privacidad; también se abren desde el registro.
+List<(String, List<String>)> get _terms => [
   (
-    AppText.current.usingTheApp,
+    AppText.current.termsAcceptanceTitle,
     [
-      AppText.current.optiflowConnectsPatientsWithOpticalStoresToBook,
-      AppText.current.eyeExaminationsAndPrescriptionsAreTheResponsibilityOf,
-      AppText.current.theVirtualTryOnIsAGuideFrames,
+      AppText.current.termsAcceptance1,
+      AppText.current.termsAcceptance2,
     ],
   ),
   (
-    AppText.current.yourInformation,
+    AppText.current.termsServiceTitle,
     [
-      AppText.current.weUseYourNameEmailPhoneNumberAppointments,
-      AppText.current.weDoNotSellOrShareYourData,
-      AppText.current.youCanChangeYourNameAndPhoneNumber,
+      AppText.current.termsService1,
+      AppText.current.termsService2,
+      AppText.current.termsService3,
     ],
   ),
   (
-    AppText.current.yourAccount,
+    AppText.current.termsAccountTitle,
     [
-      AppText.current.youAreResponsibleForKeepingYourPasswordPrivate,
-      AppText.current.ifYouCannotAttendAnAppointmentCancelIt,
+      AppText.current.termsAccount1,
+      AppText.current.termsAccount2,
+      AppText.current.termsAccount3,
+    ],
+  ),
+  (
+    AppText.current.termsOrdersTitle,
+    [
+      AppText.current.termsOrders1,
+      AppText.current.termsOrders2,
+      AppText.current.termsOrders3,
+      AppText.current.termsOrders4,
+    ],
+  ),
+  (
+    AppText.current.privacyDataTitle,
+    [
+      AppText.current.privacyData1,
+      AppText.current.privacyData2,
+      AppText.current.privacyData3,
+    ],
+  ),
+  (
+    AppText.current.privacyUseTitle,
+    [
+      AppText.current.privacyUse1,
+      AppText.current.privacyUse2,
+      AppText.current.privacyUse3,
+      AppText.current.privacyUse4,
+    ],
+  ),
+  (
+    AppText.current.privacyRightsTitle,
+    [
+      AppText.current.privacyRights1,
+      AppText.current.privacyRights2,
+      AppText.current.privacyRights3,
+    ],
+  ),
+  (
+    AppText.current.termsChangesTitle,
+    [
+      AppText.current.termsChanges1,
     ],
   ),
 ];
