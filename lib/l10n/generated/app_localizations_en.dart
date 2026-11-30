@@ -2487,7 +2487,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSuppliers => 'No suppliers';
 
   @override
-  String get noPrescriptions => 'No prescriptions';
+  String get noPrescriptions => 'None yet';
 
   @override
   String get outOfStock => 'Out of stock';
@@ -3462,4 +3462,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treatmentPhotochromic => 'Photochromic';
+
+  @override
+  String get appointmentsTab => 'Visits';
 }

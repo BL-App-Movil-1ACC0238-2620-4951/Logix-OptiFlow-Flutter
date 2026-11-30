@@ -22,7 +22,7 @@ extension PatientTabX on PatientTab {
   String get label => switch (this) {
         PatientTab.home => AppText.current.home,
         PatientTab.search => AppText.current.search,
-        PatientTab.appointments => AppText.current.appointments,
+        PatientTab.appointments => AppText.current.appointmentsTab,
         PatientTab.orders => AppText.current.orders,
         PatientTab.profile => AppText.current.profile,
       };

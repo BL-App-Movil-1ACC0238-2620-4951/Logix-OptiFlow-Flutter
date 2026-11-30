@@ -1173,7 +1173,7 @@
   "noNotes2": "No notes.",
   "noProducts": "No products",
   "noSuppliers": "No suppliers",
-  "noPrescriptions": "No prescriptions",
+  "noPrescriptions": "None yet",
   "outOfStock": "Out of stock",
   "outOfStockAtThisOpticalStore": "Out of stock at this optical store",
   "outOfStockAtYourOpticalStore": "Out of stock at your optical store",
@@ -1789,5 +1789,6 @@
   "lensProgressive": "Progressive",
   "treatmentAntiReflective": "Anti-reflective",
   "treatmentBlueLightFilter": "Blue light filter",
-  "treatmentPhotochromic": "Photochromic"
+  "treatmentPhotochromic": "Photochromic",
+  "appointmentsTab": "Visits"
 }

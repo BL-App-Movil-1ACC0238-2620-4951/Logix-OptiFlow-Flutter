@@ -107,6 +107,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           Flexible(
                             child: Text(
                               switch (prescriptions) { 0 => AppText.current.noPrescriptions, 1 => AppText.current.onePrescription, _ => AppText.current.prescriptionsCount('$prescriptions') },
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: AppFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.slate500),
                             ),
                           ),

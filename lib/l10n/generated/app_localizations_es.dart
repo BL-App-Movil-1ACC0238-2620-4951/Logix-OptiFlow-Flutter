@@ -3439,6 +3439,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get treatmentPhotochromic => 'Fotocromático';
+
+  @override
+  String get appointmentsTab => 'Citas';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -6876,4 +6879,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get treatmentPhotochromic => 'Fotocromático';
+
+  @override
+  String get appointmentsTab => 'Citas';
 }
