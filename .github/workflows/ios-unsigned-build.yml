@@ -1,0 +1,51 @@
+name: iOS unsigned build
+
+# Builds an unsigned .ipa of the Flutter client on a macOS runner.
+# The .ipa must be signed (for example with Sideloadly or Xcode) before it can be installed on an iPhone.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chore/ios-unsigned-build
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Show versions
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS app without code signing
+        run: flutter build ios --release --no-codesign
+
+      - name: Package the .ipa
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          mkdir -p dist/Payload
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/
+          cd dist
+          zip -qr "optiflow-${VERSION}-unsigned.ipa" Payload
+          ls -la
+
+      - name: Upload the .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: optiflow-ios-unsigned
+          path: dist/*.ipa
+          retention-days: 7
