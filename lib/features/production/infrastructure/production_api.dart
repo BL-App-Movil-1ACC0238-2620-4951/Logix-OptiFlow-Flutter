@@ -5,6 +5,7 @@ import 'package:logix_optiflow/features/production/domain/work_order_detail.dart
 import 'package:logix_optiflow/features/production/infrastructure/staff_order_dto.dart';
 import 'package:logix_optiflow/features/production/infrastructure/work_order_detail_dto.dart';
 import 'package:logix_optiflow/features/production/infrastructure/work_order_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Órdenes de trabajo (contexto Production & Tracking).
 class ProductionApi {
@@ -35,11 +36,11 @@ class ProductionApi {
   Future<List<NamedRef>> laboratories() async => _refs(await _client.get('laboratories'));
 
   WorkOrderDetail _detail(Object? json) {
-    if (json is! Map) throw ApiException('El servidor devolvió una orden de trabajo inválida.');
+    if (json is! Map) throw ApiException(AppText.current.invalidWorkOrderFromServer);
     return WorkOrderDetailDto.fromJson(Map<String, dynamic>.from(json));
   }
 
   List<NamedRef> _refs(Object? json) => _list(json).map(WorkOrderDetailDto.namedRef).whereType<NamedRef>().toList();
 
-  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, 'El servidor devolvió una lista del personal inválida.');
+  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, AppText.current.invalidStaffListFromServer);
 }

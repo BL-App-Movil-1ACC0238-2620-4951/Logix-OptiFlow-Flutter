@@ -294,7 +294,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(item.title, style: AppFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.deepNavy)),
-                              Text('${item.weekday} · ${item.time} a ${item.endTime}', style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
+                              Text('${item.weekday} · ${AppText.current.timeRange(item.time, item.endTime)}', style: AppFonts.plusJakartaSans(fontSize: 13, color: AppColors.slate500)),
                             ],
                           ),
                         ),

@@ -1,5 +1,7 @@
 import 'package:logix_optiflow/core/time/store_time.dart';
 import 'package:logix_optiflow/features/searchbooking/domain/staff_patient.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
+import 'package:intl/intl.dart';
 
 abstract final class StaffPatientDto {
   static StaffPatient fromJson(Map<String, dynamic> json, {DateTime? today}) {
@@ -11,13 +13,12 @@ abstract final class StaffPatientDto {
     final age = birth == null ? 0 : date.year - birth.year - (date.month < birth.month || (date.month == birth.month && date.day < birth.day) ? 1 : 0);
     final created = DateTime.tryParse(json['createdAt'] as String? ?? '');
     final registered = created == null ? null : StoreTime.day(created);
-    const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
     return StaffPatient(
       id: id, fullName: name, name: parts.take(2).join(' '),
       initials: parts.take(2).map((s) => s[0].toUpperCase()).join(),
       email: json['email'] as String? ?? '', phone: json['phone'] as String? ?? '',
       birthDate: birth, createdAt: created, age: age,
-      rut: '-', note: registered == null ? 'Paciente registrado' : 'Registrado el ${registered.day} ${months[registered.month - 1]} ${registered.year}',
+      rut: '-', note: registered == null ? AppText.current.registeredPatient : AppText.current.registeredOnDate(DateFormat('d MMM y', AppText.localeName).format(registered)),
       lastVisit: '-', ficha: id.substring(0, id.length < 8 ? id.length : 8).toUpperCase(),
     );
   }

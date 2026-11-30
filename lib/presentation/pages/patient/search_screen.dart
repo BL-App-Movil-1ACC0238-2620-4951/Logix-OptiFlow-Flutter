@@ -86,7 +86,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     for (final filter in StoreFilter.values) ...[
                       if (filter.index > 0) const SizedBox(width: 10),
                       SegmentChip(
-                        text: filter.label,
+                        text: filter.localizedLabel,
                         selected: state.filter == filter,
                         onTap: () => _vm.setFilter(filter),
                         selectedBg: AppColors.deepNavy,

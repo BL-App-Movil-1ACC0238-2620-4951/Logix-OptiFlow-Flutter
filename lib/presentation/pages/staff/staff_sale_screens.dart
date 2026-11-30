@@ -121,7 +121,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
        CommerceHeading(AppText.current.lenses),
       const SizedBox(height: 10),
       _ChipRows(
-        labels: [for (final o in lensOptions) o.name],
+        labels: [for (final o in lensOptions) o.localizedName],
         selected: (i) => flow.lensIndex == i,
         onTap: (i) { if (enabled) flow.selectLens(i); },
       ),
@@ -142,7 +142,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
        CommerceHeading(AppText.current.treatments),
       const SizedBox(height: 10),
       _ChipRows(
-        labels: [for (final o in treatmentOptions) '${o.name} · ${soles(o.price)}'],
+        labels: [for (final o in treatmentOptions) '${o.localizedName} · ${soles(o.price)}'],
         selected: (i) => flow.treatments.contains(treatmentOptions[i].name),
         onTap: (i) { if (enabled) flow.toggleTreatment(treatmentOptions[i].name); },
       ),

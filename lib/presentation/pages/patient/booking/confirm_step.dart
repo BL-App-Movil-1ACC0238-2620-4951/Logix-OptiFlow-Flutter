@@ -27,7 +27,7 @@ class BookingConfirmStep extends StatelessWidget {
         final store = state.selectedStore;
         final slot = state.selectedSlot;
         if (store == null || slot == null) return  Text(AppText.current.selectAnOpticalStoreAndATimeSlot);
-        final date = DateFormat("EEEE, d 'de' MMMM", AppText.localeName).format(slot.date);
+        final date = DateFormat.MMMMEEEEd(AppText.localeName).format(slot.date);
         final finishingReschedule = state.appointment != null && state.reschedulingId != null;
         final name = sessionVm.displayName.trim();
         return Column(

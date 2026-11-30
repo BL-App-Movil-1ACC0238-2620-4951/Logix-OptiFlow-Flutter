@@ -126,7 +126,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       AuthField(label: AppText.current.fullName, controller: name, hint: AppText.current.name),
                       const SizedBox(height: 14),
                     ],
-                    AuthField(label: AppText.current.emailAddress, controller: email, hint: 'correo@gmail.com', keyboard: TextInputType.emailAddress, fillColor: register ? const Color(0xFFEEF2FD) : AppColors.mintWhite),
+                    AuthField(label: AppText.current.emailAddress, controller: email, hint: AppText.current.emailPlaceholder, keyboard: TextInputType.emailAddress, fillColor: register ? const Color(0xFFEEF2FD) : AppColors.mintWhite),
                     if (register && !clinical) ...[
                       const SizedBox(height: 14),
                       AuthField(label: AppText.current.phone2, controller: phone, hint: '999 888 777', keyboard: TextInputType.phone),

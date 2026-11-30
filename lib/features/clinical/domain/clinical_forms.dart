@@ -1,4 +1,5 @@
 import 'package:logix_optiflow/features/clinical/domain/clinical_record.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 enum CareStep { examination, history, prescription, done }
 
@@ -41,10 +42,10 @@ class PrescriptionForm {
       final number = num.tryParse(
           value.trim().replaceAll(',', '.').replaceFirst(RegExp(r'^\+'), ''));
       if (number == null || !number.isFinite) {
-        throw FormatException('Ingresa $label.');
+        throw FormatException(AppText.current.enterValue(label));
       }
       if (number < -limit || number > limit) {
-        throw FormatException('$label debe estar entre -$limit y $limit.');
+        throw FormatException(AppText.current.valueMustBeBetween(label, '$limit'));
       }
       return number;
     }
@@ -52,7 +53,7 @@ class PrescriptionForm {
     int axis(String value, String label) {
       final number = int.tryParse(value.trim());
       if (number == null || number < 0 || number > 180) {
-        throw FormatException('$label debe estar entre 0 y 180 grados.');
+        throw FormatException(AppText.current.axisMustBeBetween(label));
       }
       return number;
     }
@@ -65,19 +66,18 @@ class PrescriptionForm {
             .replaceFirst(RegExp(r'^\+'), ''));
     if (addition.trim().isNotEmpty &&
         (add == null || !add.isFinite || add < 0 || add > 4)) {
-      throw const FormatException('La adición debe estar entre 0 y 4.');
+      throw FormatException(AppText.current.additionMustBeBetween);
     }
     if (treatment.length > 255 || recommendedFrameType.length > 255) {
-      throw const FormatException(
-          'El tratamiento y la montura pueden tener hasta 255 caracteres.');
+      throw FormatException(AppText.current.treatmentFrameMaxLength);
     }
     return PrescriptionValues(
-      sphereOd: diopters(sphereOD, 'La esfera del OD', 30),
-      cylinderOd: diopters(cylinderOD, 'El cilindro del OD', 10),
-      axisOd: axis(axisOD, 'El eje del OD'),
-      sphereOs: diopters(sphereOS, 'La esfera del OI', 30),
-      cylinderOs: diopters(cylinderOS, 'El cilindro del OI', 10),
-      axisOs: axis(axisOS, 'El eje del OI'),
+      sphereOd: diopters(sphereOD, AppText.current.sphereOd, 30),
+      cylinderOd: diopters(cylinderOD, AppText.current.cylinderOd, 10),
+      axisOd: axis(axisOD, AppText.current.axisOd),
+      sphereOs: diopters(sphereOS, AppText.current.sphereOs, 30),
+      cylinderOs: diopters(cylinderOS, AppText.current.cylinderOs, 10),
+      axisOs: axis(axisOS, AppText.current.axisOs),
       addition: add,
       treatment: treatment.trim().isEmpty ? null : treatment.trim(),
       recommendedFrameType: recommendedFrameType.trim().isEmpty
@@ -97,19 +97,16 @@ MedicalHistory validateMedicalHistory(
         .toSet()
         .toList();
     if (list.length > 20) {
-      throw const FormatException(
-          'Ingresa como máximo 20 elementos por campo.');
+      throw FormatException(AppText.current.maxItemsPerField);
     }
     if (list.any((s) => s.length > 100)) {
-      throw const FormatException(
-          'Cada elemento puede tener hasta 100 caracteres.');
+      throw FormatException(AppText.current.maxCharsPerItem);
     }
     return list;
   }
 
   if (family.length > 1000) {
-    throw const FormatException(
-        'Los antecedentes familiares pueden tener hasta 1000 caracteres.');
+    throw FormatException(AppText.current.familyHistoryMaxLength);
   }
   return MedicalHistory(
       allergies: items(allergies),

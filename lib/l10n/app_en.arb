@@ -1651,5 +1651,143 @@
   "privacyRights2": "You can ask the store for a copy or the deletion of your data, under Peru's Personal Data Protection Law (Law No. 29733).",
   "privacyRights3": "Clinical records are kept for the time required by health regulations.",
   "termsChangesTitle": "8. Changes",
-  "termsChanges1": "If we change these terms we will let you know in the app. Continuing to use it means you accept the new version."
+  "termsChanges1": "If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.",
+  "stageNotStarted": "Not started",
+  "stageQualityControl": "Quality control",
+  "stageReady": "Ready",
+  "nearMe": "Near me",
+  "firstAvailable": "First available",
+  "saleClosed": "Closed",
+  "noServerConnection": "Could not reach the server. Please try again in a moment.",
+  "sessionExpiredSignInAgain": "Your session has expired. Please sign in again.",
+  "invalidAuthResponseFromServer": "The server returned an invalid authentication response.",
+  "invalidAuthResponse": "Invalid authentication response.",
+  "prescriptionDoesNotMatchRecord": "The prescription received does not belong to this record.",
+  "incompletePrescriptionFromServer": "The server returned an incomplete prescription.",
+  "paymentLinkFailed": "The payment link could not be generated.",
+  "invalidStaffListFromServer": "The server returned an invalid staff list.",
+  "invalidCommercialIdFromServer": "The server returned an invalid commercial identifier.",
+  "invalidAmountFromServer": "The server returned an invalid amount.",
+  "unknownQuotationStatusFromServer": "The server returned an unknown quotation status.",
+  "quotationWithoutProducts": "The quotation received has no products.",
+  "invalidQuantityReceived": "The quantity received is not valid.",
+  "unknownSaleStatusFromServer": "The server returned an unknown sale status.",
+  "invalidInventoryListFromServer": "The server returned an invalid inventory list.",
+  "invalidNotificationsFromServer": "The server returned invalid notifications.",
+  "invalidPointsBalanceFromServer": "The server returned an invalid points balance.",
+  "invalidWorkOrderFromServer": "The server returned an invalid work order.",
+  "invalidReportFromServer": "The server returned an invalid report.",
+  "rangeTooShortForSlot": "The range is too short for a time slot.",
+  "patientDoesNotMatchRecord": "The patient received does not match the requested record.",
+  "enterValue": "Enter {value1}.",
+  "@enterValue": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMustBeBetween": "{value1} must be between -{value2} and {value2}.",
+  "@valueMustBeBetween": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "axisMustBeBetween": "{value1} must be between 0 and 180 degrees.",
+  "@axisMustBeBetween": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "additionMustBeBetween": "The addition must be between 0 and 4.",
+  "treatmentFrameMaxLength": "Treatment and frame can have up to 255 characters.",
+  "maxItemsPerField": "Enter at most 20 items per field.",
+  "maxCharsPerItem": "Each item can have up to 100 characters.",
+  "familyHistoryMaxLength": "Family history can have up to 1000 characters.",
+  "sphereOd": "The OD sphere",
+  "cylinderOd": "The OD cylinder",
+  "axisOd": "The OD axis",
+  "sphereOs": "The OS sphere",
+  "cylinderOs": "The OS cylinder",
+  "axisOs": "The OS axis",
+  "registeredOnDate": "Registered on {value1}",
+  "@registeredOnDate": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "lensesCountDetail": "{value1} lenses · {value2}",
+  "@lensesCountDetail": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "emailPlaceholder": "email@gmail.com",
+  "staffEmailPlaceholder": "camila@email.com",
+  "onePrescription": "1 prescription",
+  "prescriptionsCount": "{value1} prescriptions",
+  "@prescriptionsCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingCount": "{value1} pending",
+  "@pendingCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "onePatientCount": "{value1} patient",
+  "@onePatientCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "patientsCount": "{value1} patients",
+  "@patientsCount": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLower": "today",
+  "timeRange": "{value1} to {value2}",
+  "@timeRange": {
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "lensSingleVision156": "Single vision 1.56",
+  "lensSingleVision160Thin": "Single vision 1.60 thin",
+  "lensBifocal": "Bifocal",
+  "lensProgressive": "Progressive",
+  "treatmentAntiReflective": "Anti-reflective",
+  "treatmentBlueLightFilter": "Blue light filter",
+  "treatmentPhotochromic": "Photochromic"
 }

@@ -1,5 +1,6 @@
 import 'package:logix_optiflow/features/auth/domain/patient_session.dart';
 import 'package:logix_optiflow/features/auth/domain/user_role.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 class PatientDto {
   const PatientDto({
@@ -45,7 +46,7 @@ class PatientDto {
     final token = json['token'] as String?;
     final role = UserRole.fromApi(json['role'] as String?);
     if (id == null || id.trim().isEmpty || token == null || token.trim().isEmpty || role == null) {
-      throw const FormatException('Respuesta de autenticación inválida.');
+      throw FormatException(AppText.current.invalidAuthResponse);
     }
     final expiresAt = json['expiresAt'] == null ? null : DateTime.parse(json['expiresAt'] as String);
     return PatientDto(

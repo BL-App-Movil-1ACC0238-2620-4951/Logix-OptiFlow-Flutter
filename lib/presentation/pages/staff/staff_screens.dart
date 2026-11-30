@@ -148,7 +148,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                           icon: LucideIcons.calendar,
                           value: '${agenda.length}',
                           title: AppText.current.todaySAppointments,
-                          subtitle: '${agenda.where((a) => a.status != AgendaStatus.done).length} pendientes',
+                          subtitle: AppText.current.pendingCount('${agenda.where((a) => a.status != AgendaStatus.done).length}'),
                           onTap: () => context.go('/s/agenda'),
                         ),
                       ),
@@ -449,7 +449,7 @@ class _StaffAgendaScreenState extends State<StaffAgendaScreen> {
                               Text(_agendaDateLabel(date), style: AppFonts.inter(fontSize: 9, color: AppColors.slate300, letterSpacing: 1.2)),
                               const SizedBox(height: 8),
                               Text(
-                                '${agenda.length} ${agenda.length == 1 ? 'paciente' : 'pacientes'}${isToday ? ' hoy' : ''}',
+                                '${agenda.length == 1 ? AppText.current.onePatientCount('${agenda.length}') : AppText.current.patientsCount('${agenda.length}')}${isToday ? ' ${AppText.current.todayLower}' : ''}',
                                 style: AppFonts.inter(fontSize: 20, color: AppColors.white),
                               ),
                               const SizedBox(height: 8),

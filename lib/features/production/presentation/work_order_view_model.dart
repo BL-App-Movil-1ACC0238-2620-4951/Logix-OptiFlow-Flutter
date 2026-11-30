@@ -138,7 +138,7 @@ class WorkOrderViewModel extends ChangeNotifier {
     final status = _state.order?.status;
     final next = status == null ? null : WorkOrderStatus.next(status);
     if (next == null) return;
-    final done = next == WorkOrderStatus.delivered ? AppText.current.deliveryRecorded : AppText.current.orderMovedTo((WorkOrderStatus.label(next).toLowerCase()).toString());
+    final done = next == WorkOrderStatus.delivered ? AppText.current.deliveryRecorded : AppText.current.orderMovedTo((AppText.workOrderStatus(next).toLowerCase()).toString());
     await _run(done, (id) => updateWorkOrderStatusUseCase.execute(id, next));
   }
 

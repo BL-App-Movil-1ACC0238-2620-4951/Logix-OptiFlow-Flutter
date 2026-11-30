@@ -5715,6 +5715,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If we change these terms we will let you know in the app. Continuing to use it means you accept the new version.'**
   String get termsChanges1;
+
+  /// No description provided for @stageNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get stageNotStarted;
+
+  /// No description provided for @stageQualityControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality control'**
+  String get stageQualityControl;
+
+  /// No description provided for @stageReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get stageReady;
+
+  /// No description provided for @nearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Near me'**
+  String get nearMe;
+
+  /// No description provided for @firstAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'First available'**
+  String get firstAvailable;
+
+  /// No description provided for @saleClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get saleClosed;
+
+  /// No description provided for @noServerConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Please try again in a moment.'**
+  String get noServerConnection;
+
+  /// No description provided for @sessionExpiredSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpiredSignInAgain;
+
+  /// No description provided for @invalidAuthResponseFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid authentication response.'**
+  String get invalidAuthResponseFromServer;
+
+  /// No description provided for @invalidAuthResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid authentication response.'**
+  String get invalidAuthResponse;
+
+  /// No description provided for @prescriptionDoesNotMatchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The prescription received does not belong to this record.'**
+  String get prescriptionDoesNotMatchRecord;
+
+  /// No description provided for @incompletePrescriptionFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an incomplete prescription.'**
+  String get incompletePrescriptionFromServer;
+
+  /// No description provided for @paymentLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment link could not be generated.'**
+  String get paymentLinkFailed;
+
+  /// No description provided for @invalidStaffListFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid staff list.'**
+  String get invalidStaffListFromServer;
+
+  /// No description provided for @invalidCommercialIdFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid commercial identifier.'**
+  String get invalidCommercialIdFromServer;
+
+  /// No description provided for @invalidAmountFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid amount.'**
+  String get invalidAmountFromServer;
+
+  /// No description provided for @unknownQuotationStatusFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unknown quotation status.'**
+  String get unknownQuotationStatusFromServer;
+
+  /// No description provided for @quotationWithoutProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'The quotation received has no products.'**
+  String get quotationWithoutProducts;
+
+  /// No description provided for @invalidQuantityReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity received is not valid.'**
+  String get invalidQuantityReceived;
+
+  /// No description provided for @unknownSaleStatusFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an unknown sale status.'**
+  String get unknownSaleStatusFromServer;
+
+  /// No description provided for @invalidInventoryListFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid inventory list.'**
+  String get invalidInventoryListFromServer;
+
+  /// No description provided for @invalidNotificationsFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned invalid notifications.'**
+  String get invalidNotificationsFromServer;
+
+  /// No description provided for @invalidPointsBalanceFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid points balance.'**
+  String get invalidPointsBalanceFromServer;
+
+  /// No description provided for @invalidWorkOrderFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid work order.'**
+  String get invalidWorkOrderFromServer;
+
+  /// No description provided for @invalidReportFromServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an invalid report.'**
+  String get invalidReportFromServer;
+
+  /// No description provided for @rangeTooShortForSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'The range is too short for a time slot.'**
+  String get rangeTooShortForSlot;
+
+  /// No description provided for @patientDoesNotMatchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient received does not match the requested record.'**
+  String get patientDoesNotMatchRecord;
+
+  /// No description provided for @enterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {value1}.'**
+  String enterValue(String value1);
+
+  /// No description provided for @valueMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} must be between -{value2} and {value2}.'**
+  String valueMustBeBetween(String value1, String value2);
+
+  /// No description provided for @axisMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} must be between 0 and 180 degrees.'**
+  String axisMustBeBetween(String value1);
+
+  /// No description provided for @additionMustBeBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'The addition must be between 0 and 4.'**
+  String get additionMustBeBetween;
+
+  /// No description provided for @treatmentFrameMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment and frame can have up to 255 characters.'**
+  String get treatmentFrameMaxLength;
+
+  /// No description provided for @maxItemsPerField.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at most 20 items per field.'**
+  String get maxItemsPerField;
+
+  /// No description provided for @maxCharsPerItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Each item can have up to 100 characters.'**
+  String get maxCharsPerItem;
+
+  /// No description provided for @familyHistoryMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Family history can have up to 1000 characters.'**
+  String get familyHistoryMaxLength;
+
+  /// No description provided for @sphereOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD sphere'**
+  String get sphereOd;
+
+  /// No description provided for @cylinderOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD cylinder'**
+  String get cylinderOd;
+
+  /// No description provided for @axisOd.
+  ///
+  /// In en, this message translates to:
+  /// **'The OD axis'**
+  String get axisOd;
+
+  /// No description provided for @sphereOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS sphere'**
+  String get sphereOs;
+
+  /// No description provided for @cylinderOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS cylinder'**
+  String get cylinderOs;
+
+  /// No description provided for @axisOs.
+  ///
+  /// In en, this message translates to:
+  /// **'The OS axis'**
+  String get axisOs;
+
+  /// No description provided for @registeredOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered on {value1}'**
+  String registeredOnDate(String value1);
+
+  /// No description provided for @lensesCountDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} lenses · {value2}'**
+  String lensesCountDetail(String value1, String value2);
+
+  /// No description provided for @emailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'email@gmail.com'**
+  String get emailPlaceholder;
+
+  /// No description provided for @staffEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'camila@email.com'**
+  String get staffEmailPlaceholder;
+
+  /// No description provided for @onePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'1 prescription'**
+  String get onePrescription;
+
+  /// No description provided for @prescriptionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} prescriptions'**
+  String prescriptionsCount(String value1);
+
+  /// No description provided for @pendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} pending'**
+  String pendingCount(String value1);
+
+  /// No description provided for @onePatientCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} patient'**
+  String onePatientCount(String value1);
+
+  /// No description provided for @patientsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} patients'**
+  String patientsCount(String value1);
+
+  /// No description provided for @todayLower.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get todayLower;
+
+  /// No description provided for @timeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{value1} to {value2}'**
+  String timeRange(String value1, String value2);
+
+  /// No description provided for @lensSingleVision156.
+  ///
+  /// In en, this message translates to:
+  /// **'Single vision 1.56'**
+  String get lensSingleVision156;
+
+  /// No description provided for @lensSingleVision160Thin.
+  ///
+  /// In en, this message translates to:
+  /// **'Single vision 1.60 thin'**
+  String get lensSingleVision160Thin;
+
+  /// No description provided for @lensBifocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bifocal'**
+  String get lensBifocal;
+
+  /// No description provided for @lensProgressive.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressive'**
+  String get lensProgressive;
+
+  /// No description provided for @treatmentAntiReflective.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-reflective'**
+  String get treatmentAntiReflective;
+
+  /// No description provided for @treatmentBlueLightFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue light filter'**
+  String get treatmentBlueLightFilter;
+
+  /// No description provided for @treatmentPhotochromic.
+  ///
+  /// In en, this message translates to:
+  /// **'Photochromic'**
+  String get treatmentPhotochromic;
 }
 
 class _AppLocalizationsDelegate

@@ -3222,6 +3222,223 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get termsChanges1 =>
       'Si cambiamos estos términos te avisaremos en la app. Seguir usándola significa que aceptas la nueva versión.';
+
+  @override
+  String get stageNotStarted => 'Por iniciar';
+
+  @override
+  String get stageQualityControl => 'Control calidad';
+
+  @override
+  String get stageReady => 'Listos';
+
+  @override
+  String get nearMe => 'Cerca de mí';
+
+  @override
+  String get firstAvailable => 'Primera hora';
+
+  @override
+  String get saleClosed => 'Cerrada';
+
+  @override
+  String get noServerConnection =>
+      'No hay conexión con el servidor. Intenta de nuevo en un momento.';
+
+  @override
+  String get sessionExpiredSignInAgain =>
+      'La sesión recibida ya venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get invalidAuthResponseFromServer =>
+      'El servidor devolvió una respuesta de autenticación inválida.';
+
+  @override
+  String get invalidAuthResponse => 'Respuesta de autenticación inválida.';
+
+  @override
+  String get prescriptionDoesNotMatchRecord =>
+      'La receta recibida no corresponde a esta ficha.';
+
+  @override
+  String get incompletePrescriptionFromServer =>
+      'El servidor devolvió una receta incompleta.';
+
+  @override
+  String get paymentLinkFailed => 'No se pudo generar el link de pago.';
+
+  @override
+  String get invalidStaffListFromServer =>
+      'El servidor devolvió una lista del personal inválida.';
+
+  @override
+  String get invalidCommercialIdFromServer =>
+      'El servidor devolvió un identificador comercial inválido.';
+
+  @override
+  String get invalidAmountFromServer =>
+      'El servidor devolvió un importe inválido.';
+
+  @override
+  String get unknownQuotationStatusFromServer =>
+      'El servidor devolvió un estado de cotización desconocido.';
+
+  @override
+  String get quotationWithoutProducts =>
+      'La cotización recibida no tiene productos.';
+
+  @override
+  String get invalidQuantityReceived => 'La cantidad recibida no es válida.';
+
+  @override
+  String get unknownSaleStatusFromServer =>
+      'El servidor devolvió un estado de venta desconocido.';
+
+  @override
+  String get invalidInventoryListFromServer =>
+      'El servidor devolvió una lista de inventario inválida.';
+
+  @override
+  String get invalidNotificationsFromServer =>
+      'El servidor devolvió notificaciones inválidas.';
+
+  @override
+  String get invalidPointsBalanceFromServer =>
+      'El servidor devolvió un saldo de puntos inválido.';
+
+  @override
+  String get invalidWorkOrderFromServer =>
+      'El servidor devolvió una orden de trabajo inválida.';
+
+  @override
+  String get invalidReportFromServer =>
+      'El servidor devolvió un reporte inválido.';
+
+  @override
+  String get rangeTooShortForSlot => 'El rango no alcanza para un turno.';
+
+  @override
+  String get patientDoesNotMatchRecord =>
+      'El paciente recibido no coincide con la ficha solicitada.';
+
+  @override
+  String enterValue(String value1) {
+    return 'Ingresa $value1.';
+  }
+
+  @override
+  String valueMustBeBetween(String value1, String value2) {
+    return '$value1 debe estar entre -$value2 y $value2.';
+  }
+
+  @override
+  String axisMustBeBetween(String value1) {
+    return '$value1 debe estar entre 0 y 180 grados.';
+  }
+
+  @override
+  String get additionMustBeBetween => 'La adición debe estar entre 0 y 4.';
+
+  @override
+  String get treatmentFrameMaxLength =>
+      'El tratamiento y la montura pueden tener hasta 255 caracteres.';
+
+  @override
+  String get maxItemsPerField => 'Ingresa como máximo 20 elementos por campo.';
+
+  @override
+  String get maxCharsPerItem =>
+      'Cada elemento puede tener hasta 100 caracteres.';
+
+  @override
+  String get familyHistoryMaxLength =>
+      'Los antecedentes familiares pueden tener hasta 1000 caracteres.';
+
+  @override
+  String get sphereOd => 'La esfera del OD';
+
+  @override
+  String get cylinderOd => 'El cilindro del OD';
+
+  @override
+  String get axisOd => 'El eje del OD';
+
+  @override
+  String get sphereOs => 'La esfera del OI';
+
+  @override
+  String get cylinderOs => 'El cilindro del OI';
+
+  @override
+  String get axisOs => 'El eje del OI';
+
+  @override
+  String registeredOnDate(String value1) {
+    return 'Registrado el $value1';
+  }
+
+  @override
+  String lensesCountDetail(String value1, String value2) {
+    return '$value1 lentes · $value2';
+  }
+
+  @override
+  String get emailPlaceholder => 'correo@gmail.com';
+
+  @override
+  String get staffEmailPlaceholder => 'camila@correo.com';
+
+  @override
+  String get onePrescription => '1 receta';
+
+  @override
+  String prescriptionsCount(String value1) {
+    return '$value1 recetas';
+  }
+
+  @override
+  String pendingCount(String value1) {
+    return '$value1 pendientes';
+  }
+
+  @override
+  String onePatientCount(String value1) {
+    return '$value1 paciente';
+  }
+
+  @override
+  String patientsCount(String value1) {
+    return '$value1 pacientes';
+  }
+
+  @override
+  String get todayLower => 'hoy';
+
+  @override
+  String timeRange(String value1, String value2) {
+    return '$value1 a $value2';
+  }
+
+  @override
+  String get lensSingleVision156 => 'Monofocal 1.56';
+
+  @override
+  String get lensSingleVision160Thin => 'Monofocal 1.60 delgado';
+
+  @override
+  String get lensBifocal => 'Bifocal';
+
+  @override
+  String get lensProgressive => 'Progresivo';
+
+  @override
+  String get treatmentAntiReflective => 'Antirreflejo';
+
+  @override
+  String get treatmentBlueLightFilter => 'Filtro de luz azul';
+
+  @override
+  String get treatmentPhotochromic => 'Fotocromático';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -6442,4 +6659,221 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get termsChanges1 =>
       'Si cambiamos estos términos te avisaremos en la app. Seguir usándola significa que aceptas la nueva versión.';
+
+  @override
+  String get stageNotStarted => 'Por iniciar';
+
+  @override
+  String get stageQualityControl => 'Control calidad';
+
+  @override
+  String get stageReady => 'Listos';
+
+  @override
+  String get nearMe => 'Cerca de mí';
+
+  @override
+  String get firstAvailable => 'Primera hora';
+
+  @override
+  String get saleClosed => 'Cerrada';
+
+  @override
+  String get noServerConnection =>
+      'No hay conexión con el servidor. Intenta de nuevo en un momento.';
+
+  @override
+  String get sessionExpiredSignInAgain =>
+      'La sesión recibida ya venció. Vuelve a iniciar sesión.';
+
+  @override
+  String get invalidAuthResponseFromServer =>
+      'El servidor devolvió una respuesta de autenticación inválida.';
+
+  @override
+  String get invalidAuthResponse => 'Respuesta de autenticación inválida.';
+
+  @override
+  String get prescriptionDoesNotMatchRecord =>
+      'La receta recibida no corresponde a esta ficha.';
+
+  @override
+  String get incompletePrescriptionFromServer =>
+      'El servidor devolvió una receta incompleta.';
+
+  @override
+  String get paymentLinkFailed => 'No se pudo generar el link de pago.';
+
+  @override
+  String get invalidStaffListFromServer =>
+      'El servidor devolvió una lista del personal inválida.';
+
+  @override
+  String get invalidCommercialIdFromServer =>
+      'El servidor devolvió un identificador comercial inválido.';
+
+  @override
+  String get invalidAmountFromServer =>
+      'El servidor devolvió un importe inválido.';
+
+  @override
+  String get unknownQuotationStatusFromServer =>
+      'El servidor devolvió un estado de cotización desconocido.';
+
+  @override
+  String get quotationWithoutProducts =>
+      'La cotización recibida no tiene productos.';
+
+  @override
+  String get invalidQuantityReceived => 'La cantidad recibida no es válida.';
+
+  @override
+  String get unknownSaleStatusFromServer =>
+      'El servidor devolvió un estado de venta desconocido.';
+
+  @override
+  String get invalidInventoryListFromServer =>
+      'El servidor devolvió una lista de inventario inválida.';
+
+  @override
+  String get invalidNotificationsFromServer =>
+      'El servidor devolvió notificaciones inválidas.';
+
+  @override
+  String get invalidPointsBalanceFromServer =>
+      'El servidor devolvió un saldo de puntos inválido.';
+
+  @override
+  String get invalidWorkOrderFromServer =>
+      'El servidor devolvió una orden de trabajo inválida.';
+
+  @override
+  String get invalidReportFromServer =>
+      'El servidor devolvió un reporte inválido.';
+
+  @override
+  String get rangeTooShortForSlot => 'El rango no alcanza para un turno.';
+
+  @override
+  String get patientDoesNotMatchRecord =>
+      'El paciente recibido no coincide con la ficha solicitada.';
+
+  @override
+  String enterValue(String value1) {
+    return 'Ingresa $value1.';
+  }
+
+  @override
+  String valueMustBeBetween(String value1, String value2) {
+    return '$value1 debe estar entre -$value2 y $value2.';
+  }
+
+  @override
+  String axisMustBeBetween(String value1) {
+    return '$value1 debe estar entre 0 y 180 grados.';
+  }
+
+  @override
+  String get additionMustBeBetween => 'La adición debe estar entre 0 y 4.';
+
+  @override
+  String get treatmentFrameMaxLength =>
+      'El tratamiento y la montura pueden tener hasta 255 caracteres.';
+
+  @override
+  String get maxItemsPerField => 'Ingresa como máximo 20 elementos por campo.';
+
+  @override
+  String get maxCharsPerItem =>
+      'Cada elemento puede tener hasta 100 caracteres.';
+
+  @override
+  String get familyHistoryMaxLength =>
+      'Los antecedentes familiares pueden tener hasta 1000 caracteres.';
+
+  @override
+  String get sphereOd => 'La esfera del OD';
+
+  @override
+  String get cylinderOd => 'El cilindro del OD';
+
+  @override
+  String get axisOd => 'El eje del OD';
+
+  @override
+  String get sphereOs => 'La esfera del OI';
+
+  @override
+  String get cylinderOs => 'El cilindro del OI';
+
+  @override
+  String get axisOs => 'El eje del OI';
+
+  @override
+  String registeredOnDate(String value1) {
+    return 'Registrado el $value1';
+  }
+
+  @override
+  String lensesCountDetail(String value1, String value2) {
+    return '$value1 lentes · $value2';
+  }
+
+  @override
+  String get emailPlaceholder => 'correo@gmail.com';
+
+  @override
+  String get staffEmailPlaceholder => 'camila@correo.com';
+
+  @override
+  String get onePrescription => '1 receta';
+
+  @override
+  String prescriptionsCount(String value1) {
+    return '$value1 recetas';
+  }
+
+  @override
+  String pendingCount(String value1) {
+    return '$value1 pendientes';
+  }
+
+  @override
+  String onePatientCount(String value1) {
+    return '$value1 paciente';
+  }
+
+  @override
+  String patientsCount(String value1) {
+    return '$value1 pacientes';
+  }
+
+  @override
+  String get todayLower => 'hoy';
+
+  @override
+  String timeRange(String value1, String value2) {
+    return '$value1 a $value2';
+  }
+
+  @override
+  String get lensSingleVision156 => 'Monofocal 1.56';
+
+  @override
+  String get lensSingleVision160Thin => 'Monofocal 1.60 delgado';
+
+  @override
+  String get lensBifocal => 'Bifocal';
+
+  @override
+  String get lensProgressive => 'Progresivo';
+
+  @override
+  String get treatmentAntiReflective => 'Antirreflejo';
+
+  @override
+  String get treatmentBlueLightFilter => 'Filtro de luz azul';
+
+  @override
+  String get treatmentPhotochromic => 'Fotocromático';
 }

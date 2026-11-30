@@ -2,6 +2,7 @@ import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/clinical/domain/commerce.dart';
 import 'package:logix_optiflow/features/clinical/infrastructure/commerce_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Cotizaciones y ventas (contexto Clinical & Commercial).
 class CommerceApi {
@@ -22,10 +23,10 @@ class CommerceApi {
   Future<String> paymentLink(String id) async {
     final json = await _client.send('POST', 'sales/${Uri.encodeComponent(id)}/payment-preference', const {});
     final url = json is Map ? json['initPoint']?.toString() : null;
-    if (url == null || url.isEmpty) throw ApiException('No se pudo generar el link de pago.');
+    if (url == null || url.isEmpty) throw ApiException(AppText.current.paymentLinkFailed);
     return url;
   }
   Future<Sale> closeSale(String id) async => CommerceDto.sale(Map<String, dynamic>.from(await _client.send('PATCH', 'sales/${Uri.encodeComponent(id)}/status', {'status': 'CLOSED'}) as Map));
 
-  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, 'El servidor devolvió una lista del personal inválida.');
+  List<Map<String, dynamic>> _list(Object? json) => _client.mapList(json, AppText.current.invalidStaffListFromServer);
 }

@@ -1,6 +1,7 @@
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/notification/domain/patient_notification.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 class NotificationApi {
   const NotificationApi(this._client);
@@ -9,7 +10,7 @@ class NotificationApi {
 
   Future<List<PatientNotification>> forPatient(String patientId) async {
     final json = await _client.cachedGet('notifications/$patientId', 'patients/$patientId/notifications');
-    if (json is! List) throw ApiException('El servidor devolvió notificaciones inválidas.');
+    if (json is! List) throw ApiException(AppText.current.invalidNotificationsFromServer);
     return [for (final item in json.whereType<Map>()) _fromJson(Map<String, dynamic>.from(item))];
   }
 
@@ -17,7 +18,7 @@ class NotificationApi {
   Future<int> loyaltyBalance(String patientId) async {
     final json = await _client.get('patients/$patientId/loyalty-account');
     final balance = json is Map ? json['balance'] : null;
-    if (balance is! num) throw ApiException('El servidor devolvió un saldo de puntos inválido.');
+    if (balance is! num) throw ApiException(AppText.current.invalidPointsBalanceFromServer);
     return balance.toInt();
   }
 

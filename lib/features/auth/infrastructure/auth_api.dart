@@ -1,6 +1,7 @@
 import 'package:logix_optiflow/core/errors/api_exception.dart';
 import 'package:logix_optiflow/core/network/api_client.dart';
 import 'package:logix_optiflow/features/auth/infrastructure/patient_dto.dart';
+import 'package:logix_optiflow/core/localization/app_text.dart';
 
 /// Login y registro de pacientes (`auth/tokens`, `patients`).
 class AuthApi {
@@ -36,7 +37,7 @@ class AuthApi {
       final response = Map<String, dynamic>.from(json as Map);
       final account = PatientDto.fromLogin(response, email: email);
       if (!account.toEntity().isAuthenticated) {
-        throw ApiException('La sesión recibida ya venció. Vuelve a iniciar sesión.');
+        throw ApiException(AppText.current.sessionExpiredSignInAgain);
       }
       _client.token = account.token;
       final path = account.toEntity().isPatient ? 'patients' : 'staff-members';
@@ -45,7 +46,7 @@ class AuthApi {
     } catch (error) {
       _client.token = null;
       if (error is ApiException) rethrow;
-      throw ApiException('El servidor devolvió una respuesta de autenticación inválida.');
+      throw ApiException(AppText.current.invalidAuthResponseFromServer);
     }
   }
 }
