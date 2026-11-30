@@ -205,7 +205,7 @@ class InfoScreen extends StatelessWidget {
 }
 
 /// Versión que se muestra en Configuración y en las pantallas de información.
-const appVersion = '1.1.0';
+const appVersion = '2.0.0';
 
 final _privacy = [
   (
